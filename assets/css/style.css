@@ -892,3 +892,247 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-5.6px) rotate(-4
 
 /* ---------- programs banner: wider cinematic strip ---------- */
 .prog__photo img{height:clamp(190px,22vw,320px);object-position:50% 50%}
+
+/* ---------- floating WhatsApp button: fades while scrolling ---------- */
+.wa-fab{transition:transform .2s var(--ease),box-shadow .2s var(--ease),opacity .28s var(--ease)}
+.wa-fab.is-hidden{opacity:0;pointer-events:none;transform:translateY(10px) scale(.9)}
+@media (prefers-reduced-motion:reduce){.wa-fab{transition:none}}
+
+/* ---------- hero v6: framed portrait, clean field, one ornament ---------- */
+.hero{background:linear-gradient(158deg,#04544C 0%,#036A62 44%,#033B37 74%,#02211E 100%)}
+.hero__pattern{display:none!important}
+.hero__glow{opacity:.45}
+.hero__medallion{position:absolute;inset-block-start:-14%;inset-inline-end:-10%;width:min(620px,58%);z-index:0;
+  opacity:.13;pointer-events:none;transform:rotate(-8deg)}
+.hero__in{position:relative;z-index:2}
+.hero__art{display:grid;place-items:center}
+.arch{position:relative;margin:0;width:100%;max-width:492px}
+.arch__frame{position:relative;padding:11px;border-radius:280px 280px 22px 22px;
+  background:linear-gradient(165deg,#0C8378 0%,#045A52 46%,#02211E 100%);
+  border:1.5px solid rgba(239,191,44,.9);
+  box-shadow:0 50px 96px -54px rgba(0,0,0,.8),0 0 0 1px rgba(2,33,30,.4)}
+.arch__frame::before{content:"";position:absolute;inset:5px;border-radius:274px 274px 17px 17px;
+  border:1px solid rgba(239,191,44,.42);pointer-events:none}
+.arch__img{display:block;width:100%;height:auto;object-fit:cover;object-position:50% 26%;
+  border-radius:270px 270px 12px 12px;background:#0A0A0A}
+.arch__star{position:absolute;inset-block-start:-20px;inset-inline-start:50%;transform:translateX(-50%);
+  width:46px;height:46px;z-index:3}
+.arch__star polygon{fill:#036A62;stroke:#EFBF2C;stroke-width:1.5}
+.arch__star circle{fill:#EFBF2C}
+@media (max-width:960px){.arch{max-width:400px}}
+@media (max-width:680px){.arch{max-width:330px}.arch__star{width:38px;height:38px;inset-block-start:-16px}}
+
+/* ---------- program cards: designed head row, equal rhythm ---------- */
+.card{display:flex;flex-direction:column}
+.card__idx{display:none!important}
+.card__head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-block-end:20px}
+.card__num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;
+  font-family:var(--font-display);font-weight:700;font-size:1.02rem;line-height:1;color:var(--gold-deep);
+  border:1px solid rgba(239,191,44,.5);
+  background:linear-gradient(160deg,rgba(239,191,44,.14),rgba(239,191,44,.02))}
+[data-theme="dark"] .card__num{color:var(--gold-2);border-color:rgba(247,218,138,.42)}
+.card__icon{margin-block-end:0}
+.card__icon svg{width:24px;height:24px;stroke-width:1.7}
+.card__title{min-height:2.9em;display:flex;align-items:flex-start;margin-block-end:10px}
+.card__text{margin-block-start:0}
+@media (max-width:680px){.card__title{min-height:0}}
+
+/* ---------- cards: start-aligned rhythm ---------- */
+.card{text-align:start}
+.card__title{text-align:start}
+/* ---------- transitions: quiet by default ---------- */
+.reveal{transform:translateY(14px);transition:opacity .62s var(--ease),transform .62s var(--ease)}
+.btn,.card,.social,.icon-btn{transition-duration:.28s}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ---------- logo: readable size ---------- */
+.brand__mark{height:54px;width:auto}
+@media (max-width:680px){.brand__mark{height:44px}}
+.header__in{min-height:84px}
+
+/* ---------- our story ---------- */
+.story{margin-block-start:clamp(22px,2.6vw,30px);padding-inline-start:18px;border-inline-start:2px solid rgba(239,191,44,.55)}
+.story__title{font-family:var(--font-display);font-size:1.35rem;color:var(--brand);margin-block-end:10px}
+.story__text{font-size:.97rem;line-height:1.95;color:var(--text-2);margin-block-end:10px}
+[data-theme="dark"] .story__title{color:var(--gold-2)}
+
+/* ---------- articles grid ---------- */
+.postgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
+.postcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);
+  overflow:hidden;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.postcard:hover{transform:translateY(-4px);border-color:rgba(239,191,44,.45);box-shadow:var(--shadow-m)}
+.postcard__media{display:block;aspect-ratio:16/9;overflow:hidden;background:#02211E}
+.postcard__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.postcard:hover .postcard__media img{transform:scale(1.03)}
+.postcard__body{display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,26px)}
+.postcard__tag{font-family:var(--font-label);font-size:.72rem;letter-spacing:.04em;color:var(--gold-deep)}
+.postcard__title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.5;color:var(--text)}
+.postcard__excerpt{font-size:.92rem;line-height:1.9;color:var(--text-2)}
+.postcard__more{margin-block-start:auto;padding-block-start:8px;font-size:.85rem;font-weight:600;color:var(--brand)}
+[data-theme="dark"] .postcard__more,[data-theme="dark"] .postcard__tag{color:var(--gold-2)}
+@media (max-width:760px){.postgrid{grid-template-columns:1fr}}
+
+/* ---------- single article ---------- */
+.article__in{max-width:820px}
+.article__crumb{margin-block-end:18px}
+.article__cover{margin:0 0 clamp(22px,3vw,34px);border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+.article__cover img{display:block;width:100%;height:auto}
+.article__meta{font-family:var(--font-label);font-size:.76rem;color:var(--gold-deep);margin-block-end:10px}
+.article__title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.45;margin-block-end:clamp(16px,2vw,24px)}
+.prose{font-size:1.02rem;line-height:2.05;color:var(--text-2)}
+.prose h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,1.9vw,1.55rem);color:var(--text);margin-block:clamp(26px,3vw,38px) 12px}
+.prose p{margin-block-end:14px}
+.prose ul{margin:0 0 16px;padding-inline-start:20px;display:grid;gap:8px}
+.prose li{list-style:disc;line-height:1.95}
+.article__back{margin-block-start:clamp(28px,3vw,40px)}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px}
+.faq__item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:6px 20px;margin-block-end:12px}
+.faq__item[open]{border-color:rgba(239,191,44,.45)}
+.faq__item summary{cursor:pointer;font-weight:600;font-size:1rem;padding-block:16px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{content:"+";font-family:var(--font-display);font-size:1.3rem;color:var(--gold-deep);transition:transform .25s var(--ease)}
+.faq__item[open] summary::after{transform:rotate(45deg)}
+.faq__a p{color:var(--text-2);line-height:2;padding-block-end:18px;font-size:.97rem}
+.faq__cta{margin-block-start:clamp(26px,3vw,38px);text-align:center;display:grid;gap:14px;justify-items:center}
+
+/* ---------- testimonials ---------- */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,24px)}
+@media (max-width:960px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tcard{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-l);padding:clamp(20px,2.4vw,28px)}
+.tcard__mark{font-family:var(--font-display);font-size:2rem;line-height:.6;color:rgba(239,191,44,.7)}
+.tcard__text{font-size:.97rem;line-height:1.95;color:var(--text-2)}
+.tcard__foot{display:flex;align-items:center;gap:12px;margin-block-start:auto;padding-block-start:6px}
+.tcard__ini{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;
+  font-family:var(--font-label);font-size:.8rem;color:var(--brand);background:rgba(3,106,98,.08);border:1px solid var(--line-strong)}
+.tcard__role{font-size:.82rem;color:var(--text-3)}
+.tnote{margin-block-start:clamp(24px,3vw,34px);font-size:.84rem;color:var(--text-3);text-align:center}
+.tempty{text-align:center;padding-block:clamp(40px,6vw,70px)}
+
+/* ================= round: form states, lang button, gold rhythm ================= */
+.req{color:var(--gold-deep);font-weight:700}
+[data-theme="dark"] .req{color:var(--gold-2)}
+.form__fail{margin-block-start:14px;padding:16px 18px;border-radius:var(--r-m);border:1px solid rgba(190,60,50,.28);background:rgba(190,60,50,.06)}
+.form__fail-text{margin:0 0 12px;font-size:.95rem;line-height:1.7;color:var(--ink-2)}
+.form__fail .btn{margin-block-start:0}
+.btn.is-busy{opacity:.72;cursor:progress}
+.btn.is-busy .btn__arrow{display:none}
+.lang__globe{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lang{display:inline-flex;align-items:center;gap:7px;padding-inline:12px;border:1px solid var(--line);border-radius:999px;height:36px}
+.lang:hover{border-color:var(--gold);color:var(--gold-deep)}
+
+/* topbar legibility */
+.topbar__links{font-size:13px;letter-spacing:.01em}
+.topbar__links a{opacity:.92}
+
+/* RTL: keep the social chevron pointing left, including on hover */
+[dir="rtl"] .social:hover .social__go{transform:scaleX(-1) translateX(3px)}
+
+/* gold accents below the hero */
+.section-head__line,.divider-gold{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card::after{background:linear-gradient(180deg,rgba(239,191,44,.0),rgba(239,191,44,.55))}
+.footer__nav a,.footer__links a{position:relative}
+.footer__nav a::after,.footer__links a::after{content:"";position:absolute;inset-inline-start:0;bottom:-3px;height:1px;width:0;background:var(--gold);transition:width .28s var(--ease)}
+.footer__nav a:hover::after,.footer__links a:hover::after{width:100%}
+.prog-card,.card{transition:border-color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease)}
+
+/* programs banner: full-bleed band, no floating square */
+.prog__photo{margin-inline:calc(50% - 50vw);width:100vw;border:0;border-radius:0;box-shadow:none;margin-block-end:clamp(28px,3.4vw,40px)}
+.prog__photo img{height:clamp(210px,26vw,360px);object-position:50% 50%}
+.prog__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,106,98,.10),rgba(3,106,98,.34))}
+.prog__photo{position:relative}
+
+/* tighter vertical rhythm */
+.section{padding-block:clamp(54px,6.4vw,96px)}
+.hero{padding-block-start:clamp(28px,3.4vw,52px);padding-block-end:clamp(34px,4vw,64px)}
+
+/* mobile: shallower arch so the child's face is never clipped by the curve */
+@media (max-width:560px){
+  .arch__frame{padding:8px;border-radius:172px 172px 18px 18px}
+  .arch__frame::before{inset:4px;border-radius:168px 168px 14px 14px}
+  .arch__img{border-radius:166px 166px 12px 12px;object-position:50% 30%}
+  .arch__star{width:34px;height:34px;top:-17px}
+}
+
+/* fallback button legibility */
+.form__fail .btn--ghost{color:var(--text);border-color:var(--gold);background:rgba(239,191,44,.08)}
+.form__fail .btn--ghost:hover{background:rgba(239,191,44,.16);color:var(--text)}
+[data-theme="dark"] .form__fail .btn--ghost{color:var(--text);border-color:var(--gold-2)}
+
+/* header brand on small screens */
+@media (max-width:600px){
+  .brand{gap:9px}
+  .brand__name{font-size:.98rem;white-space:nowrap;line-height:1.1}
+  .brand__sub{font-size:.6rem;white-space:nowrap}
+  .brand__mark{height:44px;flex:none}
+}
+
+/* ================= arch: seamless background + designed base ================= */
+.hero{background:#036A62}
+.arch__frame{background:transparent;box-shadow:none;border:1.5px solid rgba(239,191,44,.9)}
+.arch__frame::before{inset:4px;border:1px solid rgba(239,191,44,.45)}
+.arch__img{background:transparent;border-radius:266px 266px 10px 10px;max-height:56vh;object-fit:cover;object-position:50% 20%}
+.arch{max-width:min(470px,calc(56vh * .849));filter:drop-shadow(0 34px 60px rgba(0,0,0,.28))}
+.arch__base{display:block;width:58%;height:1px;margin:20px auto 0;position:relative;
+  background:linear-gradient(90deg,transparent,rgba(239,191,44,.95),transparent)}
+.arch__base::after{content:"";position:absolute;inset-block-start:7px;inset-inline-start:50%;
+  transform:translateX(-50%) rotate(45deg);width:7px;height:7px;border:1px solid rgba(239,191,44,.85);background:#036A62}
+
+/* programs banner: shorter band, edges dissolved into the page */
+.prog__photo img{height:clamp(230px,23vw,340px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%)}
+.prog__photo{background:transparent}
+
+@media (max-width:560px){
+  .arch{max-width:none}
+  .arch__img{max-height:52vh}
+  .arch__frame{border-radius:172px 172px 18px 18px}
+  .arch__frame::before{border-radius:168px 168px 14px 14px}
+  .arch__img{border-radius:166px 166px 12px 12px}
+}
+
+/* contact: two-column split (text beside the channels) */
+@media (min-width:960px){
+  .contact .container{display:grid;grid-template-columns:minmax(300px,.82fr) 1.18fr;
+    gap:clamp(34px,4.6vw,74px);align-items:center}
+  .contact .section-head{margin-block-end:0;text-align:start}
+  .contact .section-head__sub{margin-inline:0}
+  .contact .socials{grid-template-columns:1fr 1fr}
+}
+
+/* ================= round 4: hero scale, contact card rhythm, banner overlay ================= */
+.arch__frame{padding:15px}
+.arch__img{object-fit:contain;background:#036A62;max-height:min(66vh,660px)}
+.arch{max-width:min(520px,calc(66vh * .849))}
+.hero{padding-block-start:clamp(18px,2.4vw,40px)}
+
+/* contact: 3 up + 2 centred, never a lonely card */
+@media (min-width:960px){
+  .contact .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .contact .social{flex:1 1 calc(33.333% - 14px);min-width:200px}
+}
+
+/* programs banner: quieter, dissolved edges */
+.prog__photo::after{background:linear-gradient(180deg,rgba(3,106,98,.42),rgba(2,48,44,.52))}
+.prog__photo img{height:clamp(210px,20vw,300px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),
+    linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 84%,transparent 100%),
+    linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  mask-composite:intersect}
+
+@media (max-width:560px){
+  .arch__frame{padding:11px}
+  .arch__img{max-height:58vh}
+  .prog__photo img{height:clamp(180px,52vw,250px)}
+}

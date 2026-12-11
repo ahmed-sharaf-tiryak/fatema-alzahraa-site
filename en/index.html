@@ -67,16 +67,19 @@
         <li><a href="#programs">Programs</a></li>
         <li><a href="#why">Why Us</a></li>
         <li><a href="#register">Registration</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="testimonials.html">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav__foot">
         <a class="btn btn--gold btn--sm" href="#trial">Book a free trial</a>
-        <a class="lang" href="../index.html" hreflang="ar" lang="ar">AR</a>
+        <a class="lang lang--nav" href="../index.html" hreflang="ar" lang="ar" aria-label="Arabic"><svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9.5h16.8M3.6 14.5h16.8"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg><span>AR</span></a>
       </div>
     </nav>
 
     <div class="header__actions">
-      <a class="lang lang--top" href="../index.html" hreflang="ar" lang="ar">AR</a>
+      <a class="lang lang--top" href="../index.html" hreflang="ar" lang="ar" aria-label="Arabic"><svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9.5h16.8M3.6 14.5h16.8"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg><span>AR</span></a>
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.8 8.8 0 1 0 10.4 10.4Z"/></svg>
@@ -93,7 +96,6 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="heroTitle">
-  <div class="hero__pattern" aria-hidden="true"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="container hero__in">
     <div class="hero__copy">
@@ -126,7 +128,16 @@
     </div>
 
     <div class="hero__art reveal" style="--d:220ms">
-      <img class="hero__photo" src="../assets/img/hero-kids-v2.webp" alt="A child reading the Holy Qur&#39;an" width="900" height="1220" fetchpriority="high" decoding="async">
+      <figure class="arch">
+        <svg class="arch__star" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="62.00,32.00 43.55,36.78 53.21,53.21 36.78,43.55 32.00,62.00 27.22,43.55 10.79,53.21 20.45,36.78 2.00,32.00 20.45,27.22 10.79,10.79 27.22,20.45 32.00,2.00 36.78,20.45 53.21,10.79 43.55,27.22"/>
+          <circle cx="32" cy="32" r="3.2"/>
+        </svg>
+        <div class="arch__frame">
+          <img class="arch__img" src="../assets/img/hero-kids-v5.jpg" alt="A child reading the Holy Qur&#39;an" width="900" height="1060" fetchpriority="high" decoding="async">
+        </div>
+        <span class="arch__base" aria-hidden="true"></span>
+      </figure>
     </div>
   </div>
 
@@ -165,6 +176,17 @@
         provide a safe and stimulating learning environment under the supervision of highly
         qualified educators.
       </p>
+      <div class="story reveal" style="--d:150ms">
+        <h3 class="story__title">Our story</h3>
+        <p class="story__text">
+          The center began with a simple idea: teaching the Qur&#39;an deserves a calm, organised place, with enough time for every student
+          and real follow-up with the family. The halaqa was built on a clear order: sound foundations first, then tajweed, then memorization with continuous review.
+        </p>
+        <p class="story__text">
+          We make sure a child feels safe inside the halaqa, and that the family has a role in the path, because what happens at home is what makes memorization stick.
+          We work on that basis in every program we offer, and we review our method continuously with teachers and parents.
+        </p>
+      </div>
       <figure class="quote reveal" style="--d:160ms">
         <svg class="quote__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34c0-8 3-13 9-16M20 34c0-8 3-13 9-16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <blockquote>Education that yields light, and upbringing that blossoms with faith</blockquote>
@@ -201,55 +223,55 @@
     </figure>
     <div class="grid grid--3">
       <article class="card reveal" style="--d:0ms">
-        <span class="card__idx" aria-hidden="true">01</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M6 7.5c3.6-1.6 7-1.6 10 0v18c-3-1.6-6.4-1.6-10 0z"/><path d="M26 7.5c-3.6-1.6-7-1.6-10 0v18c3-1.6 6.4-1.6 10 0z"/><path d="M16 9v14"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">01</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.9 7.6 4.4 4.5 4.8v13.4c3.1-.4 5.5.1 7.5 1.7 2-1.6 4.4-2.1 7.5-1.7V4.8c-3.1-.4-5.5.1-7.5 1.7Z"/><path d="M12 6.5v13.4"/></svg></span>
+        </div>
         <h3 class="card__title">Qur&#39;anic Recitation &amp; Tajweed</h3>
         <p class="card__text">Teaches students proper recitation of the Holy Qur&#39;an with a focus on Tajweed rules, helping improve pronunciation and comprehension.</p>
       </article>
 
       <article class="card reveal" style="--d:60ms">
-        <span class="card__idx" aria-hidden="true">02</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M16 4l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L7.3 10.4l6.1-.8z"/><path d="M9 26h14"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">02</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.6h10.8v16.8L12 16.7l-5.4 3.7z"/></svg></span>
+        </div>
         <h3 class="card__title">Qur&#39;an Memorization</h3>
         <p class="card__text">Designed to help students memorize selected parts of the Qur&#39;an, with continuous revision to ensure retention.</p>
       </article>
 
       <article class="card reveal" style="--d:120ms">
-        <span class="card__idx" aria-hidden="true">03</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M16 4c-4.4 0-8 3.6-8 8 0 5.6 8 16 8 16s8-10.4 8-16c0-4.4-3.6-8-8-8z"/><path d="M16 4v-2"/><path d="M10 27h12"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">03</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10.6a7 7 0 0 1 14 0V20"/><path d="M9.6 20v-6.2a2.4 2.4 0 0 1 4.8 0V20"/><path d="M4 20h16"/></svg></span>
+        </div>
         <h3 class="card__title">Islamic Studies</h3>
         <p class="card__text">Lessons in Aqeedah (creed), Fiqh (jurisprudence), Seerah (prophetic biography) and Tafsir (exegesis), building a solid foundation in Islamic knowledge.</p>
       </article>
 
       <article class="card reveal" style="--d:0ms">
-        <span class="card__idx" aria-hidden="true">04</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M16 26s-9-5.2-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.8-9 12-9 12z"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">04</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.4S4.6 16 4.6 10.9A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.4 2.7c0 5.1-7.4 9.5-7.4 9.5Z"/></svg></span>
+        </div>
         <h3 class="card__title">Islamic Ethics</h3>
         <p class="card__text">Instils Islamic values and morals such as honesty, trustworthiness, respect and tolerance through practical daily activities.</p>
       </article>
 
       <article class="card reveal" style="--d:60ms">
-        <span class="card__idx" aria-hidden="true">05</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><rect x="5" y="17" width="10" height="10" rx="2"/><rect x="17" y="17" width="10" height="10" rx="2"/><path d="M11 17V8l10 5"/><circle cx="11" cy="6" r="2"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">05</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.4v-6.1"/><path d="M12 14.3c0-3.4 2.4-6.1 5.6-6.6.1 3.6-2.3 6.6-5.6 6.6Z"/><path d="M12 14.3c0-2.6-1.9-4.8-4.4-5.2-.1 2.8 1.8 5.2 4.4 5.2Z"/></svg></span>
+        </div>
         <h3 class="card__title">Early Childhood Foundation</h3>
         <p class="card__text">Tailored for preschool-aged children, teaching religious and linguistic basics through educational games and interactive activities.</p>
       </article>
 
       <article class="card reveal card--feature" style="--d:120ms">
-        <span class="card__idx" aria-hidden="true">06</span>
-        <span class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="8"/><path d="M16 9.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/><path d="M11 20l-2 8 7-3 7 3-2-8"/></svg>
-        </span>
+        <div class="card__head">
+          <span class="card__num" aria-hidden="true">06</span>
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.6" r="5.4"/><path d="M9 14.6 7.7 20.6l4.3-2.3 4.3 2.3-1.3-6"/></svg></span>
+        </div>
         <h3 class="card__title">Ijazah Certification</h3>
         <p class="card__text">An opportunity to receive an official Qur&#39;anic Ijazah with a chain (Sanad) back to the Prophet Muhammad &#65018;, under certified instructors.</p>
       </article>
@@ -374,44 +396,43 @@
 
     <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
       <div class="field">
-        <label for="fName">Name</label>
-        <input id="fName" name="name" type="text" autocomplete="name" placeholder="Student or parent name" required>
+        <label for="fName">Parent name <span class="req">*</span></label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="Full name" required>
         <span class="field__err" data-err="fName"></span>
       </div>
       <div class="field">
-        <label for="fPhone">WhatsApp number</label>
+        <label for="fPhone">Mobile number (WhatsApp) <span class="req">*</span></label>
         <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
         <span class="field__err" data-err="fPhone"></span>
       </div>
       <div class="field">
-        <label for="fProgram">Program</label>
-        <select id="fProgram" name="program" required>
-          <option value="" selected disabled>Choose a program</option>
-          <option>Qur&#39;anic Recitation &amp; Tajweed</option>
-          <option>Qur&#39;an Memorization</option>
-          <option>Islamic Studies</option>
-          <option>Islamic Ethics</option>
-          <option>Early Childhood Foundation</option>
-          <option>Ijazah Certification</option>
-          <option>Not sure yet, I would like advice</option>
-        </select>
-        <span class="field__err" data-err="fProgram"></span>
+        <label for="fChild">Child&#39;s name <span class="hint">(optional)</span></label>
+        <input id="fChild" name="child_name" type="text" placeholder="Student name">
       </div>
       <div class="field">
-        <label for="fAge">Age <span class="hint">(optional)</span></label>
-        <input id="fAge" name="age" type="text" inputmode="numeric" placeholder="Student age">
+        <label for="fAge">Child&#39;s age <span class="hint">(optional)</span></label>
+        <input id="fAge" name="child_age" type="text" inputmode="numeric" placeholder="e.g. 8">
+      </div>
+      <div class="field field--full">
+        <label for="fProgram">Program <span class="hint">(optional)</span></label>
+        <select id="fProgram" name="program">
+          <option value="">Choose a program</option><option>Qur&#39;anic Recitation &amp; Tajweed</option><option>Qur&#39;an Memorization</option><option>Islamic Studies</option><option>Islamic Ethics</option><option>Early Childhood Foundation</option><option>Ijazah Certification</option><option>Not sure yet, I would like advice</option></select>
       </div>
       <div class="field field--full">
         <label for="fNote">Notes <span class="hint">(optional)</span></label>
-        <textarea id="fNote" name="note" rows="3" placeholder="Best time to contact you, the student&#39;s level, anything else you would like to add"></textarea>
+        <textarea id="fNote" name="notes" rows="3" placeholder="Best time to contact you, the student&#39;s level, anything else you would like to add"></textarea>
       </div>
       <div class="form__foot">
-        <button class="btn btn--primary btn--block" type="submit">
-          Send request on WhatsApp
+        <button class="btn btn--primary btn--block" type="submit" id="trialSubmit">
+          <span class="btn__label">Send registration request</span>
           <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
         </button>
-        <p class="form__note">WhatsApp opens with a ready message containing your details. Send it with one tap.</p>
-        <p class="form__ok" id="formOk" role="status" hidden>Your message is ready in WhatsApp. Send it and we will reply as soon as we can.</p>
+        <p class="form__note">Your details go straight to the center, and we will contact you on WhatsApp.</p>
+        <p class="form__ok" id="formOk" role="status" hidden>We received your request. We will contact you on WhatsApp as soon as we can.</p>
+        <div class="form__fail" id="formFail" hidden>
+          <p class="form__fail-text">We could not send the request right now. Try again, or continue on WhatsApp with the same details.</p>
+          <a class="btn btn--ghost btn--block" id="waFallback" href="https://wa.me/201122920352" target="_blank" rel="noopener">Continue on WhatsApp</a>
+        </div>
       </div>
     </form>
   </div>
@@ -476,6 +497,9 @@
       <a href="#why">Why Us</a>
       <a href="#register">Registration</a>
       <a href="#trial">Free trial</a>
+      <a href="articles.html">Articles</a>
+      <a href="faq.html">FAQ</a>
+      <a href="testimonials.html">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="footer__social" aria-label="Center accounts">
