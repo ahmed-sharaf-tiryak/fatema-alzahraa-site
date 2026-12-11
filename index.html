@@ -137,6 +137,11 @@
             <stop offset="0" stop-color="#0B8479" stop-opacity=".55"/>
             <stop offset="1" stop-color="#02221F" stop-opacity=".65"/>
           </linearGradient>
+          <linearGradient id="photoVeil" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#036A62" stop-opacity=".28"/>
+            <stop offset=".55" stop-color="#02211E" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#02211E" stop-opacity=".55"/>
+          </linearGradient>
           <clipPath id="archClip">
             <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z"/>
           </clipPath>
@@ -148,7 +153,8 @@
         </g>
         <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z" fill="none" stroke="url(#goldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M46 498V218c0-52 34-79 78-101 34-17 62-34 86-57 24 23 52 40 86 57 44 22 78 49 78 101v280" fill="none" stroke="#F7DA8A" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 7"/>
-        <image href="assets/img/logo-white.png" x="64" y="208" width="292" height="244" preserveAspectRatio="xMidYMid meet"/>
+        <image href="assets/img/photo-hero.jpg" x="24" y="30" width="372" height="492" preserveAspectRatio="xMidYMid slice" clip-path="url(#archClip)"/>
+        <rect x="24" y="30" width="372" height="492" clip-path="url(#archClip)" fill="url(#photoVeil)"/>
       </svg>
       <div class="hero__badge">
         <span class="hero__badge-top">إجازة قرآنية</span>
@@ -197,6 +203,7 @@
     </div>
 
     <aside class="goals reveal" style="--d:100ms" aria-labelledby="goalsTitle">
+      <img class="goals__photo" src="assets/img/photo-about.jpg" alt="طالب يقرأ كتاب الله" width="820" height="420" loading="lazy" decoding="async">
       <h3 class="goals__title" id="goalsTitle">أهداف المركز</h3>
       <ol class="goals__list">
         <li><span class="goals__num">١</span><p>تعليم الطلاب تلاوة القرآن الكريم وحفظه وتعليم أحكام التجويد.</p></li>
@@ -381,6 +388,9 @@
         <li>جلسات فردية أو جماعية</li>
         <li>متابعة وتقارير لأولياء الأمور</li>
       </ul>
+      <figure class="trial__photo reveal" style="--d:160ms">
+        <img src="assets/img/photo-trial.jpg" alt="طالب أثناء المذاكرة" width="930" height="850" loading="lazy" decoding="async">
+      </figure>
     </div>
 
     <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
