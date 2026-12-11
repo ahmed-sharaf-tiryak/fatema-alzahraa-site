@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز فاطمة الزهراء التعليمي | تعليم يثمر نورًا وتربية تُزهر إيمانًا</title>
+<meta name="description" content="مركز فاطمة الزهراء التعليمي: برامج تعليمية متكاملة في القرآن الكريم، اللغة العربية، والدراسات الإسلامية، بإشراف نخبة من المعلمين والمعلمات المؤهلين.">
+<meta name="theme-color" content="#036A62">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مركز فاطمة الزهراء التعليمي">
+<meta property="og:title" content="مركز فاطمة الزهراء التعليمي">
+<meta property="og:description" content="تعليم يثمر نورًا، وتربية تُزهر إيمانًا. برامج في القرآن الكريم واللغة العربية والدراسات الإسلامية.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Amiri-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // theme before paint, no flash
+  (function(){
+    var p = new URLSearchParams(location.search).get('theme');
+    var s = null;
+    try { s = localStorage.getItem('fz-theme'); } catch(e){}
+    var d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', p === 'dark' || p === 'light' ? p : (s || d));
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container topbar__in">
+    <p class="topbar__note">تعليم يثمر نورًا، وتربية تُزهر إيمانًا</p>
+    <div class="topbar__links">
+      <a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">فيسبوك</a>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="https://t.me/fatema1777" target="_blank" rel="noopener">تليجرام</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header__in">
+    <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي، الصفحة الرئيسية">
+      <img class="brand__mark" src="assets/img/logo-teal.png" alt="" width="52" height="40" decoding="async">
+      <span class="brand__text">
+        <span class="brand__name">مركز فاطمة الزهراء</span>
+        <span class="brand__sub">التعليمي</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي">
+      <ul class="nav__list">
+        <li><a href="about.html">عن المركز</a></li>
+        <li><a href="programs.html">البرامج</a></li>
+        <li><a href="about.html#why">لماذا نحن</a></li>
+        <li><a href="register.html">التسجيل</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+      <div class="nav__foot">
+        <a class="btn btn--gold btn--sm" href="#trial">احجز جلسة تجريبية</a>
+        <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
+      </div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="lang lang--top" href="en/index.html" hreflang="en" lang="en">EN</a>
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.8 8.8 0 1 0 10.4 10.4Z"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm header__cta" href="#trial">احجز جلسة تجريبية</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light reveal">
+        <span class="eyebrow__line" aria-hidden="true"></span>
+        قرآن كريم · لغة عربية · دراسات إسلامية
+      </p>
+      <!-- ===== عنوان الهيرو: عدّل السطرين من هنا فقط ===== -->
+      <h1 class="hero__title reveal" id="heroTitle" style="--d:60ms">
+        <span class="hero__l1">من أول حرف…</span><br>
+        <span class="hero__l2">إلى إجازة بسند متصل</span>
+      </h1>
+      <p class="hero__lead reveal" style="--d:120ms">
+        مرحبًا بكم في مركز فاطمة الزهراء التعليمي، حيث نُقدّم برامج تعليمية متكاملة في القرآن الكريم،
+        اللغة العربية، والدراسات الإسلامية، بإشراف نخبة من المعلمين والمعلمات المؤهلين.
+      </p>
+      <div class="hero__actions reveal" style="--d:180ms">
+        <a class="btn btn--gold" href="#trial">
+          احجز جلسة تجريبية مجانية
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#programs">تعرّف على البرامج</a>
+      </div>
+      <ul class="hero__chips reveal" style="--d:240ms">
+        <li>معلمون ومعلمات مؤهلون</li>
+        <li>جداول دراسية مرنة</li>
+        <li>تقييم دوري وتقارير لأولياء الأمور</li>
+      </ul>
+    </div>
+
+    <div class="hero__art reveal" style="--d:120ms">
+      <div class="arch-wrap">
+      <svg class="arch" viewBox="0 0 420 540" role="img" aria-label="شعار مركز فاطمة الزهراء التعليمي">
+        <defs>
+          <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F9E6A8"/>
+            <stop offset=".45" stop-color="#EFBF2C"/>
+            <stop offset="1" stop-color="#B98A12"/>
+          </linearGradient>
+          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0B8479" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#02221F" stop-opacity=".65"/>
+          </linearGradient>
+          <clipPath id="archClip">
+            <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z"/>
+          </clipPath>
+        </defs>
+        <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z" fill="url(#archFill)"/>
+        <g clip-path="url(#archClip)" stroke="#F7DA8A" stroke-opacity=".16" fill="none">
+          <path d="M-20 470 210 180 440 470M-20 350 210 60 440 350M-20 230 210 -60 440 230"/>
+          <path d="M60 540 210 330 360 540M0 540 210 270 420 540"/>
+        </g>
+        <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z" fill="none" stroke="url(#goldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M46 498V218c0-52 34-79 78-101 34-17 62-34 86-57 24 23 52 40 86 57 44 22 78 49 78 101v280" fill="none" stroke="#F7DA8A" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 7"/>
+        <image href="assets/img/logo-white.png" x="64" y="208" width="292" height="244" preserveAspectRatio="xMidYMid meet"/>
+      </svg>
+      <div class="hero__badge">
+        <span class="hero__badge-top">إجازة قرآنية</span>
+        <span class="hero__badge-bot">بسند متصل</span>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>تلاوة القرآن والتجويد</span><i>◆</i>
+      <span>تحفيظ القرآن الكريم</span><i>◆</i>
+      <span>الدراسات الإسلامية</span><i>◆</i>
+      <span>الأخلاق الإسلامية</span><i>◆</i>
+      <span>تأسيس الأطفال</span><i>◆</i>
+      <span>إجازة بالسند المتصل</span><i>◆</i>
+      <span>تلاوة القرآن والتجويد</span><i>◆</i>
+      <span>تحفيظ القرآن الكريم</span><i>◆</i>
+      <span>الدراسات الإسلامية</span><i>◆</i>
+      <span>الأخلاق الإسلامية</span><i>◆</i>
+      <span>تأسيس الأطفال</span><i>◆</i>
+      <span>إجازة بالسند المتصل</span><i>◆</i>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about" aria-labelledby="aboutTitle">
+  <div class="container about__in">
+    <div class="about__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>نبذة عن المركز</p>
+      <h2 class="h2 reveal" id="aboutTitle" style="--d:40ms">مؤسسة تعليمية تبني جيلًا واعيًا متمسكًا بقيمه</h2>
+      <p class="lead reveal" style="--d:80ms">
+        يُعَدّ مركز فاطمة الزهراء التعليمي مؤسسة تعليمية تهدف إلى تقديم تعليم متميز في مجالات
+        القرآن الكريم، اللغة العربية، والدراسات الإسلامية، والأخلاق الإسلامية.
+      </p>
+      <p class="body reveal" style="--d:120ms">
+        نؤمن بأهمية بناء جيل واعٍ ومتمسك بقيمه، لذا نُوفّر بيئة تعليمية محفزة وآمنة،
+        بإشراف معلمين ذوي خبرة وكفاءة عالية.
+      </p>
+      <figure class="quote reveal" style="--d:160ms">
+        <svg class="quote__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34c0-8 3-13 9-16M20 34c0-8 3-13 9-16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <blockquote>تعليم يثمر نورًا، وتربية تُزهر إيمانًا</blockquote>
+      </figure>
+    </div>
+
+    <aside class="goals reveal" style="--d:100ms" aria-labelledby="goalsTitle">
+      <h3 class="goals__title" id="goalsTitle">أهداف المركز</h3>
+      <ol class="goals__list">
+        <li><span class="goals__num">١</span><p>تعليم الطلاب تلاوة القرآن الكريم وحفظه وتعليم أحكام التجويد.</p></li>
+        <li><span class="goals__num">٢</span><p>تنمية مهارات اللغة العربية قراءةً وكتابةً.</p></li>
+        <li><span class="goals__num">٣</span><p>تعزيز الفهم الصحيح للدين الإسلامي وقيمه السامية.</p></li>
+        <li><span class="goals__num">٤</span><p>توفير بيئة تعليمية تفاعلية تُشجّع على التفكير والاستفسار.</p></li>
+        <li><span class="goals__num">٥</span><p>إخراج جيل من حفظة كتاب الله يجمعون بين العلم والإيمان.</p></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section programs" id="programs" aria-labelledby="programsTitle">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>البرامج التعليمية</p>
+      <h2 class="h2 reveal" id="programsTitle" style="--d:40ms">ستة برامج، مسار واحد نحو العلم والإيمان</h2>
+      <p class="section-head__sub reveal" style="--d:80ms">
+        من أول حرف في كتاب الله إلى الإجازة بالسند المتصل، برامج متكاملة تناسب الأطفال والكبار.
+      </p>
+    </header>
+
+    <div class="grid grid--3">
+      <article class="card reveal" style="--d:0ms">
+        <span class="card__idx" aria-hidden="true">٠١</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 7.5c3.6-1.6 7-1.6 10 0v18c-3-1.6-6.4-1.6-10 0z"/><path d="M26 7.5c-3.6-1.6-7-1.6-10 0v18c3-1.6 6.4-1.6 10 0z"/><path d="M16 9v14"/></svg>
+        </span>
+        <h3 class="card__title">تلاوة القرآن الكريم والتجويد</h3>
+        <p class="card__text">يُعلّم هذا البرنامج الطلاب كيفية تلاوة القرآن الكريم بطريقة صحيحة، مع التركيز على أحكام التجويد، مما يُساعدهم على تحسين نطقهم وفهمهم للآيات.</p>
+      </article>
+
+      <article class="card reveal" style="--d:60ms">
+        <span class="card__idx" aria-hidden="true">٠٢</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L7.3 10.4l6.1-.8z"/><path d="M9 26h14"/></svg>
+        </span>
+        <h3 class="card__title">تحفيظ القرآن الكريم</h3>
+        <p class="card__text">يهدف هذا البرنامج إلى مساعدة الطلاب على حفظ أجزاء من القرآن الكريم، مع مراجعة مستمرة لضمان تثبيت الحفظ.</p>
+      </article>
+
+      <article class="card reveal" style="--d:120ms">
+        <span class="card__idx" aria-hidden="true">٠٣</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 4c-4.4 0-8 3.6-8 8 0 5.6 8 16 8 16s8-10.4 8-16c0-4.4-3.6-8-8-8z"/><path d="M16 4v-2"/><path d="M10 27h12"/></svg>
+        </span>
+        <h3 class="card__title">الدراسات الإسلامية</h3>
+        <p class="card__text">يُقدّم هذا البرنامج دروسًا في العقيدة، الفقه، السيرة النبوية، والتفسير، مما يُعزّز الفهم الصحيح للدين الإسلامي.</p>
+      </article>
+
+      <article class="card reveal" style="--d:0ms">
+        <span class="card__idx" aria-hidden="true">٠٤</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 26s-9-5.2-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.8-9 12-9 12z"/></svg>
+        </span>
+        <h3 class="card__title">تعليم الأخلاق الإسلامية</h3>
+        <p class="card__text">يُركّز هذا البرنامج على غرس القيم والأخلاق الإسلامية في نفوس الطلاب، مثل الصدق، الأمانة، الاحترام، والتسامح، من خلال الأنشطة اليومية والتطبيقات العملية.</p>
+      </article>
+
+      <article class="card reveal" style="--d:60ms">
+        <span class="card__idx" aria-hidden="true">٠٥</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect x="5" y="17" width="10" height="10" rx="2"/><rect x="17" y="17" width="10" height="10" rx="2"/><path d="M11 17V8l10 5"/><circle cx="11" cy="6" r="2"/></svg>
+        </span>
+        <h3 class="card__title">برنامج تأسيس الأطفال</h3>
+        <p class="card__text">يُخصَّص هذا البرنامج للأطفال في سن ما قبل المدرسة، ويهدف إلى تعليمهم الأساسيات الدينية واللغوية من خلال الألعاب التعليمية والأنشطة التفاعلية.</p>
+      </article>
+
+      <article class="card reveal card--feature" style="--d:120ms">
+        <span class="card__idx" aria-hidden="true">٠٦</span>
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="8"/><path d="M16 9.5l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z"/><path d="M11 20l-2 8 7-3 7 3-2-8"/></svg>
+        </span>
+        <h3 class="card__title">الحصول على إجازة في القرآن الكريم</h3>
+        <p class="card__text">يُوفّر هذا البرنامج فرصة للطلاب للحصول على إجازة في القرآن الكريم بالسند المتصل إلى رسول الله ﷺ، بإشراف معلمين ومعلمات مجازين.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="section why" id="why" aria-labelledby="whyTitle">
+  <div class="why__pattern" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section-head section-head--light">
+      <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__line" aria-hidden="true"></span>لماذا نحن</p>
+      <h2 class="h2 reveal" id="whyTitle" style="--d:40ms">خمسة أسباب تجعل المركز بيتًا للعلم</h2>
+    </header>
+
+    <ul class="why__grid">
+      <li class="why__item reveal" style="--d:0ms">
+        <span class="why__ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5 4.5-8 10-8s10 3 10 8"/><path d="M22 7l2-2 2 2-2 2z"/></svg>
+        </span>
+        <h3>معلمون مؤهلون</h3>
+        <p>فريق من المعلمين والمعلمات الحاصلين على شهادات معتمدة في مجالات تخصصهم.</p>
+      </li>
+      <li class="why__item reveal" style="--d:60ms">
+        <span class="why__ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 13h24M11 6v7M21 6v7"/></svg>
+        </span>
+        <h3>برامج مرنة</h3>
+        <p>جداول دراسية مرنة تتناسب مع احتياجات الطلاب.</p>
+      </li>
+      <li class="why__item reveal" style="--d:120ms">
+        <span class="why__ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M4 9h18a4 4 0 0 1 4 4v14H8a4 4 0 0 1-4-4z"/><path d="M8 9V6a2 2 0 0 1 2-2h16v16"/><path d="M10 16h10M10 21h7"/></svg>
+        </span>
+        <h3>دروس تفاعلية</h3>
+        <p>استخدام وسائل تعليمية حديثة لضمان تجربة تعليمية ممتعة وفعّالة.</p>
+      </li>
+      <li class="why__item reveal" style="--d:180ms">
+        <span class="why__ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 25V13M13 25V7M20 25v-8M27 25V11"/><path d="M3 25h26"/></svg>
+        </span>
+        <h3>متابعة مستمرة</h3>
+        <p>تقييم دوري لمستوى الطلاب وتقديم تقارير مفصلة لأولياء الأمور.</p>
+      </li>
+      <li class="why__item reveal" style="--d:240ms">
+        <span class="why__ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v14M19.5 12.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 3.9 7 1.9 7 5.4 0 1.6-1.6 2.6-3.6 2.6-1.6 0-2.9-.6-3.6-1.6"/></svg>
+        </span>
+        <h3>أسعار مناسبة للجميع</h3>
+        <p>أسعار مناسبة للجميع.</p>
+      </li>
+      <li class="why__quote reveal" style="--d:300ms">
+        <p>تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="section register" id="register" aria-labelledby="registerTitle">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>التسجيل والاشتراك</p>
+      <h2 class="h2 reveal" id="registerTitle" style="--d:40ms">خيارات تسجيل مرنة تناسب كل طالب</h2>
+      <p class="section-head__sub reveal" style="--d:80ms">نُوفّر خيارات تسجيل مرنة تتناسب مع احتياجات الطلاب، بما في ذلك:</p>
+    </header>
+
+    <div class="grid grid--3 opts">
+      <div class="opt reveal" style="--d:0ms">
+        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="23" cy="12" r="3.4"/><path d="M4 26c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><path d="M19.5 26c0-3.6 2.4-5.6 5.5-5.6"/></svg></span>
+        <h3>جلسات فردية أو جماعية</h3>
+        <p>اختر ما يناسب الطالب: حصة خاصة مع المعلم أو مجموعة صغيرة.</p>
+      </div>
+      <div class="opt reveal" style="--d:60ms">
+        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 13h24M11 6v7M21 6v7M10 19h4M18 19h4M10 23h4"/></svg></span>
+        <h3>جداول دراسية مرنة</h3>
+        <p>مواعيد تُبنى حول يومك، مع إمكانية التعديل مع المعلم.</p>
+      </div>
+      <div class="opt reveal" style="--d:120ms">
+        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9z"/><path d="M12 16l3 3 6-6"/></svg></span>
+        <h3>خطط اشتراك شهرية أو فصلية</h3>
+        <p>اختر الخطة التي تناسبك: اشتراك شهري أو اشتراك فصلي.</p>
+      </div>
+    </div>
+
+    <div class="cta-band reveal" style="--d:80ms">
+      <p class="cta-band__text">سجّل الآن أو احجز جلسة تجريبية مجانية للتعرّف على برامجنا التعليمية.</p>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="#trial">احجز جلسة تجريبية مجانية</a>
+        <a class="btn btn--outline" href="https://wa.me/201122920352" target="_blank" rel="noopener">تواصل على واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIAL FORM ============ -->
+<section class="section trial" id="trial" aria-labelledby="trialTitle">
+  <div class="container trial__in">
+    <div class="trial__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>جلسة تجريبية مجانية</p>
+      <h2 class="h2 reveal" id="trialTitle" style="--d:40ms">ابدأ بالتعرف علينا</h2>
+      <p class="body reveal" style="--d:80ms">
+        اكتب بياناتك واختر البرنامج الذي يهمك، وسنكمل معك التفاصيل على واتساب لتحديد الموعد المناسب.
+      </p>
+      <ul class="trial__points reveal" style="--d:120ms">
+        <li>التسجيل متاح للأطفال والكبار</li>
+        <li>جلسات فردية أو جماعية</li>
+        <li>متابعة وتقارير لأولياء الأمور</li>
+      </ul>
+    </div>
+
+    <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
+      <div class="field">
+        <label for="fName">الاسم</label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="اسم الطالب أو ولي الأمر" required>
+        <span class="field__err" data-err="fName"></span>
+      </div>
+      <div class="field">
+        <label for="fPhone">رقم الواتساب</label>
+        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+        <span class="field__err" data-err="fPhone"></span>
+      </div>
+      <div class="field">
+        <label for="fProgram">البرنامج</label>
+        <select id="fProgram" name="program" required>
+          <option value="" selected disabled>اختر البرنامج</option>
+          <option>تلاوة القرآن الكريم والتجويد</option>
+          <option>تحفيظ القرآن الكريم</option>
+          <option>الدراسات الإسلامية</option>
+          <option>تعليم الأخلاق الإسلامية</option>
+          <option>برنامج تأسيس الأطفال</option>
+          <option>الحصول على إجازة في القرآن الكريم</option>
+          <option>غير متأكد، أرغب في الاستشارة</option>
+        </select>
+        <span class="field__err" data-err="fProgram"></span>
+      </div>
+      <div class="field">
+        <label for="fAge">العمر <span class="hint">(اختياري)</span></label>
+        <input id="fAge" name="age" type="text" inputmode="numeric" placeholder="سن الطالب">
+      </div>
+      <div class="field field--full">
+        <label for="fNote">ملاحظات <span class="hint">(اختياري)</span></label>
+        <textarea id="fNote" name="note" rows="3" placeholder="الوقت المناسب للتواصل، مستوى الطالب، أي تفاصيل تحب إضافتها"></textarea>
+      </div>
+      <div class="form__foot">
+        <button class="btn btn--primary btn--block" type="submit">
+          إرسال الطلب على واتساب
+          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+        </button>
+        <p class="form__note">سيُفتح واتساب برسالة جاهزة تحتوي بياناتك، وتُرسل بضغطة واحدة.</p>
+        <p class="form__ok" id="formOk" role="status" hidden>تم تجهيز رسالتك في واتساب. أرسلها وسنرد عليك في أقرب وقت.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contactTitle">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>تواصل معنا</p>
+      <h2 class="h2 reveal" id="contactTitle" style="--d:40ms">نحن قريبون منك</h2>
+      <p class="section-head__sub reveal" style="--d:80ms">تابعنا وتواصل معنا مباشرة على القنوات التالية.</p>
+    </header>
+
+    <div class="socials">
+      <a class="social reveal" style="--d:0ms" href="https://wa.me/201122920352" target="_blank" rel="noopener">
+        <span class="social__ico social__ico--wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.4c.3-.1.6 0 .8.3l.8 1.4c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .6.5.8 1.3 1.5 2.1 2 .3.2.5.2.7 0l.6-.6c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.5.3.8-.2.9-1 1.6-2 1.6-1 0-2.5-.6-3.8-1.9-1.3-1.3-2-2.7-2-3.7 0-1 .7-1.9 1.5-2.1z"/></svg></span>
+        <span class="social__meta"><strong>واتساب</strong><span>للتواصل المباشر</span></span>
+        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </a>
+      <a class="social reveal" style="--d:60ms" href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">
+        <span class="social__ico social__ico--fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 8.5H17V5.6h-2.7c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.4v3h2.3V21h3.1v-7.1h2.3l.4-3h-2.7V9.7c0-.8.3-1.2.7-1.2z"/></svg></span>
+        <span class="social__meta"><strong>فيسبوك</strong><span>صفحة المركز</span></span>
+        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </a>
+      <a class="social reveal" style="--d:120ms" href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener">
+        <span class="social__ico social__ico--ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="1"/></svg></span>
+        <span class="social__meta"><strong>إنستجرام</strong><span>صور وريلز المركز</span></span>
+        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </a>
+      <a class="social reveal" style="--d:180ms" href="https://t.me/fatema1777" target="_blank" rel="noopener">
+        <span class="social__ico social__ico--tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 5L3.8 11.4c-.7.3-.7 1.2 0 1.4l4.1 1.3 1.6 4.6c.2.6 1 .7 1.4.2l2.2-2.5 4 2.9c.5.4 1.3.1 1.4-.5L22.6 6c.2-.7-.5-1.3-1.6-1z"/><path d="M8.2 13.6L19 7.2l-8.6 8.1"/></svg></span>
+        <span class="social__meta"><strong>تليجرام</strong><span>قناة المركز</span></span>
+        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </a>
+      <a class="social reveal" style="--d:240ms" href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener">
+        <span class="social__ico social__ico--yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M11 9.5l4 2.5-4 2.5z"/></svg></span>
+        <span class="social__meta"><strong>يوتيوب</strong><span>فيديوهات المركز</span></span>
+        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__in">
+    <div class="footer__brand">
+      <img src="assets/img/logo-white.png" alt="مركز فاطمة الزهراء التعليمي" width="86" height="72" loading="lazy" decoding="async">
+      <p class="footer__tag">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
+    </div>
+    <nav class="footer__nav" aria-label="روابط التذييل">
+      <a href="about.html">عن المركز</a>
+      <a href="programs.html">البرامج</a>
+      <a href="about.html#why">لماذا نحن</a>
+      <a href="register.html">التسجيل</a>
+      <a href="register.html#trial">جلسة تجريبية</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="footer__social" aria-label="حسابات المركز">
+      <a href="https://wa.me/201122920352" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14.5 8.5H17V5.6h-2.7c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.4v3h2.3V21h3.1v-7.1h2.3l.4-3h-2.7V9.7c0-.8.3-1.2.7-1.2z"/></svg></a>
+      <a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/></svg></a>
+      <a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام"><svg viewBox="0 0 24 24"><path d="M21 5L3.8 11.4c-.7.3-.7 1.2 0 1.4l4.1 1.3 1.6 4.6c.2.6 1 .7 1.4.2l2.2-2.5 4 2.9c.5.4 1.3.1 1.4-.5L22.6 6c.2-.7-.5-1.3-1.6-1z"/></svg></a>
+      <a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M11 9.5l4 2.5-4 2.5z"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© <span id="year">2026</span> مركز فاطمة الزهراء التعليمي. جميع الحقوق محفوظة.</p>
+    <p class="footer__made">قرآن كريم · لغة عربية · دراسات إسلامية</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+</button>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
