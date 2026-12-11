@@ -124,43 +124,8 @@
       </ul>
     </div>
 
-    <div class="hero__art reveal" style="--d:120ms">
-      <div class="arch-wrap">
-      <svg class="arch" viewBox="0 0 420 540" role="img" aria-label="شعار مركز فاطمة الزهراء التعليمي">
-        <defs>
-          <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#F9E6A8"/>
-            <stop offset=".45" stop-color="#EFBF2C"/>
-            <stop offset="1" stop-color="#B98A12"/>
-          </linearGradient>
-          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0B8479" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#02221F" stop-opacity=".65"/>
-          </linearGradient>
-          <linearGradient id="photoVeil" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#036A62" stop-opacity=".28"/>
-            <stop offset=".55" stop-color="#02211E" stop-opacity=".08"/>
-            <stop offset="1" stop-color="#02211E" stop-opacity=".55"/>
-          </linearGradient>
-          <clipPath id="archClip">
-            <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z"/>
-          </clipPath>
-        </defs>
-        <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z" fill="url(#archFill)"/>
-        <g clip-path="url(#archClip)" stroke="#F7DA8A" stroke-opacity=".16" fill="none">
-          <path d="M-20 470 210 180 440 470M-20 350 210 60 440 350M-20 230 210 -60 440 230"/>
-          <path d="M60 540 210 330 360 540M0 540 210 270 420 540"/>
-        </g>
-        <path d="M30 512V214c0-58 38-88 86-112 34-17 62-34 94-62 32 28 60 45 94 62 48 24 86 54 86 112v298Z" fill="none" stroke="url(#goldStroke)" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M46 498V218c0-52 34-79 78-101 34-17 62-34 86-57 24 23 52 40 86 57 44 22 78 49 78 101v280" fill="none" stroke="#F7DA8A" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 7"/>
-        <image href="assets/img/photo-hero.jpg" x="24" y="30" width="372" height="492" preserveAspectRatio="xMidYMid slice" clip-path="url(#archClip)"/>
-        <rect x="24" y="30" width="372" height="492" clip-path="url(#archClip)" fill="url(#photoVeil)"/>
-      </svg>
-      <div class="hero__badge">
-        <span class="hero__badge-top">إجازة قرآنية</span>
-        <span class="hero__badge-bot">بسند متصل</span>
-      </div>
-      </div>
+    <div class="hero__art reveal" style="--d:220ms">
+      <img class="hero__photo" src="assets/img/hero-kids-v2.webp" alt="طفل يقرأ القرآن الكريم" width="900" height="1220" fetchpriority="high" decoding="async">
     </div>
   </div>
 
@@ -181,14 +146,7 @@
     </div>
   </div>
 </section>
-  <section class="stats" aria-label="أرقام من المركز">
-    <div class="container stats__in">
-      <div class="stat reveal"><b>٦</b><span>برامج تعليمية متخصصة</span></div>
-      <div class="stat reveal" style="--d:80ms"><b>٥</b><span>أسباب تجعل المركز بيتًا للعلم</span></div>
-      <div class="stat reveal" style="--d:160ms"><b>٥</b><span>أهداف تربوية نعمل عليها</span></div>
-      <div class="stat reveal" style="--d:240ms"><b>٣</b><span>محاور: قرآن ولغة ودراسات</span></div>
-    </div>
-  </section>
+  
 
 <!-- ============ ABOUT ============ -->
 <section class="section about" id="about" aria-labelledby="aboutTitle">
@@ -211,7 +169,7 @@
     </div>
 
     <aside class="goals reveal" style="--d:100ms" aria-labelledby="goalsTitle">
-      <img class="goals__photo" src="assets/img/photo-about.jpg" alt="طالب يقرأ كتاب الله" width="820" height="420" loading="lazy" decoding="async">
+      <img class="goals__photo" src="assets/img/quran-open.jpg" alt="مصحف مفتوح" width="900" height="675" loading="lazy" decoding="async">
       <h3 class="goals__title" id="goalsTitle">أهداف المركز</h3>
       <ol class="goals__list">
         <li><span class="goals__num">١</span><p>تعليم الطلاب تلاوة القرآن الكريم وحفظه وتعليم أحكام التجويد.</p></li>
@@ -235,6 +193,9 @@
       </p>
     </header>
 
+    <figure class="prog__photo reveal">
+      <img src="assets/img/prog-banner.jpg" alt="مصحف مفتوح" width="1600" height="620" loading="lazy" decoding="async">
+    </figure>
     <div class="grid grid--3">
       <article class="card reveal" style="--d:0ms">
         <span class="card__idx" aria-hidden="true">٠١</span>
@@ -338,22 +299,19 @@
         <h3>أسعار مناسبة للجميع</h3>
         <p>أسعار مناسبة للجميع.</p>
       </li>
-      <li class="why__quote reveal" style="--d:300ms">
-        <p>تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
+      <li class="why__cta reveal" style="--d:300ms">
+        <span class="why__cta-orn" aria-hidden="true"></span>
+        <p>جاهز تبدأ معنا؟</p>
+        <a class="btn btn--gold btn--sm" href="#trial">احجز جلسة تجريبية</a>
       </li>
     </ul>
   </div>
 </section>
-  <section class="photoband" aria-label="من داخل المركز">
-    <div class="container photoband__in">
-      <figure class="photoband__media">
-        <img src="assets/img/photo-band.jpg" alt="طالب يحمل كتابه" width="760" height="1120" loading="lazy" decoding="async">
-      </figure>
-      <div class="photoband__copy">
-        <p class="photoband__eyebrow"><span></span>بيئة تعليمية آمنة</p>
-        <p class="photoband__quote">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
-        <p class="photoband__sub">متابعة مستمرة لكل طالب، وتقييم دوري، وتواصل مباشر مع أولياء الأمور.</p>
-      </div>
+  <section class="quoteband" aria-label="شعار المركز">
+    <div class="container quoteband__in">
+      <p class="quoteband__eyebrow"><span></span>بيئة تعليمية آمنة</p>
+      <p class="quoteband__quote">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
+      <p class="quoteband__sub">متابعة مستمرة لكل طالب، وتقييم دوري، وتواصل مباشر مع أولياء الأمور.</p>
     </div>
   </section>
 
@@ -408,9 +366,6 @@
         <li>جلسات فردية أو جماعية</li>
         <li>متابعة وتقارير لأولياء الأمور</li>
       </ul>
-      <figure class="trial__photo reveal" style="--d:160ms">
-        <img src="assets/img/photo-trial.jpg" alt="طالب أثناء المذاكرة" width="930" height="850" loading="lazy" decoding="async">
-      </figure>
     </div>
 
     <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
@@ -465,6 +420,10 @@
       <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>تواصل معنا</p>
       <h2 class="h2 reveal" id="contactTitle" style="--d:40ms">نحن قريبون منك</h2>
       <p class="section-head__sub reveal" style="--d:80ms">تابعنا وتواصل معنا مباشرة على القنوات التالية.</p>
+      <p class="contact__loc reveal" style="--d:120ms">
+        <svg class="contact__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>القاهرة، مصر</span>
+      </p>
     </header>
 
     <div class="socials">
@@ -505,6 +464,7 @@
     <div class="footer__brand">
       <img src="assets/img/logo-white.png" alt="مركز فاطمة الزهراء التعليمي" width="86" height="72" loading="lazy" decoding="async">
       <p class="footer__tag">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
+      <p class="footer__loc">القاهرة، مصر</p>
     </div>
     <nav class="footer__nav" aria-label="روابط التذييل">
       <a href="about.html">عن المركز</a>
@@ -533,5 +493,6 @@
 </button>
 
 <script src="assets/js/main.js" defer></script>
+<a class="wa-fab" href="https://wa.me/201122920352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.44 1.27 4.89L2 22l5.2-1.24a10 10 0 0 0 4.85 1.24h.01c5.54 0 10.04-4.5 10.04-10.05C22.1 6.5 17.6 2 12.05 2"/></svg></a>
 </body>
 </html>
