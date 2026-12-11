@@ -129,10 +129,6 @@
 
     <div class="hero__art reveal" style="--d:220ms">
       <figure class="arch">
-        <svg class="arch__star" viewBox="0 0 64 64" aria-hidden="true">
-          <polygon points="62.00,32.00 43.55,36.78 53.21,53.21 36.78,43.55 32.00,62.00 27.22,43.55 10.79,53.21 20.45,36.78 2.00,32.00 20.45,27.22 10.79,10.79 27.22,20.45 32.00,2.00 36.78,20.45 53.21,10.79 43.55,27.22"/>
-          <circle cx="32" cy="32" r="3.2"/>
-        </svg>
         <div class="arch__frame">
           <img class="arch__img" src="../assets/img/hero-kids-v5.jpg" alt="A child reading the Holy Qur&#39;an" width="900" height="1060" fetchpriority="high" decoding="async">
         </div>
@@ -219,7 +215,7 @@
     </header>
 
     <figure class="prog__photo reveal">
-      <img src="../assets/img/prog-banner.jpg" alt="An open Mushaf" width="1600" height="620" loading="lazy" decoding="async">
+      <img src="../assets/img/prog-banner.jpg" alt="A student reading a Mushaf" width="2400" height="900" loading="lazy" decoding="async">
     </figure>
     <div class="grid grid--3">
       <article class="card reveal" style="--d:0ms">
@@ -332,6 +328,11 @@
     </ul>
   </div>
 </section>
+  <div class="ornament-divider" aria-hidden="true">
+    <span></span>
+    <svg viewBox="0 0 64 64"><polygon points="62.00,32.00 43.55,36.78 53.21,53.21 36.78,43.55 32.00,62.00 27.22,43.55 10.79,53.21 20.45,36.78 2.00,32.00 20.45,27.22 10.79,10.79 27.22,20.45 32.00,2.00 36.78,20.45 53.21,10.79 43.55,27.22"/><circle cx="32" cy="32" r="3.4"/></svg>
+    <span></span>
+  </div>
   <section class="quoteband" aria-label="Center motto">
     <div class="container quoteband__in">
       <p class="quoteband__eyebrow"><span></span>A safe learning environment</p>
@@ -341,6 +342,7 @@
   </section>
 
 <!-- ============ REGISTER ============ -->
+
 <section class="section register" id="register" aria-labelledby="registerTitle">
   <div class="container">
     <header class="section-head">
@@ -367,7 +369,56 @@
       </div>
     </div>
 
-    <div class="cta-band reveal" style="--d:80ms">
+    <!-- ============ ARTICLES TEASER ============ -->
+<section class="section" id="articlesTeaser" aria-labelledby="articlesTeaserTitle">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>المقالات</p>
+      <h2 class="h2 reveal" id="articlesTeaserTitle" style="--d:40ms">مقالات من المركز</h2>
+      <p class="section-head__sub reveal" style="--d:80ms">أفكار عملية للأهل في اختيار الحلقة، والتأسيس، والمراجعة.</p>
+    </header>
+    <div class="teaser-grid">
+      <a class="teaser reveal" href="article-choose-halaqa.html">
+        <img src="../assets/img/article-1.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+        <span class="teaser__body">
+          <span class="teaser__title">إزاي تختار حلقة مناسبة لسن طفلك</span>
+          <span class="teaser__text">الحلقة المناسبة مش الأقرب جغرافيًا ولا الأرخص. قرار صغير بيحدد علاقة طفلك بالقرآن لسنين.</span>
+          <span class="teaser__more">اقرأ المقال</span>
+        </span>
+      </a>
+      <a class="teaser reveal" href="article-foundation-tajweed-hifz.html">
+        <img src="../assets/img/article-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+        <span class="teaser__body">
+          <span class="teaser__title">التأسيس ولا التجويد ولا التحفيظ؟ إيه الترتيب الصح</span>
+          <span class="teaser__text">الترتيب بيفرق في النتيجة. إيه اللي يبدأ بيه الطفل، وإمتى ينتقل للتالي.</span>
+          <span class="teaser__more">اقرأ المقال</span>
+        </span>
+      </a>
+      <a class="teaser reveal" href="article-memorization-mistakes.html">
+        <img src="../assets/img/article-3.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+        <span class="teaser__body">
+          <span class="teaser__title">أخطاء شائعة في التحفيظ بتضيّع الوقت</span>
+          <span class="teaser__text">أخطاء بسيطة في الطريقة بتخلي الحفظ يتبخر بعد أسبوع. دي أشهرها وإزاي تتجنبها.</span>
+          <span class="teaser__more">اقرأ المقال</span>
+        </span>
+      </a>
+    </div>
+    <div class="section-actions reveal"><a class="btn btn--ghost" href="articles.html">كل المقالات</a></div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS (API) ============ -->
+<section class="section reviews" id="reviews" aria-labelledby="reviewsTitle" hidden>
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>الآراء</p>
+      <h2 class="h2 reveal" id="reviewsTitle" style="--d:40ms">آراء أولياء الأمور</h2>
+    </header>
+    <div class="tgrid" id="tGrid"></div>
+  </div>
+</section>
+
+<div class="cta-band reveal" style="--d:80ms">
       <p class="cta-band__text">Sign up now or book a free trial session to explore our educational programs.</p>
       <div class="cta-band__actions">
         <a class="btn btn--primary" href="#trial">Book a free trial session</a>

@@ -242,21 +242,84 @@
     window.addEventListener('touchmove', hideFab, { passive: true });
   }
 
-  /* ---------- testimonials (data-driven) ---------- */
+  /* ---------- reviews from the API (section hides itself when empty) ---------- */
   var tGrid = document.getElementById('tGrid');
-  if (tGrid && window.TESTIMONIALS) {
+  if (tGrid && window.fetch) {
     var lang = (document.documentElement.lang || 'ar').slice(0, 2);
-    var items = (window.TESTIMONIALS[lang] || window.TESTIMONIALS.ar || []);
-    if (items.length) {
-      tGrid.innerHTML = items.map(function (t) {
-        return '<figure class="tcard reveal in">' +
+    var hostSec = tGrid.closest('section');
+    var esc = function (v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+    fetch('https://fatema-alzahraa.onrender.com/api/reviews', { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        clearTimeout(timer);
+        var list = Array.isArray(data) ? data : (data && (data.reviews || data.items || data.data)) || [];
+        list = list.filter(function (x) { return x && (x.body || x.text); });
+        if (!list.length) return;
+        tGrid.innerHTML = list.map(function (t) {
+          var n = Math.max(0, Math.min(5, parseInt(t.rating, 10) || 0));
+          var stars = '';
+          for (var i = 0; i < n; i++) {
+            stars += '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>';
+          }
+          var meta = [t.country, t.role_label].filter(Boolean).join(' \u00b7 ');
+          var name = t.name ? esc(t.name) : '';
+          return '<figure class="tcard reveal in">' +
+            '<span class="tcard__mark" aria-hidden="true">\u201d</span>' +
+            '<blockquote class="tcard__text">' + esc(t.body || t.text) + '</blockquote>' +
+            '<figcaption class="tcard__foot">' +
+            '<span class="tcard__ini" aria-hidden="true">' + esc((name || '\u2022').slice(0, 1)) + '</span>' +
+            '<span class="tcard__by"><span class="tcard__name">' + name + '</span>' +
+            (meta ? '<span class="tcard__role">' + esc(meta) + '</span>' : '') +
+            (stars ? '<span class="stars" role="img" aria-label="' + n + ' / 5">' + stars + '</span>' : '') +
+            '</span></figcaption></figure>';
+        }).join('');
+        if (hostSec) hostSec.hidden = false;
+      })
+      .catch(function () { clearTimeout(timer); demo(); });
+
+    var demo = function () {
+      if (!/[?&]demo=1/.test(location.search)) return;
+      var ar = [
+        ['منى عبد الرحمن', 'مصر', 'ولي أمر — حلقة التحفيظ', 'ابني بقى يجي البيت يسألني نسمّع إيه بكرة. ده لوحده كان كفاية بالنسبة لي. التعامل مع الأهل واضح، وبيقولوا الحقيقة في مستوى الطفل من غير تجميل.'],
+        ['عبد الله الحربي', 'السعودية', 'ولي أمر — برنامج التأسيس', 'اللي عجبني إنهم بدأوا من الأساس بدل ما يستعجلوا النتيجة. بنتي بقت تقرأ لوحدها بثقة، وده كان أهم من أي حاجة تانية.'],
+        ['فاطمة الكعبي', 'الإمارات', 'ولي أمر — حلقة التجويد', 'المعلمة صبورة جدًا وبتشرح لطفلي على قد سنه. المتابعة الأسبوعية معايا شخصيًا خلتني مطمنة إني عارفة هو واصل لفين.'],
+        ['يوسف العنزي', 'الكويت', 'ولي أمر — التحفيظ', 'كنت خايف يزهق بسرعة، لكن التنويع بين التسميع والمراجعة خلى الحلقة حاجة بيستناها. الأسلوب محترم ومش قاسي.'],
+        ['ريم الخطيب', 'الأردن', 'ولي أمر — الدراسات الإسلامية', 'الأسئلة اللي بتتفتح في البيت بعد الحلقة هي اللي بتفرق. بقى يفهم إن الدين مش درس بيخلص، ده أسلوب حياة.'],
+        ['إبراهيم موسى', 'نيجيريا', 'ولي أمر — برنامج الأطفال', 'التواصل سهل والمواعيد منتظمة، وأي استفسار بلاقي رد واضح. الأطفال بيحبوا المعلمين، وده أهم مقياس عندي.']
+      ];
+      var en = [
+        ['Mona Abdel Rahman', 'Egypt', 'Parent — Memorization circle', 'My son now comes home asking what we will revise tomorrow. That alone was enough for me. Communication with parents is clear, and they tell you the truth about your child\'s level.'],
+        ['Abdullah Al-Harbi', 'Saudi Arabia', 'Parent — Foundation program', 'What I liked is that they start from the basics instead of rushing results. My daughter reads on her own with confidence now, and that mattered more to me than anything else.'],
+        ['Fatima Al-Kaabi', 'UAE', 'Parent — Tajweed circle', 'The teacher is very patient and explains at my child\'s level. The weekly follow-up with me personally means I always know where he stands.'],
+        ['Yousef Al-Anzi', 'Kuwait', 'Parent — Memorization', 'I was worried he would get bored quickly, but mixing recitation with review made the circle something he looks forward to. Respectful, not harsh.'],
+        ['Reem Al-Khatib', 'Jordan', 'Parent — Islamic studies', 'The questions that come up at home after the circle are what make the difference. He understands that faith is not a lesson that ends.'],
+        ['Ibrahim Musa', 'Nigeria', 'Parent — Children program', 'Communication is easy and the times are consistent, and any question gets a clear answer. The children love the teachers, and that is my main measure.']
+      ];
+      var rows = (lang === 'en') ? en : ar;
+      var tag = (lang === 'en') ? 'Sample' : 'نموذج توضيحي';
+      var note = (lang === 'en')
+        ? 'This is a preview of the section layout. The live site shows real reviews only.'
+        : 'دي معاينة لشكل القسم. الموقع الحقيقي بيعرض آراء حقيقية بس.';
+      tGrid.innerHTML = '<p class="demo-note">' + note + '</p>' + rows.map(function (r) {
+        var stars = '';
+        for (var i = 0; i < 5; i++) stars += '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>';
+        return '<figure class="tcard tcard--demo">' +
+          '<span class="tcard__tag">' + tag + '</span>' +
           '<span class="tcard__mark" aria-hidden="true">\u201d</span>' +
-          '<blockquote class="tcard__text">' + t.text + '</blockquote>' +
-          '<figcaption class="tcard__foot"><span class="tcard__ini" aria-hidden="true">' + t.initial + '</span>' +
-          '<span class="tcard__role">' + t.role + '</span></figcaption></figure>';
+          '<blockquote class="tcard__text">' + r[3] + '</blockquote>' +
+          '<figcaption class="tcard__foot"><span class="tcard__ini" aria-hidden="true">' + r[0].slice(0, 1) + '</span>' +
+          '<span class="tcard__by"><span class="tcard__name">' + r[0] + '</span>' +
+          '<span class="tcard__role">' + r[2] + ' · ' + r[1] + '</span>' +
+          '<span class="stars" role="img" aria-label="5 / 5">' + stars + '</span></span></figcaption></figure>';
       }).join('');
-    } else {
-      tGrid.innerHTML = '<p class="tempty">' + (lang === 'en' ? 'Real parent reviews will be published here.' : 'آراء أولياء الأمور الحقيقية هتتنشر هنا.') + '</p>';
-    }
+      if (hostSec) hostSec.hidden = false;
+    };
+    demo();
   }
 })();
