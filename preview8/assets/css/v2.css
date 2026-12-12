@@ -2730,3 +2730,13 @@ body.page-dark main.bands > .section--tint { background: #F7F3E8 !important; }
 /* v61: نص لوحة «محتاج حاجة على مقاسك» الغامقة يبقى فاتح */
 .custom-cta .bullets, .custom-cta .bullets li { color: #E7EFEB !important; }
 .custom-cta .bullets li::marker { color: #D39F40; }
+
+/* ---------- v62: gold text links on light need real contrast ---------- */
+/* #D39F40 = 2.15:1 on cream. Small clickable text switches to #8F6416 (4.73:1 on cream, 5.23:1 on white).
+   Gold stays for fills, icons, eyebrows (decorative) and for links on dark surfaces. */
+.link-gold { color: #8F6416; }
+.link-gold:hover { color: #7A5512; }
+.faq summary:hover { color: var(--green); }
+.crumb a:hover { color: var(--green); }
+body.page-dark .link-gold,
+body.page-dark .link-gold:hover { color: #D39F40; }
