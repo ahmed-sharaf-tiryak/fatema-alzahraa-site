@@ -2708,3 +2708,25 @@ body.page-dark main.bands > .section--tint { background: #F7F3E8 !important; }
 
 /* v58: شيل الخط الرقيق فوق عنوان القسم (من نفس الزخرفة القديمة) */
 .section__head h2 { border-top: 0 !important; padding-top: 0 !important; }
+
+/* v59: نص الكارت الغامق (الباقة المميزة) يبان على الخلفية الغامقة */
+.plan--featured .plan__desc,
+.plan--featured .plan__dur,
+.plan--featured .plan__cur,
+.plan--featured .plan__note,
+.plan--featured .plan__features li,
+.plan--featured .plan__features li span { color: #E7EFEB !important; }
+.plan--featured .plan__name, .plan--featured h3 { color: #FDFFFF !important; }
+.plan--featured .plan__price { color: #D39F40 !important; }
+.plan--featured .plan__price small,
+.plan--featured .plan__per { color: #E7EFEB !important; }
+.plan--featured .plan__badge, .plan--featured .plan__badge * { color: #04211D !important; }
+.plan--featured .btn, .plan--featured .btn * { color: #04211D !important; }
+.plan--featured .plan__features li .i { color: #D39F40 !important; }
+
+/* v60: شارة «موصى بها» في كارت الباقة الغامق على قد الكلمة مش بعرض الكارت */
+.plan--featured > .plan__badge { align-self: flex-start; }
+
+/* v61: نص لوحة «محتاج حاجة على مقاسك» الغامقة يبقى فاتح */
+.custom-cta .bullets, .custom-cta .bullets li { color: #E7EFEB !important; }
+.custom-cta .bullets li::marker { color: #D39F40; }
