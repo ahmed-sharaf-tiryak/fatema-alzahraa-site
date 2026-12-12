@@ -1719,3 +1719,57 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 .tutor::after { top: 26px; inset-inline-start: 26px; }
 @media (max-width: 900px) { .tutor::after { top: 16px; inset-inline-start: 14px; } }
+
+/* ================= v17: صفحة تواصل بخلفية غامقة كاملة ================= */
+body.page-dark { background: #04211D; color: #E7EFEB; }
+body.page-dark .header { background: #04211D; border-bottom: 1px solid rgba(231, 239, 235, .12); }
+body.page-dark .header::after { display: none; }
+body.page-dark .nav a { color: #E7EFEB; }
+body.page-dark .nav a:hover, body.page-dark .nav a[aria-current="page"] { color: #D39F40; }
+body.page-dark .lang, body.page-dark .burger {
+  background: rgba(253, 255, 255, .07); border: 1px solid rgba(231, 239, 235, .22); color: #E7EFEB;
+}
+body.page-dark main > .section { background-color: transparent !important; background-image: none !important; }
+body.page-dark .banner__card {
+  background-color: #062A24; border: 1px solid rgba(211, 159, 64, .28);
+}
+body.page-dark h1, body.page-dark h2, body.page-dark h3, body.page-dark .card__title { color: #FDFFFF; }
+body.page-dark .gold, body.page-dark .eyebrow { color: #D39F40; }
+body.page-dark .lead, body.page-dark p, body.page-dark .section__head p, body.page-dark .card__text {
+  color: rgba(231, 239, 235, .84);
+}
+body.page-dark .section__head h2::after { opacity: .9; }
+body.page-dark .card {
+  background: #0A2E28; border-color: rgba(231, 239, 235, .16); box-shadow: none;
+}
+body.page-dark .card:hover { border-color: rgba(211, 159, 64, .45); }
+body.page-dark .card__medal {
+  background: rgba(211, 159, 64, .12); border-color: rgba(211, 159, 64, .55); color: #D39F40;
+}
+body.page-dark .link-gold { color: #D39F40; }
+body.page-dark .card .link-gold { border-top-color: rgba(231, 239, 235, .14); }
+body.page-dark .band { background: #062A24; border-top: 1px solid rgba(231, 239, 235, .12); }
+body.page-dark .footer { background: #03201C; border-top: 1px solid rgba(231, 239, 235, .12); }
+body.page-dark .footer a, body.page-dark .footer p { color: rgba(231, 239, 235, .78); }
+body.page-dark .footer a:hover { color: #D39F40; }
+body.page-dark .crumb, body.page-dark .crumb a { color: rgba(231, 239, 235, .65); }
+body.page-dark .topstrip { background: #03201C; }
+body.page-dark .btn--secondary { background: transparent; border-color: rgba(211, 159, 64, .55); color: #FDFFFF; }
+body.page-dark .skip { background: #D39F40; color: #04211D; }
+@media (max-width: 900px) {
+  body.page-dark .card { background: #0A2E28; }
+}
+body.page-dark .social a { color: #E7EFEB; border-color: rgba(231, 239, 235, .28); }
+body.page-dark .social a:hover { color: #D39F40; border-color: rgba(211, 159, 64, .6); }
+body.page-dark .band h2 { color: #FDFFFF; }
+body.page-dark .band p { color: rgba(231, 239, 235, .84); }
+
+/* v18: شبكة كروت قنوات التواصل — ٤ في صف، ٢×٢، ثم عمود واحد */
+.channels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.channels-grid > .card { height: 100%; }
+@media (max-width: 1200px) { .channels-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .channels-grid { grid-template-columns: 1fr; } }
+
+/* v19: مسافة بين الهيرو وبلوك الصورة */
+.banner + .tutor { padding-top: 58px; }
+@media (max-width: 900px) { .banner + .tutor { padding-top: 34px; } }
