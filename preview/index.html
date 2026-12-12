@@ -24,9 +24,6 @@
 <meta property="og:locale" content="ar_EG">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/IBMPlexSansArabic-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Amiri-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
@@ -39,6 +36,7 @@
     document.documentElement.setAttribute('data-theme', p === 'dark' || p === 'light' ? p : (s || d));
   })();
 </script>
+<link rel="preload" href="assets/fonts/Amiri-700.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -389,6 +387,15 @@
         <li>حصص فردية أونلاين</li>
         <li>متابعة وتقارير لأولياء الأمور</li>
       </ul>
+      <div class="trial__after reveal" style="--d:160ms">
+        <p class="trial__after-k">اللي يحصل بعد الإرسال</p>
+        <ol class="trial__steps">
+          <li>بنستلم بياناتك ونراجعها.</li>
+          <li>بنكلمك على واتساب لتحديد الموعد المناسب.</li>
+          <li>تبدأ الجلسة التجريبية المجانية، وبعدها تختار البرنامج المناسب.</li>
+        </ol>
+        <p class="trial__wa">محتاج تسأل قبل ما تسجّل؟ <a href="https://wa.me/201122920352" target="_blank" rel="noopener">كلّمنا على واتساب</a>.</p>
+      </div>
     </div>
 
     <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
