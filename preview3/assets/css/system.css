@@ -156,6 +156,12 @@ html.js .reveal.in{opacity:1;transform:none}
   .nav{gap:var(--s4)}
   .brand__name{font-size:18px}
 }
+@media (max-width:380px){
+  .brand__name{font-size:13px;max-width:104px}
+  .header__in{gap:var(--s2);padding-inline:var(--s4)}
+  .header__end{gap:var(--s2)}
+  .brand__mark{width:28px}
+}
 @media (max-width:560px){
   .header__end .btn{display:none}
   .brand__name{font-size:15px}

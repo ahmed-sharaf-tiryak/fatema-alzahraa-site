@@ -9,7 +9,7 @@
 .hero__rule{display:block;width:48px;height:1px;background:var(--gold);margin-block-end:var(--s4)}
 .hero__label{font-size:var(--t-label);line-height:1.6;font-weight:600;color:rgba(247,242,231,.82);margin:0}
 .hero__display{
-  font-family:var(--f-quran);font-weight:700;font-size:clamp(36px,6vw,86px);line-height:1.15;text-wrap:balance;
+  font-family:var(--f-quran);font-weight:700;font-size:clamp(32px,9vw,86px);line-height:1.15;text-wrap:balance;
   color:var(--paper);margin:var(--s4) 0 0;
 }
 .hero__lead{font-size:var(--t-lead);line-height:1.85;color:rgba(247,242,231,.86);max-width:620px;margin:var(--s4) 0 0}
