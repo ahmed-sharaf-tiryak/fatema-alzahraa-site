@@ -7,7 +7,7 @@
 /* ---------- 1) Appear (Layer in View) ---------- */
 html.fx-on .fx-appear {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(.985);
+  transform: translate3d(0, 26px, 0);
   transition: opacity .70s cubic-bezier(.22,.61,.36,1),
               transform .80s cubic-bezier(.16,.84,.24,1);
   transition-delay: calc(var(--fx-d, 0) * 1ms);
@@ -17,7 +17,7 @@ html.fx-on .fx-appear.is-in { opacity: 1; transform: none; }
 /* ترقية الـreveal الموجود بدل ما نركّب عليه حركة تانية */
 html.js .reveal {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(.985);
+  transform: translate3d(0, 26px, 0);
   transition: opacity .70s cubic-bezier(.22,.61,.36,1),
               transform .80s cubic-bezier(.16,.84,.24,1);
   transition-delay: calc(var(--fx-d, 0) * 1ms);
