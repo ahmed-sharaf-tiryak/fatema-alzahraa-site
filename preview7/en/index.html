@@ -14,7 +14,39 @@
 <link rel="stylesheet" href="../assets/css/v2.css">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','Review '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
-<script>document.addEventListener('DOMContentLoaded',function(){var bar=document.querySelector('.statsbar');if(!bar)return;var cells=bar.querySelectorAll('[data-stat]');var lang=(document.documentElement.lang||'ar').toLowerCase();var nf=new Intl.NumberFormat(lang.indexOf('en')===0?'en-US':'ar-EG');fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d)return;Array.prototype.forEach.call(cells,function(el){var v=d[el.getAttribute('data-stat')];if(typeof v==='number'&&v>0)el.textContent=nf.format(v);});}).catch(function(){});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+var bar=document.querySelector('.statsbar');if(!bar)return;
+var cells=[].slice.call(bar.querySelectorAll('[data-stat]'));
+var isEn=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
+var LOC=isEn?'en-US':'ar-EG';
+var nf0=new Intl.NumberFormat(LOC);
+var nf1=new Intl.NumberFormat(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+var MAP={'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u066b':'.'};
+function parseNum(t){var s=String(t).replace(/[\u0660-\u0669\u066b]/g,function(c){return MAP[c]||c;}).replace(/[^0-9.]/g,'');var v=parseFloat(s);return isFinite(v)?v:null;}
+function isDec(el){return el.getAttribute('data-dec')==='1';}
+function render(el,v){el.textContent=isDec(el)?nf1.format(v):nf0.format(Math.round(v));}
+var targets=cells.map(function(el){return parseNum(el.textContent);});
+cells.forEach(function(el,i){var v=targets[i];if(v!==null&&Math.abs(v-Math.round(v))>0.001)el.setAttribute('data-dec','1');});
+var started=false;
+function final(){cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]);});}
+function setData(d){if(!d)return;cells.forEach(function(el,i){var v=d[el.getAttribute('data-stat')];if(typeof v==='number'&&v>0){targets[i]=v;if(!started)render(el,v);}});}
+function run(){
+  if(started)return;started=true;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return;}
+  cells.forEach(function(el){var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';});
+  var dur=1400,t0=null;
+  function tick(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/dur);var e=1-Math.pow(1-p,3);
+    cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]*e);});
+    if(p<1){requestAnimationFrame(tick);}else{final();}}
+  cells.forEach(function(el,i){if(targets[i]!==null)render(el,0);});
+  requestAnimationFrame(tick);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();run();}});},{threshold:0.35});
+  io.observe(bar);
+}else{run();}
+fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(setData).catch(function(){});
+});</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +65,7 @@
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="Fatima Al-Zahraa Educational Center">
-      <img class="brand__logo" src="../assets/img/logo-full-green.png" alt="Fatima Al-Zahraa Educational Center" width="287" height="240" decoding="async">
+      <img class="brand__logo" src="../assets/img/logo-full-green.png" alt="Fatima Al-Zahraa Educational Center" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span>
     </a>
     <nav class="nav" aria-label="Main navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a href="testimonials.html">Reviews</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
     <div class="header__end">
@@ -60,11 +92,17 @@
           <a class="btn btn--secondary" href="programs.html">See the programs</a>
         </div>
       </div>
-      <div class="mihrab">
-        <div class="mihrab__inner">
-          <img src="../assets/img/hero-mihrab.jpg" alt="A Quran on a wooden stand inside the center" width="1200" height="1600" fetchpriority="high" decoding="async">
-        </div>
-      </div>
+      <div class="crest crest--lg crest--hero"><svg class="crest__frame" viewBox="0 0 100 132" preserveAspectRatio="none" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg><img class="crest__logo" src="../assets/img/logo-full-white.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240"><span class="crest__badge"><span class="crest__badge-t">Ijazah</span><span class="crest__badge-s">Connected chain</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Why you can be confident">
+  <div class="wrap"><div class="trust__grid"><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-badge-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></svg></span></span><span>Certified ijazah</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span></span><span>One-to-one online</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span></span><span>A record for every lesson</span></div></div>
+<div class="statsbar">
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">20</span><span class="statsbar__lbl">Teachers</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">150</span><span class="statsbar__lbl">Students</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students_per_teacher">7.5</span><span class="statsbar__lbl">Average students per teacher</span></div>
     </div>
   </div>
 </section>
@@ -74,17 +112,11 @@
       <span class="tutor__orn" aria-hidden="true"></span>
       <img src="../assets/img/teacher-hero.webp" alt="Illustrative image" width="900" height="1200" loading="lazy" decoding="async">
     </figure>
-    <div class="statsbar">
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">20</span><span class="statsbar__lbl">Teachers</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">150</span><span class="statsbar__lbl">Students</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students_per_teacher">7.5</span><span class="statsbar__lbl">Average students per teacher</span></div>
-    </div>
+    
   </div>
 </section>
 
-<section class="trust" aria-label="Why you can be confident">
-  <div class="wrap"><div class="trust__grid"><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-badge-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></svg></span></span><span>Certified ijazah</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span></span><span>One-to-one online</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span></span><span>A record for every lesson</span></div></div></div>
-</section>
+
 
 <div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
 

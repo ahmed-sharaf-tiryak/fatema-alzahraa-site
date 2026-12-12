@@ -31,7 +31,7 @@
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
-      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async">
+      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">مركز فاطمة الزهراء التعليمي</span><span class="brand__name brand__name--short">مركز فاطمة الزهراء</span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي"><a href="about.html">عن المركز</a><a href="programs.html">البرامج</a><a href="packages.html">الباقات</a><a href="articles.html">المقالات</a><a href="testimonials.html">الآراء</a><a href="faq.html">الأسئلة</a><a href="contact.html">تواصل معنا</a></nav>
     <div class="header__end">
@@ -74,9 +74,35 @@
           <label for="fChild">اسم الطالب <span class="hint">(اختياري)</span></label>
           <input id="fChild" name="child_name" type="text" placeholder="اسم الطالب">
         </div>
-        <div class="field">
-          <label for="fAge">سن الطالب <span class="hint">(اختياري)</span></label>
-          <input id="fAge" name="child_age" type="text" inputmode="numeric" placeholder="مثال: 8">
+        <div class="fieldgroup">
+        <div class="field" data-field="country">
+          <label for="fCountry">الدولة <span class="req">*</span></label>
+          <select id="fCountry" name="country" aria-describedby="fCountryErr"><option value="مصر" selected>مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="فلسطين">فلسطين</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="تركيا">تركيا</option><option value="__other">أخرى</option></select>
+          <span class="field__err" id="fCountryErr" data-err="fCountry"></span>
+        </div>
+        <div class="field" id="fCountryOtherWrap" hidden>
+          <label for="fCountryOther">اسم الدولة <span class="req">*</span></label>
+          <input id="fCountryOther" name="country_other" type="text">
+          <span class="field__err" id="fCountryOtherErr" data-err="fCountryOther"></span>
+        </div>
+        <div class="field" data-field="age">
+          <label for="fAge">سن الطالب <span class="req">*</span></label>
+          <select id="fAge" name="student_age" aria-describedby="fAgeErr">
+            <option value="">اختر…</option>
+            <option value="lt6">أقل من ٦</option><option value="6-9">٦-٩</option><option value="10-13">١٠-١٣</option>
+            <option value="14-17">١٤-١٧</option><option value="18-25">١٨-٢٥</option><option value="gt25">أكبر من ٢٥</option>
+          </select>
+          <span class="field__err" id="fAgeErr" data-err="fAge"></span>
+        </div>
+        <div class="field" data-field="teacher">
+          <label id="fTeacherLbl">تفضيل المعلم <span class="req">*</span></label>
+          <div class="seg" role="radiogroup" aria-labelledby="fTeacherLbl">
+            <label class="seg__opt"><input type="radio" name="teacher_preference" value="male"><span>معلم</span></label>
+            <label class="seg__opt"><input type="radio" name="teacher_preference" value="female"><span>معلمة</span></label>
+            <label class="seg__opt"><input type="radio" name="teacher_preference" value="any" checked><span>لا يهم</span></label>
+          </div>
+          <span class="field__err" id="fTeacherErr" data-err="fTeacher"></span>
+        </div>
         </div>
         <div class="field field--full">
           <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
@@ -183,17 +209,26 @@
     if(w) w.classList.toggle('has-error',!!msg); if(s) s.textContent=msg||'';
     f.setAttribute('aria-invalid',msg?'true':'false');}
   function v(n){var e=form.elements[n]; return e&&typeof e.value==='string'?e.value.trim():'';}
+  var cs=document.getElementById('fCountry'), cw=document.getElementById('fCountryOtherWrap');
+  if(cs&&cw){cs.addEventListener('change',function(){cw.hidden=cs.value!=='__other';});}
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=v('name'), phone=v('phone'), digits=phone.replace(/[^\d]/g,''), bad=false;
     if(name.length<2){setErr('fName','اكتب الاسم من فضلك'); bad=true;} else setErr('fName','');
     if(digits.length<8){setErr('fPhone','اكتب رقم موبايل صحيح'); bad=true;} else setErr('fPhone','');
-    if(bad){var f=form.querySelector('.has-error input'); if(f) f.focus(); return;}
+        var country=v('country'), other=v('country_other'), age=v('student_age');
+    var teacher=(form.querySelector('input[name="teacher_preference"]:checked')||{}).value||'';
+    if(!country){setErr('fCountry','اختار الدولة'); bad=true;} else setErr('fCountry','');
+    if(country==='__other' && other.length<2){setErr('fCountryOther','اكتب اسم الدولة'); bad=true;} else setErr('fCountryOther','');
+    if(!age){setErr('fAge','اختار سن الطالب'); bad=true;} else setErr('fAge','');
+    var tw=form.querySelector('[data-field="teacher"]');
+    if(tw){tw.classList.toggle('has-error',!teacher);var ts=tw.querySelector('.field__err');if(ts)ts.textContent=teacher?'':'اختار تفضيل المعلم';}
+    if(!teacher)bad=true;
+    if(bad){var f=form.querySelector('.has-error input,.has-error select'); if(f) f.focus(); return;}
     if(okBox) okBox.hidden=true; if(failBox) failBox.hidden=true;
     if(btn){btn.disabled=true; btn.classList.add('is-busy');} if(lab) lab.textContent='بنرسل...';
-    var age=v('child_age').replace(/[^\d]/g,'');
-    var payload={name:name,phone:phone,child_name:v('child_name')||null,
-      child_age:age?parseInt(age,10):null,program:v('program')||null,notes:v('notes')||null,locale:'ar'};
+    var payload={name:name,phone:phone,child_name:v('child_name')||null,child_age:null,student_age:age,country:country==='__other'?other:country,teacher_preference:teacher,program:v('program')||null,notes:v('notes')||null,locale:'ar'};
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){ if(!r.ok) throw new Error('bad'); if(okBox) okBox.hidden=false; form.reset(); })
       .catch(function(){ if(failBox) failBox.hidden=false; })

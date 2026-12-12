@@ -1811,3 +1811,213 @@ body.page-dark .link-gold:hover { color: #E7C27A; }
 .card--ico { display: flex; flex-direction: column; }
 .card--ico .link-gold { margin-top: auto; }
 .card--ico .card__head { margin-bottom: 10px; }
+
+/* v22: أرقام الشريط بعدّاد — أرقام بعرض ثابت حتى لا يتزحزح الشريط أثناء العد */
+.statsbar__num { font-variant-numeric: tabular-nums; }
+
+/* ================= v23: كروت الباقات والبرامج + شعار داخل إطار المحراب ================= */
+/* --- كارت الباقة: رأس، سعر على سطر واحد، فاصل ذهبي، خصائص، زرار في القاع --- */
+.plan { padding: 24px; border-radius: 22px; }
+.plan__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 0; }
+.plan__titles { min-width: 0; }
+.plan__name { margin: 0; font-family: var(--font-head); font-size: 20px; line-height: 1.4; color: var(--green); }
+.plan__dur { margin: 4px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink2); }
+.plan__price { display: flex; align-items: baseline; gap: 5px; margin: 12px 0 0; min-height: 52px; }
+.plan__amt { font-family: var(--font-head); font-weight: 700; font-size: 44px; line-height: 1; color: #1E5631; }
+.plan__cur { font-family: var(--font-body); font-size: 14px; font-weight: 700; color: var(--ink2); }
+.plan__price--text { display: block; }
+.plan__price--text .plan__amt { font-size: 16px; line-height: 1.45; }
+.plan__rule { display: block; height: 1px; margin: 0 0 16px; background: linear-gradient(to left, rgba(211,159,64,.55), rgba(211,159,64,.05)); }
+.plan__features { margin: 0 0 20px; }
+.plan__badge {
+  position: static; margin: 2px 0 0; white-space: nowrap;
+  background: rgba(211,159,64,.14); color: #D39F40; border: 1px solid rgba(211,159,64,.45);
+  font-size: 11px; font-weight: 700; line-height: 1.6; padding: 3px 10px; border-radius: 999px;
+}
+.plan .btn { margin-top: auto; width: 100%; }
+.plan--featured { border: 1.5px solid #D39F40; }
+body.page-dark .plan { background: #0A2E28; border: 1px solid rgba(231,239,235,.16); }
+body.page-dark .plan--featured { border: 1.5px solid #D39F40; }
+body.page-dark .plan__name { color: #FDFFFF; }
+body.page-dark .plan__dur { color: rgba(231,239,235,.72); }
+body.page-dark .plan__amt { color: #D39F40; }
+body.page-dark .plan__cur { color: rgba(231,239,235,.8); }
+body.page-dark .plan__features li { color: rgba(231,239,235,.84); }
+body.page-dark .plan__features .i { color: #D39F40; }
+
+/* شبكة الباقات: ٤ / ٢×٢ / ١ */
+.plans-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1200px) { .plans-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .plans-grid { grid-template-columns: 1fr; } }
+
+/* --- كارت البرامج على الصفحات الغامقة --- */
+body.page-dark .card--ico {
+  padding: 22px; border-radius: 22px; border: 1px solid rgba(211,159,64,.2);
+  background: linear-gradient(180deg, rgba(211,159,64,.07), rgba(211,159,64,0) 160px), #0A2E28;
+}
+body.page-dark .card--ico:hover { border-color: rgba(211,159,64,.45); }
+body.page-dark .card--ico .card__head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+body.page-dark .card--ico .card__medal { width: 44px; height: 44px; background: rgba(211,159,64,.1); border: 1px solid rgba(211,159,64,.45); color: #D39F40; }
+body.page-dark .card--ico .card__medal .i { width: 20px; height: 20px; }
+body.page-dark .card--ico .card__head-t { display: block; min-width: 0; }
+body.page-dark .card--ico .card__title { font-size: 19px; line-height: 1.35; margin: 0; color: #FDFFFF; }
+body.page-dark .card--ico .level {
+  display: inline-block; margin: 0 0 12px; font-size: 11.5px; line-height: 1.5;
+  padding: 3px 10px; border-radius: 999px; background: rgba(211,159,64,.12);
+  color: #D39F40; border: 1px solid rgba(211,159,64,.25);
+}
+body.page-dark .card--ico .card__text { font-size: 14px; line-height: 1.75; color: rgba(231,239,235,.82); margin: 0; }
+body.page-dark .card--ico .link-gold { justify-content: flex-start; margin-top: auto; padding-top: 16px; font-size: 13.5px; }
+
+/* --- شعار داخل إطار محراب (مكوّن واحد بحجمين) --- */
+.crest {
+  position: relative; width: var(--crest-w, 112px); height: calc(var(--crest-w, 112px) * 1.32);
+  flex: none; color: #D39F40; margin-bottom: calc(var(--crest-w, 112px) * .2);
+}
+.crest--sm { --crest-w: 104px; }
+.crest--lg { --crest-w: 240px; }
+.crest__frame { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.crest__frame path { fill: none; stroke: currentColor; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.crest__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60%; height: auto; }
+.crest__badge {
+  position: absolute; bottom: 0; inset-inline-end: calc(var(--crest-w, 112px) * -.16); transform: translateY(30%);
+  background: var(--crest-badge-bg, #04211D); border: 1px solid rgba(211,159,64,.55); border-radius: 7px;
+  padding: 5px 8px; display: grid; gap: 0; text-align: center; white-space: nowrap;
+}
+.crest__badge-t { font-size: 10px; font-weight: 700; line-height: 1.5; color: #D39F40; }
+.crest__badge-s { font-size: 8px; line-height: 1.5; color: rgba(231,239,235,.7); }
+body:not(.page-dark) .crest__badge { --crest-badge-bg: #FFFFFF; }
+body:not(.page-dark) .crest__badge-s { color: rgba(6,42,36,.62); }
+.crest--hero { --crest-w: 240px; margin-inline: auto; }
+@media (max-width: 900px) {
+  .crest--sm { --crest-w: 84px; }
+  .crest--lg { --crest-w: 160px; }
+}
+
+/* بانر الصفحات الداخلية: نص + شعار على الجنب التاني */
+.banner__card--split { display: grid; grid-template-columns: 1fr auto; gap: 44px; align-items: center; }
+.banner__card--split .banner__text { min-width: 0; }
+@media (max-width: 900px) {
+  .banner__card--split { grid-template-columns: 1fr; gap: 22px; }
+  .banner__card--split .crest { justify-self: start; }
+}
+
+/* ================= v24: مودال طلب الباقة المخصصة ================= */
+.modal[hidden] { display: none; }
+.modal { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; }
+.modal__overlay { position: absolute; inset: 0; background: rgba(3, 20, 17, .74); }
+.modal__panel {
+  position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow: auto;
+  background: #062A24; border: 1px solid rgba(211, 159, 64, .38); border-radius: 20px;
+  padding: 26px 24px 22px; color: #E7EFEB; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+.modal__x {
+  position: absolute; top: 12px; inset-inline-end: 14px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(253, 255, 255, .06); border: 1px solid rgba(231, 239, 235, .22); color: #E7EFEB;
+  font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
+.modal__x:hover { border-color: rgba(211, 159, 64, .6); color: #D39F40; }
+.modal__title { font-family: var(--font-head); font-size: 24px; line-height: 1.4; margin: 0 0 6px; color: #FDFFFF; }
+.modal__sub { margin: 0 0 18px; font-size: 13.5px; line-height: 1.8; color: rgba(231, 239, 235, .72); }
+.field { display: grid; gap: 6px; margin-bottom: 12px; }
+.field label { font-size: 13px; font-weight: 700; color: #E7EFEB; }
+.field__opt { font-weight: 400; color: rgba(231, 239, 235, .55); }
+.field input, .field select, .field textarea {
+  width: 100%; background: rgba(253, 255, 255, .05); border: 1px solid rgba(231, 239, 235, .22);
+  border-radius: 12px; padding: 11px 13px; color: #FDFFFF; font-family: inherit; font-size: 14px;
+}
+.field textarea { resize: vertical; min-height: 62px; }
+.field select option { background: #062A24; color: #FDFFFF; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(231, 239, 235, .38); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: #D39F40; box-shadow: 0 0 0 3px rgba(211, 159, 64, .18);
+}
+.field--err input, .field--err select { border-color: #D9776F; }
+.field__err { font-size: 12px; line-height: 1.6; color: #F0A7A0; min-height: 0; }
+.field__err:empty { display: none; }
+.modal__submit { width: 100%; justify-content: center; margin-top: 6px; }
+.modal__status { margin: 14px 0 0; font-size: 13.5px; line-height: 1.8; }
+.modal__status--ok { color: #9FD3B4; }
+.modal__status--err { color: #F0A7A0; }
+.modal__status a { color: #D39F40; font-weight: 700; margin-inline-start: 4px; }
+
+/* ================= v25: اسم المركز في الهيدر جانب اللوجو ================= */
+.brand__name {
+  font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.25;
+  color: #1E5631; white-space: nowrap; letter-spacing: 0;
+}
+body.page-dark .brand__name { color: #D39F40; }
+.brand__name--short { display: none; }
+@media (max-width: 1100px) { .brand__name { font-size: 17px; } }
+@media (max-width: 760px) { .brand__name { font-size: 15px; } }
+@media (max-width: 560px) {
+  .brand__name--full { display: none; }
+  .brand__name--short { display: inline; }
+  .brand__name { font-size: 14px; }
+  .brand { gap: 8px; }
+}
+
+/* ================= v26: حقول الدولة والسن وتفضيل المعلم ================= */
+.fieldgroup {
+  display: grid; gap: 10px; padding: 14px 14px 2px; margin: 0 0 12px;
+  border: 1px solid var(--line, #E7EFEB); border-radius: 14px; background: #F7FBF9;
+}
+.fieldgroup__t { font-size: 12px; font-weight: 700; color: #1E5631; }
+body.page-dark .fieldgroup, .modal .fieldgroup {
+  border-color: rgba(231, 239, 235, .14); background: rgba(253, 255, 255, .03);
+}
+body.page-dark .fieldgroup__t, .modal .fieldgroup__t { color: #D39F40; }
+.req { color: #D39F40; font-weight: 700; }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg__opt { position: relative; display: inline-flex; }
+.seg__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg__opt span {
+  display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line, #E7EFEB); background: #fff; font-size: 13px; color: #1E5631; cursor: pointer;
+}
+.seg__opt input:checked + span { background: #1E5631; border-color: #1E5631; color: #fff; }
+.seg__opt input:focus-visible + span { outline: 2px solid #D39F40; outline-offset: 2px; }
+body.page-dark .seg__opt span, .modal .seg__opt span {
+  background: rgba(253, 255, 255, .05); border-color: rgba(231, 239, 235, .22); color: #E7EFEB;
+}
+body.page-dark .seg__opt input:checked + span, .modal .seg__opt input:checked + span {
+  background: rgba(211, 159, 64, .18); border-color: #D39F40; color: #FDFFFF;
+}
+.field--err .seg, .has-error .seg { outline: 1px solid #D9776F; outline-offset: 2px; border-radius: 999px; }
+.plan__price { gap: 2px; }
+
+/* ================= v27: كروت الثقة فوق بلوك الصورة وبشكل مدمج ================= */
+.banner + .trust { padding-top: 58px; }
+@media (max-width: 900px) { .banner + .trust { padding-top: 34px; } }
+.trust__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.trust__item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border: 1px solid #E7EFEB; border-radius: 14px; background: #FDFFFF;
+  font-size: 14.5px; font-weight: 700; color: #1E5631; line-height: 1.45;
+}
+.trust__item .iconbox {
+  width: 34px; height: 34px; border-radius: 9px; flex: none;
+  background: rgba(211, 159, 64, .12); border: 1px solid rgba(211, 159, 64, .32); color: #A97A2B;
+  display: grid; place-items: center;
+}
+.trust__item .iconbox .i { width: 18px; height: 18px; }
+.statsbar { margin: 18px auto 0; }
+@media (max-width: 900px) {
+  .trust__grid { grid-template-columns: 1fr; gap: 10px; }
+  .trust__item { padding: 10px 14px; font-size: 14px; }
+  .trust { padding-bottom: 96px; }
+  .statsbar { margin-top: 14px; }
+}
+
+/* ================= v28: تصحيحات — الحقول المخفية، شارة المستوى، ألوان الشعار داخل البانر ================= */
+.field[hidden], #cfCountryOtherWrap[hidden], #fCountryOtherWrap[hidden] { display: none !important; }
+body.page-dark .card--ico .level { align-self: flex-start; width: fit-content; }
+.crest { --crest-badge-bg: #062A24; }
+body:not(.page-dark) .crest__badge { --crest-badge-bg: #062A24; }
+body:not(.page-dark) .crest__badge-s { color: rgba(231, 239, 235, .7); }
+
+/* ================= v29: اللوجو أكبر وموسّط في جسم القوس ================= */
+.crest__logo { top: 58%; width: 72%; }
+
+/* v30: ضبط مقاس اللوجو داخل القوس */
+.crest__logo { top: 64%; width: 66%; }
