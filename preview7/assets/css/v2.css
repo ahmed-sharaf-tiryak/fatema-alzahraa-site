@@ -253,7 +253,6 @@ h1 {
 h1 .gold { color: var(--gold); }
 .lead {
   margin: 20px 0 0;
-  max-width: 62ch;
   font-size: 17px;
   line-height: 1.9;
   color: var(--ink2);
@@ -391,7 +390,7 @@ h1 .gold { color: var(--gold); }
 /* ---------- الأقسام ---------- */
 .section { padding: var(--pad) 0; }
 .section--tint { background: #F7FBF9; }
-.section__head { max-width: 62ch; margin-bottom: 48px; }
+.section__head { margin-bottom: 48px; }
 .section__head--center { margin-inline: auto; text-align: center; }
 h2 {
   margin: 12px 0 0;
@@ -575,7 +574,7 @@ h2 .gold { color: var(--gold); }
   padding: 64px 0;
 }
 .band h2 { color: #fff; margin: 0; }
-.band p { margin: 12px 0 0; color: rgba(255, 255, 255, .82); font-size: 16px; max-width: 52ch; }
+.band p { margin: 12px 0 0; color: rgba(255, 255, 255, .82); font-size: 19px; max-width: var(--measure); }
 
 /* ---------- الباقات ---------- */
 .plan {
@@ -627,7 +626,7 @@ h2 .gold { color: var(--gold); }
 .faq summary:hover { color: var(--gold); }
 .faq summary .i { color: var(--gold); transition: transform var(--t) ease; }
 .faq details[open] summary .i { transform: rotate(180deg); }
-.faq .answer { padding: 0 0 20px; margin: 0; font-size: 16px; line-height: 1.9; color: var(--ink2); max-width: 62ch; }
+.faq .answer { padding: 0 0 20px; margin: 0; font-size: 16px; line-height: 1.9; color: var(--ink2); }
 
 /* ---------- الفوتر ---------- */
 .footer { background: var(--green); color: #fff; padding: 64px 0 0; }
@@ -1045,7 +1044,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .banner--page { padding: 20px 0 0; }
 .banner--page .banner__card { padding: 38px 48px 44px; }
 .banner--page h1 { font-size: clamp(26px, 3.2vw, 44px); margin-top: 16px; max-width: 22ch; line-height: 1.45; }
-.banner--page .lead { max-width: 60ch; margin-top: 14px; }
+.banner--page .lead { margin-top: 14px; }
 .crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: rgba(255,255,255,.6); margin-bottom: 20px; }
 .crumb a { color: rgba(255,255,255,.85); }
 .crumb a:hover { color: var(--gold); }
@@ -1058,7 +1057,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .card__medal--gold { background: var(--gold-soft); border-color: rgba(211,159,64,.85); }
 
 /* ---------- نص المقال ---------- */
-.prose { max-width: 74ch; }
+.prose { }
 .prose h2 { font-family: var(--font-head); font-size: clamp(22px, 2.3vw, 30px); margin: 36px 0 12px; }
 .prose p { margin: 0 0 16px; color: var(--ink2); font-size: 17px; line-height: 1.95; }
 .prose ul { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; }
@@ -1299,7 +1298,7 @@ h2 { margin-top: 8px; }
 .banner--page { padding: 16px 0 0; }
 .banner--page .banner__card { padding: 26px 44px 30px; }
 .banner--page h1 { font-size: clamp(30px, 3.5vw, 50px); max-width: 24ch; margin-top: 10px; line-height: 1.35; }
-.banner--page .lead { font-size: 18px; margin-top: 12px; max-width: 66ch; }
+.banner--page .lead { font-size: 18px; margin-top: 12px; }
 
 .card { padding: 20px; }
 .card__head { justify-content: flex-start; gap: 10px; row-gap: 10px; }
@@ -1358,7 +1357,7 @@ h2 { margin-top: 8px; }
   padding: 34px 24px; background: #F7FBF9; border-color: #C6D6CE;
 }
 #statsGrid .card--soon .card__title { margin: 0; font-size: 22px; }
-#statsGrid .card--soon .card__text { margin: 8px auto 0; max-width: 46ch; font-size: 15px; text-align: center; }
+#statsGrid .card--soon .card__text { margin: 8px auto 0; font-size: 15px; text-align: center; }
 
 /* ================= v7: هيدر غير ثابت + فريم الهيرو على نمط ترياق ================= */
 .header { position: relative; top: auto; }
@@ -2028,7 +2027,7 @@ body:not(.page-dark) .crest__badge-s { color: rgba(231, 239, 235, .7); }
   display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center;
   max-width: 100%;
 }
-.section__head--split .section__text { min-width: 0; max-width: 62ch; }
+.section__head--split .section__text { min-width: 0; }
 .crest--section { --crest-w: 240px; }
 @media (max-width: 900px) {
   .section__head--split { grid-template-columns: 1fr; gap: 20px; }
@@ -2047,11 +2046,11 @@ body:not(.page-dark) .crest__badge-s { color: rgba(231, 239, 235, .7); }
 
 /* ================= v33: ضبط الطباعة والمسافات على كل الصفحات ================= */
 /* مقياس القراءة: مفيش سطر أطول من ~68 حرف */
-p, li, blockquote { max-width: 68ch; }
+p, li, blockquote { }
 .band p, .tutor p, .section__head--center p, .nf p, .note-line { margin-inline: auto; }
-.note-line { max-width: 68ch; }
-.prose { max-width: 68ch; }
-.banner--page .lead { max-width: 64ch; }
+.note-line { }
+.prose { }
+.banner--page .lead { }
 
 /* ارتفاع السطر: العربي محتاج أوسع من اللاتيني */
 p, li { line-height: 1.85; }
@@ -2096,11 +2095,11 @@ p, li { text-wrap: pretty; }
 
 /* ================= v34: تكميل ضبط المقياس والإيقاع ================= */
 /* مقياس بالسنتيم من نوع الخط نفسه: ~٧٠ حرف عربي / ~٦٨ لاتيني */
-p, li, .card__text, .faq .answer, .banner--page .lead { max-width: 27em; }
-[lang="en"] p, [lang="en"] li, [lang="en"] .card__text, [lang="en"] .faq .answer, [lang="en"] .banner--page .lead { max-width: 34em; }
-.prose { max-width: 30em; }
-[lang="en"] .prose { max-width: 36em; }
-.note-line { max-width: 27em; }
+
+[lang="en"] p, [lang="en"] li, [lang="en"] .card__text, [lang="en"] .faq .answer, [lang="en"] .banner--page .lead { }
+.prose { }
+[lang="en"] .prose { }
+
 #statsGrid .card__text { line-height: 1.7; }
 
 /* إيقاع الأقسام واحد مهما كان محتواها */
@@ -2117,8 +2116,8 @@ p, li, .card__text, .faq .answer, .banner--page .lead { max-width: 27em; }
 }
 
 /* v35: أعمدة النص الضيقة تتوسّط الصفحة بدل ما تلزق في الحرف */
-.prose { max-width: 32em; margin-inline: auto; }
-[lang="en"] .prose { max-width: 36em; }
+.prose { margin-inline: auto; }
+[lang="en"] .prose { }
 main .wrap > p { margin-inline: auto; }
 .art__cover { max-width: 60em; margin-inline: auto; }
 
@@ -2133,20 +2132,20 @@ main .wrap > p { margin-inline: auto; }
 
 /* ~٦٦ حرف في السطر للعربي و~٦٦ للاتيني */
 p, li, .card__text, .faq .answer, .banner .lead, .banner__text .lead,
-.banner__card .lead, .record__text p, .note-line, .note-line > span { max-width: 25em; }
+
 [lang="en"] p, [lang="en"] li, [lang="en"] .card__text, [lang="en"] .faq .answer,
 [lang="en"] .banner .lead, [lang="en"] .banner__card .lead, [lang="en"] .note-line,
-[lang="en"] .note-line > span { max-width: 33em; }
-.prose { max-width: 27em; }
-[lang="en"] .prose { max-width: 34em; }
+[lang="en"] .note-line > span { }
+
+[lang="en"] .prose { }
 .prose p { font-size: 18px; }
 [lang="en"] .prose p { font-size: 17.5px; }
-.lead { max-width: 25em; }
-[lang="en"] .lead { max-width: 33em; }
+
+[lang="en"] .lead { }
 .banner + .trust { padding-top: var(--pad); }
 @media (max-width: 900px) { .banner + .trust { padding-top: var(--pad); } }
-.note > span:not(.i) { max-width: 25em; }
-[lang="en"] .note > span:not(.i) { max-width: 33em; }
+
+[lang="en"] .note > span:not(.i) { }
 
 /* ================= v37: تبادل الغامق والفاتح في البرامج والباقات والتواصل ================= */
 body.page-dark main.bands > .section--tint {
@@ -2188,7 +2187,7 @@ body.page-dark main.bands > .section--plain > .wrap > p > .link-gold { color: #1
   border: 1px dashed rgba(211, 159, 64, .45);
 }
 .custom-cta__title { margin: 0; font-family: var(--font-head); font-size: 20px; color: #FDFFFF; }
-.custom-cta__text p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; color: rgba(231, 239, 235, .82); max-width: 30em; }
+.custom-cta__text p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; color: rgba(231, 239, 235, .82); }
 .custom-cta .btn { flex: none; }
 @media (max-width: 760px) {
   .custom-cta { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
@@ -2316,8 +2315,8 @@ body { font-size: 19px; line-height: 1.95; }
 .prose, .article__body, .faq .answer, .record__text p, .card__text, .section__head p,
 .banner__card p, .banner__text p, .page-hero p, .band p, .plan__dur { font-size: 19px; line-height: 1.95; }
 .lead, .banner .lead { font-size: 21px; line-height: 1.8; }
-.prose { max-width: 30em; text-align: start; }
-[lang="en"] .prose { max-width: 34em; }
+.prose { text-align: start; }
+[lang="en"] .prose { }
 .prose p, .prose li, .bullets li, .card__text, .faq .answer, .record__text p { text-align: start; }
 .section__head { text-align: start; }
 .section__head--center, .section__head--center p { text-align: center; }
@@ -2332,8 +2331,8 @@ body { font-size: 19px; line-height: 1.95; }
 .prose > h2:first-child::before { display: none; }
 .prose p { margin: 0 0 12px; }
 .art__lead { font-size: 19px; line-height: 1.9; color: #33403B; margin: 0 0 16px; }
-.bullets { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 10px; max-width: 30em; }
-[lang="en"] .bullets { max-width: 34em; }
+.bullets { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 10px; }
+[lang="en"] .bullets { }
 .bullets li { position: relative; padding-inline-start: 24px; font-size: 19px; line-height: 1.8; }
 .bullets li::before {
   content: ""; position: absolute; inset-inline-start: 5px; top: .78em;
@@ -2388,16 +2387,16 @@ body.page-dark main.bands > .section--plain .art__lead { color: #3F4643; }
 /* كل بلوك في المتن بياخد عرض العمود بالكامل: حد واحد يمين وحد واحد شمال */
 .prose p, .prose li, .prose .art__lead, .prose h2,
 .bullets, .bullets li, .art__lead,
-.split__col p, .split__col li, .split__col .bullets, .split__col h2 { max-width: none; margin-inline: 0; }
+.split__col p, .split__col li, .split__col .bullets, .split__col h2 { margin-inline: 0; }
 /* العلامة بره كتلة النص: النص على نفس حد الباراجراف والعلامة في الهامش */
-.bullets { padding-inline-start: 0; margin-inline-start: -26px; padding-inline-end: 0; }
-.bullets li { padding-inline-start: 26px; }
-.bullets li::before { inset-inline-start: 6px; }
-.split__col .bullets { margin-inline-start: -26px; }
+.bullets { padding-inline-start: 0; margin-inline-start: 0; padding-inline-end: 0; }
+.bullets li { padding-inline-start: 22px; }
+.bullets li::before { inset-inline-start: 0; }
+
 /* أولوية أعلى داخل المتن */
-.prose ul.bullets, .article__body ul.bullets { margin-inline-start: -26px; margin-inline-end: 0; padding-inline-start: 0; padding-inline-end: 0; }
-.prose ul.bullets li, .article__body ul.bullets li { padding-inline-start: 26px; }
-.prose ul.bullets li::before, .article__body ul.bullets li::before { inset-inline-start: 6px; }
+.prose ul.bullets, .article__body ul.bullets { margin-inline-start: 0; margin-inline-end: 0; padding-inline-start: 0; padding-inline-end: 0; }
+.prose ul.bullets li, .article__body ul.bullets li { padding-inline-start: 22px; }
+.prose ul.bullets li::before, .article__body ul.bullets li::before { inset-inline-start: 0; }
 /* عنوان القسم: خط كامل بعرض العمود + قطعة ذهبية على نفس حد الباراجراف */
 .prose h2 {
   position: relative; padding-top: 24px; margin-top: 52px;
@@ -2410,3 +2409,93 @@ body.page-dark main.bands > .section--plain .art__lead { color: #3F4643; }
 .prose > h2:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
 .prose > h2:first-child::before { display: none; }
 .prose h2, .prose .art__lead, .prose p { text-align: start; }
+
+/* ================= v45: حد واحد لكل النصوص في كل الصفحات ================= */
+main p, main li, .card__text, .faq .answer, .lead, .note-line, .note > span:not(.i),
+.art__lead, .bullets, .bullets li, .plan__features li, .sheet__row, .record__text p { max-width: none; }
+main .section__head { text-align: start; margin-inline: 0; }
+.section__head--center, .section__head--center p { text-align: start; margin-inline: 0; }
+main h2, main h3, main p, main li { text-align: start; }
+.section__head h2 { position: relative; padding-top: 22px; border-top: 1px solid #E7EFEB; }
+.section__head h2::before {
+  content: ""; display: block; position: absolute; inset-inline-start: 0; top: -2px;
+  width: 64px; height: 3px; border-radius: 2px; background: #D39F40;
+}
+.card__head, .card__title, .card__text, .card .link-gold, .note, .note > span,
+.channel, .sheet__row, .faq summary, .faq .answer, .step, .plan__dur { text-align: start; }
+body.page-dark .card--ico .card__head { justify-content: flex-start; }
+.note { align-items: flex-start; }
+.banner, .banner p, .banner h1, .banner .lead, .banner__card p { text-align: start; }
+@media (max-width: 900px) { main .section__head { max-width: 100%; } }
+/* باند فيه عنوان لوحده: الخط بعرض العمود كامل بدل ما يسيب فراغ */
+.section--open-b .section__head, .section--open-t .section__head { max-width: none; }
+/* خط العنوان يبان على الباندات النعناعي */
+.section--tint .section__head h2, .section--open-b .section__head h2 { border-top-color: #CFDED7; }
+
+/* ================= v46: مقياس واحد لكل النصوص + hairline للعناوين ================= */
+:root { --measure: 62ch; }
+p, li, .lead, .prose, .note-line, .note > span, .faq .answer, .card__text, blockquote,
+.section__head, .art__lead, .bullets, .record__text p, .plan__dur, .banner--page .lead {
+  max-width: var(--measure);
+}
+main p, main li, main h2, main h3, .section__head, .prose, .card__text, .faq .answer { text-align: start; }
+/* hairline: خط كامل بعرض المقياس + قطعة ذهبية على حد البداية */
+.section__head h2, .prose h2 {
+  position: relative; padding-top: 24px; margin-top: 52px;
+  border-top: 1px solid #DCE7E1; text-align: start;
+}
+.section__head h2::before, .prose h2::before {
+  content: ""; display: block; position: absolute; inset-inline-start: 0; top: -2px;
+  width: 64px; height: 3px; border-radius: 2px; background: #D39F40;
+}
+.section__head h2::after { display: none !important; }
+.prose > h2:first-child, .section__head h2:first-of-type { padding-top: 0; border-top: 0; margin-top: 0; }
+.prose > h2:first-child::before, .section__head h2:first-of-type::before { display: none; }
+/* حجم واحد للمتن في كل الصفحات */
+.card__text, .faq .answer, main p, .article__body p { font-size: 19px; line-height: 1.95; }
+@media (max-width: 900px) { :root { --measure: 100%; } }
+/* مسافة الأقسام موحّدة */
+.section--open-t { padding-top: var(--pad); }
+@media (max-width: 900px) { .section--open-t { padding-top: 56px; } }
+
+/* ================= v47: مقياس واحد لكل النصوص ================= */
+:root { --measure: 62ch; }
+p, li, .lead, .prose, .note-line, .note > span, .faq .answer, .card__text, blockquote,
+.section__head, .art__lead, .bullets, .record__text p, .plan__dur,
+.banner--page .lead, .banner__card .lead, .custom-cta__text p,
+[lang="en"] p, [lang="en"] li, [lang="en"] .prose, [lang="en"] .lead, [lang="en"] .card__text,
+[lang="en"] .faq .answer, [lang="en"] .bullets, [lang="en"] .note > span:not(.i),
+[lang="en"] .note-line > span, [lang="en"] .art__lead, [lang="en"] .section__head {
+  max-width: var(--measure);
+}
+@media (max-width: 900px) { :root { --measure: 100%; } }
+
+/* ================= v48: تفاصيل الصفحات ================= */
+/* FAQ: صفوف أطول ونص أوضح */
+.faq summary { padding: 20px 0; font-size: 17px; line-height: 1.7; text-align: start; }
+.faq details + details { border-top: 1px solid #E7EFEB; }
+.faq .answer { text-align: start; }
+/* الخطوات (الرئيسية + عن المركز) */
+.step, .step__title, .step__text, .step__num, .step__head { text-align: start; }
+.step { justify-items: start; }
+/* كروت المقالات والقنوات والمبادئ */
+.card__head, .card__title, .card__text, .card .link-gold, .card--ico .card__head { text-align: start; justify-content: flex-start; justify-items: start; }
+.card .link-gold { align-self: flex-start; }
+/* الرئيسية: الباراجراف والملاحظات تبدأ من حد واحد */
+.note-line, .note-line > span { text-align: start; justify-content: flex-start; }
+/* كونتاكت: باند العنوان يبقى شريط قصير مش بلوك فاضي */
+.section--tint.section--open-b { padding-top: 40px; padding-bottom: 0; }
+.section--tint.section--open-b .section__head { margin-bottom: 24px; }
+/* عن المركز: صف عمودين متساوي الارتفاع */
+.record { align-items: start; }
+.record__frame { align-self: start; }
+@media (max-width: 900px) { .section--tint.section--open-b { padding-top: 32px; } }
+/* عن المركز: صف عمودين بنفس الارتفاع */
+.record { align-items: stretch; }
+.record__frame { align-self: stretch; display: flex; }
+.record__frame .sheet { flex: 1; }
+/* مقياس بوحدة ثابتة عشان كل البلوكات تطلع بنفس العرض بالبكسل */
+:root { --measure: 44rem; }
+/* كروت الثقة تبدأ من حد واحد */
+.trust-row .trust__item { align-items: flex-start; text-align: start; }
+.trust-row .trust__item .iconbox { margin-inline-start: 0; }
