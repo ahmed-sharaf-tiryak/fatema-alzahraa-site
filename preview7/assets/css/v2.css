@@ -2021,3 +2021,102 @@ body:not(.page-dark) .crest__badge-s { color: rgba(231, 239, 235, .7); }
 
 /* v30: ضبط مقاس اللوجو داخل القوس */
 .crest__logo { top: 64%; width: 66%; }
+
+/* ================= v31: الشعار في قسم «لمن هذا؟» على الرئيسية ================= */
+.section__head--split {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: center;
+  max-width: 100%;
+}
+.section__head--split .section__text { min-width: 0; max-width: 62ch; }
+.crest--section { --crest-w: 240px; }
+@media (max-width: 900px) {
+  .section__head--split { grid-template-columns: 1fr; gap: 20px; }
+  .crest--section { --crest-w: 124px; order: -1; }
+}
+
+/* ================= v32: شريط الأرقام تحت البورتريه بأربع خلايا ================= */
+.statsbar { grid-template-columns: repeat(4, 1fr); max-width: 820px; }
+.statsbar__lbl { min-height: 2.6em; }
+@media (max-width: 1024px) {
+  .statsbar { grid-template-columns: repeat(2, 1fr); row-gap: 16px; max-width: 560px; padding: 16px 10px; }
+  .statsbar__cell:nth-child(3)::before { display: none; }
+  .statsbar__cell:nth-child(3), .statsbar__cell:nth-child(4) { padding-top: 14px; }
+  .statsbar__lbl { min-height: 0; }
+}
+
+/* ================= v33: ضبط الطباعة والمسافات على كل الصفحات ================= */
+/* مقياس القراءة: مفيش سطر أطول من ~68 حرف */
+p, li, blockquote { max-width: 68ch; }
+.band p, .tutor p, .section__head--center p, .nf p, .note-line { margin-inline: auto; }
+.note-line { max-width: 68ch; }
+.prose { max-width: 68ch; }
+.banner--page .lead { max-width: 64ch; }
+
+/* ارتفاع السطر: العربي محتاج أوسع من اللاتيني */
+p, li { line-height: 1.85; }
+[lang="en"] p, [lang="en"] li { line-height: 1.72; }
+.card__text { line-height: 1.8; }
+[lang="en"] .card__text { line-height: 1.72; }
+.step__text { line-height: 1.8; }
+.prose p { line-height: 1.9; }
+[lang="en"] .prose p { line-height: 1.78; }
+.faq .answer { line-height: 1.9; }
+
+/* مقياس العناوين واحد في كل الصفحات */
+.prose h2 { font-size: clamp(26px, 2.5vw, 38px); margin: 40px 0 14px; line-height: 1.35; }
+.card__title, .card--ico .card__title { font-size: 19px; }
+@media (max-width: 900px) { .card__title, .card--ico .card__title { font-size: 18px; } }
+.plan__name { font-size: 19px; }
+h1, h2, h3, .card__title, .plan__name, .step__title, .lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* إيقاع المسافات الرأسية: كل الأقسام بنفس الإيقاع */
+:root { --pad: 56px; }
+@media (max-width: 900px) { :root { --pad: 40px; } }
+@media (max-width: 560px) { :root { --pad: 32px; } }
+.section { padding-top: var(--pad); padding-bottom: var(--pad); }
+.trust { padding-top: 56px; padding-bottom: 48px; }
+@media (max-width: 900px) { .trust { padding-top: 32px; padding-bottom: 40px; } }
+.section + .section, .section + .band, .section--tint + .section { margin-top: 0; }
+
+/* حواف الكروت واحدة */
+.card { padding: 22px; }
+@media (max-width: 900px) { .card { padding: 18px; } }
+
+/* قوائم المميزات: تنفس بين العناصر على الموبايل */
+@media (max-width: 900px) {
+  .card__features { gap: 10px; }
+  .card__features li + li { margin-top: 10px; }
+  .prose ul { gap: 12px; }
+}
+
+/* الشارة تحت قوس الشعار في قسم «لمن هذا؟» */
+.crest--section .crest__badge { bottom: 0; transform: translateY(52%); }
+
+/* ================= v34: تكميل ضبط المقياس والإيقاع ================= */
+/* مقياس بالسنتيم من نوع الخط نفسه: ~٧٠ حرف عربي / ~٦٨ لاتيني */
+p, li, .card__text, .faq .answer, .banner--page .lead { max-width: 27em; }
+[lang="en"] p, [lang="en"] li, [lang="en"] .card__text, [lang="en"] .faq .answer, [lang="en"] .banner--page .lead { max-width: 34em; }
+.prose { max-width: 30em; }
+[lang="en"] .prose { max-width: 36em; }
+.note-line { max-width: 27em; }
+#statsGrid .card__text { line-height: 1.7; }
+
+/* إيقاع الأقسام واحد مهما كان محتواها */
+.section, .section:has(.card) { padding-top: var(--pad); padding-bottom: var(--pad); }
+#audience, .trust { padding-bottom: var(--pad); }
+@media (max-width: 900px) {
+  .section, .section:has(.card), #audience, .trust { padding-top: var(--pad); padding-bottom: var(--pad); }
+  .card, .card.reveal, .card.channel, .card--ico { padding: 18px; }
+}
+.banner + .trust { padding-top: 56px; }
+@media (max-width: 900px) {
+  .banner + .trust { padding-top: var(--pad); }
+  .card--ico.card.reveal, .card.reveal.card--ico { padding: 18px; }
+}
+
+/* v35: أعمدة النص الضيقة تتوسّط الصفحة بدل ما تلزق في الحرف */
+.prose { max-width: 32em; margin-inline: auto; }
+[lang="en"] .prose { max-width: 36em; }
+main .wrap > p { margin-inline: auto; }
+.art__cover { max-width: 60em; margin-inline: auto; }

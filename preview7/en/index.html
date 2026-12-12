@@ -92,18 +92,18 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
           <a class="btn btn--secondary" href="programs.html">See the programs</a>
         </div>
       </div>
-      <div class="crest crest--lg crest--hero"><svg class="crest__frame" viewBox="0 0 100 132" preserveAspectRatio="none" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg><img class="crest__logo" src="../assets/img/logo-full-white.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240"><span class="crest__badge"><span class="crest__badge-t">Ijazah</span><span class="crest__badge-s">Connected chain</span></span></div>
+        <div class="mihrab">
+          <div class="mihrab__inner">
+            <img src="../assets/img/hero-mihrab.jpg" alt="A Quran on a wooden stand inside the center" width="1200" height="1600" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      
     </div>
   </div>
 </section>
 
 <section class="trust" aria-label="Why you can be confident">
   <div class="wrap"><div class="trust__grid"><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-badge-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></svg></span></span><span>Certified ijazah</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span></span><span>One-to-one online</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span></span><span>A record for every lesson</span></div></div>
-<div class="statsbar">
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">20</span><span class="statsbar__lbl">Teachers</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">150</span><span class="statsbar__lbl">Students</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students_per_teacher">7.5</span><span class="statsbar__lbl">Average students per teacher</span></div>
-    </div>
   </div>
 </section>
 <section class="section tutor" id="tutor">
@@ -112,7 +112,13 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
       <span class="tutor__orn" aria-hidden="true"></span>
       <img src="../assets/img/teacher-hero.webp" alt="Illustrative image" width="900" height="1200" loading="lazy" decoding="async">
     </figure>
-    
+    <div class="statsbar">
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">20</span><span class="statsbar__lbl">Teachers</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">150</span><span class="statsbar__lbl">Students</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students_per_teacher">7.5</span><span class="statsbar__lbl">Average students per teacher</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="programs">6</span><span class="statsbar__lbl">Learning programs</span></div>
+    </div>
+      
   </div>
 </section>
 
@@ -122,7 +128,7 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
 
 <section class="section" id="audience">
   <div class="wrap">
-    <div class="section__head"><span class="eyebrow">Who it&#39;s for?</span><h2>Everyone starts from <span class="gold">where they are</span></h2><p>A child at the first letter, an adult who wants their recitation corrected, or a guardian following their child: everyone starts from their own level.</p></div>
+    <div class="section__head section__head--split"><div class="section__text"><span class="eyebrow">Who it&#39;s for?</span><h2>Everyone starts from <span class="gold">where they are</span></h2><p>A child at the first letter, an adult who wants their recitation corrected, or a guardian following their child: everyone starts from their own level.</p></div><div class="crest crest--lg crest--section" aria-hidden="true"><svg class="crest__frame" viewBox="0 0 100 132" preserveAspectRatio="none" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg><img class="crest__logo" src="../assets/img/logo-full-green.png" alt="" width="287" height="240"><span class="crest__badge"><span class="crest__badge-t">Ijazah</span><span class="crest__badge-s">Connected chain</span></span></div></div>
     <div class="grid4"><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span></span><h3 class="card__title">Children</h3></div><p class="card__text">Foundation from the basics: letters and recitation with tools that fit their age.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span></span><h3 class="card__title">Adults</h3></div><p class="card__text">Start from your level: correcting recitation or new memorisation, with no embarrassment.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span></span><h3 class="card__title">Guardians</h3></div><p class="card__text">A regular report showing the passage, the mistake and the next plan.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span></span><h3 class="card__title">Beginners</h3></div><p class="card__text">From the first letter: correct reading before memorisation.</p></article></div>
   </div>
 </section>
