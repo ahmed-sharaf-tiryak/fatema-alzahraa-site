@@ -1773,3 +1773,41 @@ body.page-dark .band p { color: rgba(231, 239, 235, .84); }
 /* v19: مسافة بين الهيرو وبلوك الصورة */
 .banner + .tutor { padding-top: 58px; }
 @media (max-width: 900px) { .banner + .tutor { padding-top: 34px; } }
+
+/* ================= v20: البرامج والباقات بخلفية غامقة + ترتيب كروت الباقات ================= */
+/* كارت الباقة: رأس واحد (الاسم + المدة) ثم السعر — فالسعر والخصائص على سطر واحد في الكروت التلاتة */
+.plan__head { display: grid; gap: 4px; margin: 0 0 16px; }
+.plan__name { margin: 0; font-family: var(--font-head); font-size: 21px; line-height: 1.4; color: var(--green); }
+.plan__dur { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink2); }
+.plan__price { margin: 0; }
+.plan { padding: 26px 24px 24px; }
+.plan__features { margin: 18px 0 22px; }
+@media (min-width: 901px) { .plan__head { min-height: 72px; } }
+.statsbar { max-width: 620px; }
+.statsbar__lbl { min-height: 2.4em; }
+
+/* الوضع الغامق للبرامج والباقات */
+body.page-dark .plan { background: #0A2E28; border: 1px solid rgba(231, 239, 235, .16); box-shadow: none; }
+body.page-dark .plan--featured { border: 1.5px solid #D39F40; }
+body.page-dark .plan__name { color: #FDFFFF; }
+body.page-dark .plan__dur { color: rgba(231, 239, 235, .72); }
+body.page-dark .plan__price { color: #D39F40; }
+body.page-dark .plan__price small { color: rgba(231, 239, 235, .8); }
+body.page-dark .plan__features li { color: rgba(231, 239, 235, .84); }
+body.page-dark .plan__features .i { color: #D39F40; }
+body.page-dark .note { background: #062A24; border: 1px solid rgba(231, 239, 235, .14); color: rgba(231, 239, 235, .84); }
+body.page-dark .note .i { color: #D39F40; }
+body.page-dark .level { background: rgba(211, 159, 64, .14); color: #D39F40; }
+body.page-dark .card__medal--gold { background: rgba(211, 159, 64, .12); border-color: rgba(211, 159, 64, .55); }
+body.page-dark .card__head .card__medal { color: #D39F40; }
+body.page-dark .section__head .eyebrow { color: #D39F40; }
+body.page-dark .banner .eyebrow--pill { background: rgba(211, 159, 64, .16); color: #D39F40; }
+body.page-dark .mobile-nav { background: #04211D; }
+body.page-dark .mobile-nav a { color: #E7EFEB; }
+body.page-dark .link-gold:hover { color: #E7C27A; }
+
+/* ================= v21: ضبط كروت البرامج — شارة المستوى قصيرة، والرابط على سطر واحد أسفل الكارت ================= */
+.card__head-t .level { justify-self: start; width: fit-content; }
+.card--ico { display: flex; flex-direction: column; }
+.card--ico .link-gold { margin-top: auto; }
+.card--ico .card__head { margin-bottom: 10px; }

@@ -1,8 +1,5 @@
 {
-  "students": null,
-  "teachers": null,
-  "guardians": null,
-  "classes_completed": null,
-  "enrollments": null,
-  "reviews": null
+  "teachers": 20,
+  "students": 150,
+  "students_per_teacher": 7.5
 }
