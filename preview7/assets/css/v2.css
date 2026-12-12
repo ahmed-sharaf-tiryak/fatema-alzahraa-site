@@ -2626,3 +2626,72 @@ body.page-dark .plan--featured { background: #04211D; }
 .pcard__cta--ghost:hover { background: #1E5631; color: #FDFFFF; }
 .pcard__cta--ghost span { color: #1E5631; }
 .pcard__cta--ghost:hover span { color: #D39F40; }
+
+/* ================= v50: تريم كريمي زي ترياق ================= */
+:root { --cream-bg: #F7F3E8; --cream-bg2: #F2ECDD; }
+html, body { background: #F7F3E8; }
+main, .section, .section--plain, .section--tint,
+.section:has(.card), #audience, .trust { background: #F7F3E8; }
+.section--tint { background: #F2ECDD; }
+.header { background: rgba(247, 243, 232, .94); border-bottom: 1px solid rgba(4, 33, 29, .07); }
+.header__pill { border-radius: 999px; }
+.btn { border-radius: 999px; }
+.btn--ghost { background: transparent; border: 1.5px solid rgba(4, 33, 29, .26); color: #04211D; }
+.btn--ghost:hover { background: rgba(4, 33, 29, .06); border-color: #04211D; color: #04211D; }
+.card, .pcard, .plan, .quote, .card--ico { border-radius: 20px; }
+.pcard { padding: 22px; box-shadow: 0 4px 18px rgba(4, 33, 29, .07); border-color: #EFE8D8; }
+.card { box-shadow: 0 4px 16px rgba(4, 33, 29, .06); border-color: #EFE8D8; }
+.plan { box-shadow: 0 4px 18px rgba(4, 33, 29, .07); }
+.section__head h2 {
+  background-image: linear-gradient(90deg, #1E5631 0 47%, #04211D 47% 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.band .btn--primary, .band .btn--gold { background: #D39F40; color: #04211D; border-color: #D39F40; }
+.band .btn--primary:hover { background: #E7B45A; border-color: #E7B45A; color: #04211D; }
+.footer, .site-footer { background: #04211D; }
+
+/* ================= v51: تغطية أقوى للكريمي + CTA الهيدر أخضر ================= */
+html body main .section,
+html body main .section.section--plain,
+html body main .section.tutor,
+html body #audience,
+html body .trust { background: #F7F3E8 !important; }
+html body main .section.section--tint { background: #F2ECDD !important; }
+.header .header__end .btn--primary,
+.header .header__end .btn--primary:hover {
+  background: #04211D !important; border-color: #04211D !important; color: #FDFFFF !important;
+}
+.header .header__end .btn--ghost:hover { background: rgba(4, 33, 29, .07) !important; }
+
+/* v52: كريمي على صفحات main.bands كمان */
+body.page-dark main.bands > .section--tint { background-color: #F2ECDD !important; }
+body.page-dark main.bands > .section--plain { background-color: #F7F3E8 !important; }
+
+/* v53: هيدر كريمي موحّد على كل الصفحات */
+body.page-dark .header,
+.header { background: rgba(247, 243, 232, .96) !important; border-bottom: 1px solid rgba(4, 33, 29, .08) !important; }
+body.page-dark .nav a { color: #04211D !important; }
+body.page-dark .nav a:hover, body.page-dark .nav a[aria-current="page"] { color: #1E5631 !important; }
+body.page-dark .header .lang { color: #04211D !important; border-color: rgba(4, 33, 29, .25) !important; }
+body.page-dark .header .lang:hover { background: rgba(4, 33, 29, .06) !important; }
+body.page-dark .burger { color: #04211D !important; border-color: rgba(4, 33, 29, .2) !important; }
+
+/* v54: عنوان القسم بلونين + إصلاح اسم البراند على الهيدر الكريمي */
+body.page-dark .brand__name, .header .brand__name { color: #04211D !important; }
+.section__head h2 {
+  background-image: linear-gradient(90deg, #1E5631 0 44%, #04211D 44% 100%) !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important;
+}
+.section__head h2 .gold { color: #D39F40 !important; }
+
+/* v55: منع تزاحم الهيدر (خصوصاً النسخة الإنجليزية) */
+.header__pill { white-space: nowrap; }
+.header .brand { min-width: 0; }
+.header .nav { flex-wrap: nowrap; min-width: 0; }
+@media (max-width: 1560px) { html[lang="en"] .header .brand__name--full { display: none; } }
+@media (max-width: 1260px) { .header .brand__name { display: none; } .header__pill { padding-inline: 15px; } .header__end { gap: 10px; } }
+
+/* v56: الكريمي #F7F3E8 هو الإضافة الوحيدة — مفيش كريمي تاني */
+html body main .section.section--tint,
+body.page-dark main.bands > .section--tint { background: #F7F3E8 !important; }
