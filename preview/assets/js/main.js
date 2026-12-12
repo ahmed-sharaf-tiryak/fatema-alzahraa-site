@@ -514,7 +514,7 @@
     });
     items.sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
     if (teaser) items = items.slice(0, 3);
-    if (!items.length) { grid.hidden = true; if (empty) empty.hidden = false; return; }
+    if (!items.length) { if (grid.getAttribute('data-baked') === '1' && grid.children.length) { grid.hidden = false; if (empty) empty.hidden = true; return; } grid.hidden = true; if (empty) empty.hidden = false; return; }
     grid.innerHTML = items.map(function (p) { return pkgCard(p, teaser); }).join('');
     grid.hidden = false;
     if (empty) empty.hidden = true;
@@ -547,7 +547,7 @@
   if (!('IntersectionObserver' in window)) { set('1'); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) set(e.target.getAttribute('data-step')); });
-  }, { threshold: 0.6, rootMargin: '-18% 0px -32% 0px' });
+  }, { threshold: 0, rootMargin: '-50% 0px -50% 0px' });
   steps.forEach(function (s) { io.observe(s); });
 })();
 
@@ -563,7 +563,7 @@
   var K = document.getElementById('pathK'), H = document.getElementById('pathH'),
       D = document.getElementById('pathD'), L = document.getElementById('pathLevel');
   var en = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
-  var ORD = en ? ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'] : ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+  var ORD = en ? ['one', 'two', 'three', 'four', 'five', 'six'] : ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
   function select(i) {
     var b = stops[i];
     if (!b) return;
