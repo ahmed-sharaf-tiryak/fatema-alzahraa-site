@@ -2510,3 +2510,123 @@ main > .banner + .section .section__head:first-of-type h2::before { display: non
 .step__num { margin-inline: 0; margin-block: 0; }
 .step__head { justify-content: flex-start; }
 .step__title, .step__text { text-align: start; }
+
+/* ================= v49: كارت البرنامج على نمط المرجع ================= */
+.pcard {
+  background: #FFFFFF; border: 1px solid #E7EFEB; border-radius: 20px;
+  padding: 18px 18px 20px; display: flex; flex-direction: column;
+  box-shadow: 0 1px 2px rgba(4,33,29,.04);
+}
+.pcard__media {
+  position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px;
+  overflow: hidden; background: linear-gradient(145deg, #0A2E28 0%, #1E5631 62%, #04211D 100%);
+}
+.pcard--v2 .pcard__media { background: linear-gradient(145deg, #04211D 0%, #1E5631 55%, #0A2E28 100%); }
+.pcard--v3 .pcard__media { background: linear-gradient(160deg, #1E5631 0%, #0A2E28 58%, #04211D 100%); }
+.pcard__media::after {
+  content: ""; position: absolute; inset: 0; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%23D39F40' stroke-opacity='.30' stroke-width='1'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z'/%3E%3Cpath d='M28 48l24 14v28L28 104 4 90V62z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 96px;
+}
+.pcard__num {
+  position: absolute; top: 24px; right: 24px; left: auto; z-index: 2;
+  font-family: var(--font-body, "IBM Plex Sans Arabic", sans-serif); font-size: 64px;
+  font-weight: 700; line-height: 1; letter-spacing: 0; direction: ltr; text-align: right;
+  color: rgba(211,159,64,.35); -webkit-text-stroke: 0; text-shadow: none; padding: 0; margin: 0;
+}
+.pcard__ico {
+  position: absolute; inset-block-start: 12px; inset-inline-end: 12px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(253,255,255,.94); color: #1E5631;
+  display: grid; place-items: center; box-shadow: 0 2px 8px rgba(4,33,29,.25);
+}
+.pcard__ico .i { width: 22px; height: 22px; }
+.pcard__ico svg { width: 22px; height: 22px; }
+.pcard__star,
+.pcard__motif {
+  position: absolute; inset: 0; margin: auto; z-index: 1;
+  width: 40%; max-width: 150px; height: auto;
+  color: rgba(211,159,64,.72);
+}
+.pcard__title {
+  font-family: var(--font-head, "Amiri", serif); font-size: 25px; line-height: 1.4;
+  color: #04211D; margin: 16px 0 0; text-align: start;
+}
+.pcard__text { font-size: 16.5px; line-height: 1.8; color: #3F4643; margin: 8px 0 0; max-width: none; text-align: start; }
+.pcard__feats {
+  list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.pcard__feats li {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #F7FBF9; border: 1px solid #E7EFEB; border-radius: 999px;
+  padding: 6px 11px 6px 9px; font-size: 13.5px; color: #1E5631; line-height: 1.4;
+}
+.pcard__feats li::before { content: "\2713"; color: #D39F40; font-weight: 700; font-size: 13px; }
+.pcard__cta {
+  margin: 18px 0 0; min-height: 46px; padding: 12px 16px; border-radius: 12px;
+  background: #1E5631; color: #FDFFFF; font-size: 15.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-align: center; text-decoration: none; transition: background .18s ease;
+}
+.pcard__cta:hover { background: #04211D; color: #FDFFFF; }
+.pcard__cta span { color: #D39F40; }
+.grid3--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .pcard { padding: 16px; }
+  .pcard__title { font-size: 22px; }
+  .pcard__num { font-size: 44px; }
+  .grid3--2 { grid-template-columns: minmax(0, 1fr); }
+}
+/* محتوى الباند جوه حافة .wrap */
+.band__inner { padding: 64px 48px; }
+@media (max-width: 900px) { .band__inner { padding: 48px 24px; } }
+/* نص كارت البرنامج على الخلفية الفاتحة */
+body.page-dark main.bands > .section--plain .pcard__text,
+body.page-dark main.bands > .section--tint .pcard__text,
+.pcard__text { color: #3F4643; }
+body.page-dark main.bands > .section--plain .pcard__title,
+body.page-dark main.bands > .section--tint .pcard__title,
+.pcard__title { color: #04211D; }
+body.page-dark main.bands > .section--plain .pcard__cta,
+body.page-dark main.bands > .section--tint .pcard__cta,
+.pcard__cta { color: #FDFFFF; }
+
+/* الباقة المميزة على خلفية غامقة زي المرجع */
+.plan--featured { background: #04211D; border: 2px solid #1E5631; }
+.plan--featured::before { background-color: #1E5631; }
+.plan--featured .plan__name { color: #FDFFFF; }
+.plan--featured .plan__dur,
+.plan--featured .plan__features li { color: rgba(253,255,255,.82); }
+.plan--featured .plan__amt { color: #D39F40; }
+.plan--featured .plan__cur,
+.plan--featured .plan__price small { color: rgba(253,255,255,.75); }
+.plan--featured .plan__badge { background: #D39F40; color: #04211D; }
+.plan--featured .plan__rule { background: rgba(253,255,255,.18); }
+.plan--featured .btn { background: #D39F40; color: #04211D; border-color: #D39F40; }
+.plan--featured .btn:hover { background: #E7B45A; border-color: #E7B45A; color: #04211D; }
+
+/* الباقات العادية فاتحة والباقة المميزة بس هي الغامقة */
+body.page-dark .plan:not(.plan--featured),
+.plan:not(.plan--featured) { background: #FFFFFF; border: 1px solid #E7EFEB; }
+body.page-dark .plan:not(.plan--featured) .plan__name { color: #04211D; }
+body.page-dark .plan:not(.plan--featured) .plan__dur,
+body.page-dark .plan:not(.plan--featured) .plan__features li { color: #3F4643; }
+body.page-dark .plan:not(.plan--featured) .plan__amt { color: #04211D; }
+body.page-dark .plan:not(.plan--featured) .plan__cur,
+body.page-dark .plan:not(.plan--featured) .plan__price small { color: #3F4643; }
+body.page-dark .plan:not(.plan--featured) .plan__features .i { color: #D39F40; }
+body.page-dark .plan:not(.plan--featured) .plan__rule { background: #E7EFEB; }
+body.page-dark .plan:not(.plan--featured) .btn { background: #1E5631; color: #FDFFFF; border-color: #1E5631; }
+body.page-dark .plan:not(.plan--featured) .btn:hover { background: #04211D; border-color: #04211D; color: #FDFFFF; }
+body.page-dark .plan--featured { background: #04211D; }
+
+/* كروت المقالات بنفس إيقاع كروت البرامج */
+.acard__badge {
+  position: absolute; inset-block-start: 12px; inset-inline-start: 12px; z-index: 2;
+  background: rgba(211,159,64,.95); color: #04211D; font-size: 12.5px; font-weight: 700;
+  padding: 5px 13px; border-radius: 999px; line-height: 1.7;
+}
+.pcard__cta--ghost { background: transparent; border: 1.5px solid #1E5631; color: #1E5631; }
+.pcard__cta--ghost:hover { background: #1E5631; color: #FDFFFF; }
+.pcard__cta--ghost span { color: #1E5631; }
+.pcard__cta--ghost:hover span { color: #D39F40; }
