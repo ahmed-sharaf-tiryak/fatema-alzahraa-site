@@ -2505,3 +2505,8 @@ main > .banner + .section .section__head:first-of-type h2 {
   padding-top: 0; border-top: 0; margin-top: 0;
 }
 main > .banner + .section .section__head:first-of-type h2::before { display: none; }
+/* رقم الخطوة على نفس حد عنوانها */
+.step { text-align: start; justify-items: start; }
+.step__num { margin-inline: 0; margin-block: 0; }
+.step__head { justify-content: flex-start; }
+.step__title, .step__text { text-align: start; }
