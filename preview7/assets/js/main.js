@@ -389,16 +389,30 @@
     for (var j = 0; j < nodes.length; j++) countUp(nodes[j], Number(nodes[j].getAttribute('data-to')));
     return true;
   }
+  /* الأرقام: جرّب الـAPI، ولو فشل اقرأ الملف المحلي data/stats.json */
+  function getStats(done) {
+    getJSON('/api/stats', 6000, function (d) {
+      if (d) { done(d); return; }
+      if (!window.fetch) { done(null); return; }
+      fetch('data/stats.json', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(done)
+        .catch(function () { done(null); });
+    });
+  }
   var sGrid = document.getElementById('statsGrid');
   if (sGrid) {
-    getJSON('/api/stats', 6000, function (d) {
-      if (!renderStats(sGrid, d, '', 6)) { sGrid.hidden = true; }
+    getStats(function (d) {
+      if (!renderStats(sGrid, d, '', 6)) {
+        sGrid.innerHTML = '<article class="card card--soon"><h3 class="card__title">قريبًا</h3>' +
+          '<p class="card__text">الأرقام بتتحدّث تلقائيًا من قاعدة بيانات المركز، وأول ما تتوفر هتظهر هنا.</p></article>';
+      }
     });
   }
   var tNums = document.getElementById('statsTeaserNums');
   if (tNums) {
     var tSec = document.getElementById('statsTeaser');
-    getJSON('/api/stats', 6000, function (d) {
+    getStats(function (d) {
       if (renderStats(tNums, d, 'numcard--teaser', 3)) { if (tSec) tSec.hidden = false; }
     });
   }

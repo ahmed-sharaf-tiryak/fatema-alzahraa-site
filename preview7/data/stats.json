@@ -1,1 +1,8 @@
-{"students": "+٢٤", "teachers": "+٣", "sessions": "+١٨٠"}
+{
+  "students": null,
+  "teachers": null,
+  "guardians": null,
+  "classes_completed": null,
+  "enrollments": null,
+  "reviews": null
+}

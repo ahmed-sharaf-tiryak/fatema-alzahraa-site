@@ -1351,3 +1351,11 @@ h2 { margin-top: 8px; }
   .banner__card { border-radius: 22px; }
   .faq summary { min-height: 52px; padding: 13px 0; font-size: 16px; }
 }
+
+/* --- حالة «قريبًا» في صفحة الأرقام --- */
+#statsGrid .card--soon {
+  display: block; grid-column: 1 / -1; text-align: center;
+  padding: 34px 24px; background: #F7FBF9; border-color: #C6D6CE;
+}
+#statsGrid .card--soon .card__title { margin: 0; font-size: 22px; }
+#statsGrid .card--soon .card__text { margin: 8px auto 0; max-width: 46ch; font-size: 15px; text-align: center; }
