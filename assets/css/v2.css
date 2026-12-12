@@ -2884,3 +2884,23 @@ html body main > .section.tutor { background-color: #04211D !important; backgrou
 }
 /* v70: مسافة تحت الفوتر على الموبايل عشان الزراير العائمة ما تقعش على آخر سطر */
 @media (max-width: 900px) { .footer { padding-bottom: 28px; } }
+/* ================= v71: صورة الطالب جوه قوس #audience بدل الـplaceholder ================= */
+.audience__photo picture { display: block; width: 100%; height: 100%; }
+.audience__photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 132' preserveAspectRatio='none'%3E%3Cpath d='M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 132' preserveAspectRatio='none'%3E%3Cpath d='M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.audience__photo svg.audience__photo-frame path {
+  fill: none; stroke: #B07C22; stroke-width: 1.6; stroke-dasharray: none;
+}
+/* v72: شارة «إجازة قراءة» تتوسّط تحت قوس الشعار — كانت متعلّقة شمال وبتلمس الصورة على الديسكتوب وتخرج عن الحاوية على الموبايل */
+.crest--section .crest__badge { inset-inline-end: auto; right: auto; left: 50%; transform: translate(-50%, 52%); }
+/* v73: على الموبايل الشارة كانت بتغطي آخر سطر في اللوجو (واضح في الإنجليزي) — نزّلتها وكبّرت خطها لتحت */
+@media (max-width: 900px) {
+  .crest--section .crest__badge { transform: translate(-50%, 72%); }
+  .crest--section .crest__badge-t { font-size: 10px; }
+  .crest--section .crest__badge-s { font-size: 9px; }
+}
