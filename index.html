@@ -1,573 +1,415 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html class="no-js" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مركز فاطمة الزهراء التعليمي | تعليم يثمر نورًا وتربية تُزهر إيمانًا</title>
-<meta name="description" content="مركز فاطمة الزهراء التعليمي: برامج تعليمية متكاملة في القرآن الكريم، اللغة العربية، والدراسات الإسلامية، بإشراف نخبة من المعلمين والمعلمات المؤهلين.">
-<meta name="theme-color" content="#036A62">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="مركز فاطمة الزهراء التعليمي">
-<meta property="og:title" content="مركز فاطمة الزهراء التعليمي">
-<meta property="og:description" content="تعليم يثمر نورًا، وتربية تُزهر إيمانًا. برامج في القرآن الكريم واللغة العربية والدراسات الإسلامية.">
-<meta property="og:image" content="assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:locale" content="ar_EG">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<title>مركز فاطمة الزهراء التعليمي | تحفيظ القرآن الكريم وعلومه أونلاين</title>
+<meta name="description" content="مركز فاطمة الزهراء التعليمي: حصص فردية أونلاين في القرآن الكريم والتجويد والحفظ والدراسات الإسلامية، للأطفال والكبار، مع سجل لكل حصة.">
+<meta name="theme-color" content="#1E5631">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/IBMPlexSansArabic-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/Amiri-700-normal-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
-<script>
-  // theme before paint, no flash
-  (function(){
-    var p = new URLSearchParams(location.search).get('theme');
-    var s = null;
-    try { s = localStorage.getItem('fz-theme'); } catch(e){}
-    var d = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', p === 'dark' || p === 'light' ? p : (s || d));
-  })();
-</script>
+<link rel="preload" href="assets/fonts/Amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/type.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','رأي '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+var bar=document.querySelector('.statsbar');if(!bar)return;
+var cells=[].slice.call(bar.querySelectorAll('[data-stat]'));
+var isEn=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
+var LOC=isEn?'en-US':'ar-EG';
+var nf0=new Intl.NumberFormat(LOC);
+var nf1=new Intl.NumberFormat(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+var MAP={'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u066b':'.'};
+function parseNum(t){var s=String(t).replace(/[\u0660-\u0669\u066b]/g,function(c){return MAP[c]||c;}).replace(/[^0-9.]/g,'');var v=parseFloat(s);return isFinite(v)?v:null;}
+function isDec(el){return el.getAttribute('data-dec')==='1';}
+function render(el,v){el.textContent=isDec(el)?nf1.format(v):nf0.format(Math.round(v));}
+var targets=cells.map(function(el){return parseNum(el.textContent);});
+cells.forEach(function(el,i){var v=targets[i];if(v!==null&&Math.abs(v-Math.round(v))>0.001)el.setAttribute('data-dec','1');});
+var started=false;
+function final(){cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]);});}
+function setData(d){if(!d)return;cells.forEach(function(el,i){var v=d[el.getAttribute('data-stat')];if(typeof v==='number'&&v>0){targets[i]=v;if(!started)render(el,v);}});}
+function run(){
+  if(started)return;started=true;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return;}
+  cells.forEach(function(el){var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';});
+  var dur=1400,t0=null;
+  function tick(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/dur);var e=1-Math.pow(1-p,3);
+    cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]*e);});
+    if(p<1){requestAnimationFrame(tick);}else{final();}}
+  cells.forEach(function(el,i){if(targets[i]!==null)render(el,0);});
+  requestAnimationFrame(tick);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();run();}});},{threshold:0.35});
+  io.observe(bar);
+}else{run();}
+fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(setData).catch(function(){});
+});</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<!-- ============ TOP BAR ============ -->
-<div class="topbar">
-  <div class="container topbar__in">
-    <p class="topbar__note">تعليم يثمر نورًا، وتربية تُزهر إيمانًا</p>
-    <div class="topbar__links">
+
+<div class="topstrip">
+  <div class="wrap topstrip__in">
+    <div class="topstrip__social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+    <span class="topstrip__tag">تعليم يُثمر نورًا، وتربية تُزهر إيمانًا</span>
+    <div class="topstrip__links">
       <a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a>
-      <span class="dot" aria-hidden="true"></span>
-      <a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">فيسبوك</a>
-      <span class="dot" aria-hidden="true"></span>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">تليجرام</a>
+      <a href="register.html">سجّل الآن</a>
     </div>
   </div>
 </div>
 
-<!-- ============ HEADER ============ -->
-<header class="site-header" id="siteHeader">
-  <div class="container header__in">
-    <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي، الصفحة الرئيسية">
-      <img class="brand__mark" src="assets/img/logo-teal.png" alt="" width="52" height="40" decoding="async">
-      <span class="brand__text">
-        <span class="brand__name">مركز فاطمة الزهراء</span>
-        <span class="brand__sub">التعليمي</span>
-      </span>
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
+      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">مركز فاطمة الزهراء التعليمي</span><span class="brand__name brand__name--short">مركز فاطمة الزهراء</span>
     </a>
-
-    <nav class="nav" id="primaryNav" aria-label="التنقل الرئيسي">
-      <ul class="nav__list">
-        <li><a href="about.html">عن المركز</a></li>
-        <li><a href="programs.html">البرامج</a></li>
-        <li><a href="about.html#why">لماذا نحن</a></li>
-        <li><a href="register.html">التسجيل</a></li>
-        <li><a href="articles.html">المقالات</a></li>
-        <li><a href="faq.html">الأسئلة</a></li>
-        <li><a href="testimonials.html">الآراء</a></li>
-        <li><a href="contact.html">تواصل معنا</a></li>
-      </ul>
-      <div class="nav__foot">
-        <a class="btn btn--gold btn--sm" href="#trial">احجز جلسة تجريبية</a>
-        <a class="lang lang--nav" href="en/index.html" hreflang="en" lang="en" aria-label="English"><svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9.5h16.8M3.6 14.5h16.8"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg><span>EN</span></a>
-      </div>
-    </nav>
-
-    <div class="header__actions">
-      <a class="lang lang--top" href="en/index.html" hreflang="en" lang="en" aria-label="English"><svg class="lang__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9.5h16.8M3.6 14.5h16.8"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg><span>EN</span></a>
-      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.6 8.6 0 0 1 9.6 4a8.8 8.8 0 1 0 10.4 10.4Z"/></svg>
-      </button>
-      <a class="btn btn--primary btn--sm header__cta" href="#trial">احجز جلسة تجريبية</a>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="primaryNav">
-        <span></span><span></span><span></span>
-      </button>
+    <nav class="nav" aria-label="التنقل الرئيسي"><a href="about.html">عن المركز</a><a href="programs.html">البرامج</a><a href="packages.html">الباقات</a><a href="articles.html">المقالات</a><a href="faq.html">الأسئلة</a><a href="contact.html">تواصل معنا</a></nav>
+    <div class="header__end">
+      <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
+      <a class="btn btn--ghost btn--sm header__pill" href="contact.html">تواصل معنا</a><a class="btn btn--primary btn--sm header__pill" href="register.html">احجز حصة تجريبية</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileNav" aria-label="القائمة"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></span></button>
     </div>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل">
+    <ul><li><a href="about.html">عن المركز</a></li><li><a href="programs.html">البرامج</a></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul>
+  </nav>
 </header>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="heroTitle">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="container hero__in">
-    <div class="hero__copy">
-      <p class="eyebrow eyebrow--light reveal">
-        <span class="eyebrow__line" aria-hidden="true"></span>
-        قرآن كريم · لغة عربية · دراسات إسلامية
-      </p>
-      <!-- ===== عنوان الهيرو: عدّل السطرين من هنا فقط ===== -->
-      <h1 class="hero__title reveal" id="heroTitle" style="--d:60ms">
-        <span class="hero__l1">من أول حرف…</span><br>
-        <span class="hero__l2">إلى إجازة بسند متصل</span>
-      </h1>
-      <p class="hero__lead reveal" style="--d:120ms">
-        مرحبًا بكم في مركز فاطمة الزهراء التعليمي، حيث نُقدّم برامج تعليمية متكاملة في القرآن الكريم،
-        اللغة العربية، والدراسات الإسلامية، بإشراف نخبة من المعلمين والمعلمات المؤهلين.
-      </p>
-      <div class="hero__actions reveal" style="--d:180ms">
-        <a class="btn btn--gold" href="#trial">
-          احجز جلسة تجريبية مجانية
-          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="#programs">تعرّف على البرامج</a>
+<section class="banner">
+  <div class="wrap">
+    <div class="banner__card">
+      <div class="banner__grid">
+        <div class="banner__text">
+          <span class="eyebrow eyebrow--pill"><span class="dot"></span>أكاديمية قرآنية أونلاين</span>
+          <h1>حرفٌ يُتقن، وآيةٌ تُحفظ، <span class="gold">وسندٌ</span> يتصل</h1>
+          <p class="lead">تعليم القرآن الكريم والتجويد والحفظ بجلسات فردية مباشرة، مع سجل مكتوب لكل حصة وتقرير يصلك بعدها.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="register.html">احجز جلسة تجريبية</a>
+            <a class="btn btn--secondary" href="programs.html">تعرّف على البرامج</a>
+          </div>
+        </div>
+        <div class="mihrab">
+          <div class="mihrab__inner">
+            <img src="assets/img/hero-mihrab.jpg" srcset="assets/img/hero-mihrab-480.webp 480w, assets/img/hero-mihrab-800.webp 800w, assets/img/hero-mihrab-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 480px" alt="مصحف على حامل خشبي داخل المركز" width="1200" height="1600" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+
       </div>
-      <ul class="hero__chips reveal" style="--d:240ms">
-        <li>معلمون ومعلمات مؤهلون</li>
-        <li>جداول دراسية مرنة</li>
-        <li>تقييم دوري وتقارير لأولياء الأمور</li>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section tutor" id="tutor">
+  <div class="wrap">
+    <div class="tutor-panel">
+      <div class="tutor-panel__grid">
+        <div class="tutor-panel__body">
+          <h2 class="tutor-panel__title">كل الحصص فردية أونلاين</h2>
+          <p class="tutor-panel__lead">الحصة بين الطالب والمعلم فقط.</p>
+          <div class="trust-row"><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-badge-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></svg></span></span><span>إجازة معتمدة</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span></span><span>أونلاين فردي</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span></span><span>سجل حصة لكل درس</span></div></div>
+        </div>
+        <figure class="tutor-panel__media">
+          <img src="assets/img/quran-open.jpg" alt="مصحف مفتوح على حامل — صورة توضيحية" width="900" height="675" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="statsbar">
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">٢٠</span><span class="statsbar__lbl">محفظين ومحفظات</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">١٥٠</span><span class="statsbar__lbl">طلاب وطالبات</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students_per_teacher">٧٫٥</span><span class="statsbar__lbl">متوسط الطلاب لكل محفظ</span></div>
+      <div class="statsbar__cell"><span class="statsbar__num" data-stat="programs">٦</span><span class="statsbar__lbl">برامج تعليمية</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+
+<section class="section" id="audience">
+  <div class="wrap">
+    <div class="section__head section__head--split"><div class="section__text">
+      <span class="eyebrow">لمن هذا؟</span>
+      <h2>لكل واحد يبدأ من <span class="h2b">مكانه</span></h2>
+      <p>طفل في أول حرف، أو كبير يريد تصحيح تلاوته، أو ولي أمر يتابع ابنه: كل واحد يبدأ من مستواه.</p>
+    </div><div class="crest crest--lg crest--section" aria-hidden="true"><svg class="crest__frame" viewBox="0 0 100 132" preserveAspectRatio="none" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg><img class="crest__logo" src="assets/img/logo-full-green.png" alt="" width="287" height="240"><span class="crest__badge"><span class="crest__badge-t">إجازة قراءة</span><span class="crest__badge-s">بسند متصل</span></span></div></div>
+    <div class="grid4"><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span></span><h3 class="card__title">الأطفال</h3></div><p class="card__text">تأسيس من الأساس: الحروف والتلاوة بوسائل تناسب سنهم.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span></span><h3 class="card__title">الكبار</h3></div><p class="card__text">بداية من مستواك، تصحيح تلاوة أو حفظ جديد، بلا حرج.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span></span><h3 class="card__title">أولياء الأمور</h3></div><p class="card__text">تقرير دوري يوضح الموضع والخطأ والخطة القادمة.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal""><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span></span><h3 class="card__title">المبتدئون</h3></div><p class="card__text">من أول حرف: قراءة صحيحة قبل الحفظ.</p></article></div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+
+<section class="section section--tint" id="programmes">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">البرامج</span>
+      <h2>ستة برامج، <span class="h2b">أونلاين وفردية</span></h2>
+      <p>كل برنامج بمسار واضح ومستويات، وتختار ما يناسب مستواك أو مستوى ابنك.</p>
+    </div>
+    <div class="grid3"><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-book-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></span></span><h3 class="card__title">تلاوة القرآن الكريم والتجويد</h3></div><p class="card__text">تصحيح النطق والأحكام من مستواك الحالي، مع تقرير مكتوب بعد كل حصة.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-book-marked" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2v8l3-3 3 3V2" /> <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg></span></span><h3 class="card__title">تحفيظ القرآن الكريم</h3></div><p class="card__text">حفظ متدرج مع مراجعة مستمرة تثبّت المحفوظ، والمعلم يحدد معك القدر المناسب.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-book" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg></span></span><h3 class="card__title">الدراسات الإسلامية</h3></div><p class="card__text">العقيدة والفقه والسيرة والتفسير بأسلوب مبسط يناسب عمر الطالب، أونلاين وفردي.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-heart-handshake" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" /></svg></span></span><h3 class="card__title">الأخلاق الإسلامية</h3></div><p class="card__text">قيم الصدق والأمانة والاحترام من مواقف الحياة اليومية، تُدرَّس مع المسار لا بعده.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span></span><h3 class="card__title">التأسيس في الطفولة المبكرة</h3></div><p class="card__text">أساسيات الدين واللغة للأطفال قبل المدرسة، باللعب والوسائل التفاعلية، مع تقرير لولي الأمر.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-award" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg></span></span><h3 class="card__title">برنامج الإجازة</h3></div><p class="card__text">إجازة بسند متصل تحت إشراف معلمين مجازين، تُمنح بعد إتمام المسار.</p><a class="link-gold" href="programs.html">اعرف أكثر <span aria-hidden="true">←</span></a></article></div>
+  </div>
+</section>
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">الباقات</span>
+      <h2>اختر <span class="h2b">الباقة</span></h2>
+      <p>الأسعار شهرية بالجنيه المصري، والحصص فردية مدتها ثلاثون دقيقة.</p>
+    </div>
+    <div class="grid3"><article class="plan reveal"><div class="plan__head"><h3 class="plan__name">الباقة الأساسية</h3><p class="plan__dur">٤ حصص / شهر</p></div><p class="plan__desc">بداية مناسبة لمن يلتزم بحصة كل أسبوع، مع تقرير شهري لولي الأمر.</p><div class="plan__price">٣٥٠ <small>ج.م</small><span class="plan__per">شهريًا</span></div><p class="plan__trial">حصة تجريبية مجانية</p><ul class="plan__features"><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>حصة فردية ٣٠ دقيقة مع معلم مجاز</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>تقرير شهري لولي الأمر</span></li></ul><a class="btn btn--secondary plan__cta" href="register.html">اشترك الآن</a></article><article class="plan plan--featured reveal"><span class="plan__badge">موصى بها</span><div class="plan__head"><h3 class="plan__name">الباقة المتوازنة</h3><p class="plan__dur">٨ حصص / شهر</p></div><p class="plan__desc">إيقاع أسرع لمن يريد تقدمًا أوضح: حصتان أسبوعيًا مع خطة حفظ ومراجعة وتقرير أسبوعي.</p><div class="plan__price">٦٥٠ <small>ج.م</small><span class="plan__per">شهريًا</span></div><p class="plan__trial">حصة تجريبية مجانية</p><ul class="plan__features"><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>حصة فردية ٣٠ دقيقة</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>خطة حفظ ومراجعة</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>تقرير أسبوعي لولي الأمر</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>تسجيل الحصص</span></li></ul><a class="btn btn--primary plan__cta" href="register.html">اشترك الآن</a></article><article class="plan reveal"><div class="plan__head"><h3 class="plan__name">الباقة المكثفة</h3><p class="plan__dur">١٢ حصة / شهر</p></div><p class="plan__desc">أقصى إيقاع: ثلاث حصص أسبوعيًا مع متابعة يومية وأولوية في المواعيد.</p><div class="plan__price">٩٠٠ <small>ج.م</small><span class="plan__per">شهريًا</span></div><p class="plan__trial">حصة تجريبية مجانية</p><ul class="plan__features"><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>حصة فردية ٣٠ دقيقة</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>خطة حفظ ومراجعة</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>متابعة يومية</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>أولوية في المواعيد</span></li><li><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>استبدال المعلم مجانًا</span></li></ul><a class="btn btn--secondary plan__cta" href="register.html">اشترك الآن</a></article></div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+
+<section class="section" id="record">
+  <div class="wrap record">
+    <div class="record__text">
+      <span class="eyebrow">تميّزنا</span>
+      <h2>سجل حصة <span class="gold">لكل درس</span></h2>
+      <p class="lead">سجل مكتوب يوصلك بعد كل درس: إيه اللي اتعمل، وإيه اللي جاي.</p>
+      <ul class="points">
+        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>الموضع الذي وصل إليه الطالب في التلاوة والحفظ.</span></li>
+        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>الأخطاء المتكررة بالاسم: مدّ، غنّة، ووقف في غير موضعه.</span></li>
+        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>خطة المراجعة ومهمة الحصة القادمة، مكتوبة لا شفوية.</span></li>
       </ul>
+      <a class="link-gold" href="about.html">اعرف أكثر <span aria-hidden="true">←</span></a>
     </div>
-
-    <div class="hero__art reveal" style="--d:220ms">
-      <figure class="arch">
-        <div class="arch__frame">
-          <img class="arch__img" src="assets/img/hero-kids-v5.jpg" alt="طفل يقرأ القرآن الكريم" width="900" height="1060" fetchpriority="high" decoding="async">
-        </div>
-        <span class="arch__base" aria-hidden="true"></span>
-      </figure>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>تلاوة القرآن والتجويد</span><i>◆</i>
-      <span>تحفيظ القرآن الكريم</span><i>◆</i>
-      <span>الدراسات الإسلامية</span><i>◆</i>
-      <span>الأخلاق الإسلامية</span><i>◆</i>
-      <span>تأسيس الأطفال</span><i>◆</i>
-      <span>إجازة بالسند المتصل</span><i>◆</i>
-      <span>تلاوة القرآن والتجويد</span><i>◆</i>
-      <span>تحفيظ القرآن الكريم</span><i>◆</i>
-      <span>الدراسات الإسلامية</span><i>◆</i>
-      <span>الأخلاق الإسلامية</span><i>◆</i>
-      <span>تأسيس الأطفال</span><i>◆</i>
-      <span>إجازة بالسند المتصل</span><i>◆</i>
-    </div>
-  </div>
-</section>
-  
-
-<!-- ============ ABOUT ============ -->
-<section class="section about" id="about" aria-labelledby="aboutTitle">
-  <div class="container about__in">
-    <div class="about__copy">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>نبذة عن المركز</p>
-      <h2 class="h2 reveal" id="aboutTitle" style="--d:40ms">مؤسسة تعليمية تبني جيلًا واعيًا متمسكًا بقيمه</h2>
-      <p class="lead reveal" style="--d:80ms">
-        يُعَدّ مركز فاطمة الزهراء التعليمي مؤسسة تعليمية تهدف إلى تقديم تعليم متميز في مجالات
-        القرآن الكريم، اللغة العربية، والدراسات الإسلامية، والأخلاق الإسلامية.
-      </p>
-      <p class="body reveal" style="--d:120ms">
-        نؤمن بأهمية بناء جيل واعٍ ومتمسك بقيمه، لذا نُوفّر بيئة تعليمية محفزة وآمنة،
-        بإشراف معلمين ذوي خبرة وكفاءة عالية.
-      </p>
-      <div class="story reveal" style="--d:150ms">
-        <h3 class="story__title">قصتنا</h3>
-        <p class="story__text">
-          بدأ المركز من فكرة بسيطة: إن تعليم القرآن يستحق مكانًا هادئًا ومُنظّمًا، فيه وقت كافٍ لكل طالب،
-          ومتابعة حقيقية مع البيت. من هنا بُنيت الحلقة على أساس واضح: تأسيس سليم أولًا، ثم تجويد، ثم تحفيظ مع مراجعة مستمرة.
-        </p>
-        <p class="story__text">
-          نحرص أن يشعر الطفل بالأمان داخل الحلقة، وأن يكون للأسرة دور في المسار، لأن ما يحدث في البيت هو ما يجعل الحفظ يثبت.
-          نسير على هذا الأساس في كل برنامج نُقدّمه، ونُراجع طريقتنا باستمرار مع المعلمين وأولياء الأمور.
-        </p>
-      </div>
-      <figure class="quote reveal" style="--d:160ms">
-        <svg class="quote__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34c0-8 3-13 9-16M20 34c0-8 3-13 9-16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <blockquote>تعليم يثمر نورًا، وتربية تُزهر إيمانًا</blockquote>
-      </figure>
-    </div>
-
-    <aside class="goals reveal" style="--d:100ms" aria-labelledby="goalsTitle">
-      <img class="goals__photo" src="assets/img/quran-open.jpg" alt="مصحف مفتوح" width="900" height="675" loading="lazy" decoding="async">
-      <h3 class="goals__title" id="goalsTitle">أهداف المركز</h3>
-      <ol class="goals__list">
-        <li><span class="goals__num">١</span><p>تعليم الطلاب تلاوة القرآن الكريم وحفظه وتعليم أحكام التجويد.</p></li>
-        <li><span class="goals__num">٢</span><p>تنمية مهارات اللغة العربية قراءةً وكتابةً.</p></li>
-        <li><span class="goals__num">٣</span><p>تعزيز الفهم الصحيح للدين الإسلامي وقيمه السامية.</p></li>
-        <li><span class="goals__num">٤</span><p>توفير بيئة تعليمية تفاعلية تُشجّع على التفكير والاستفسار.</p></li>
-        <li><span class="goals__num">٥</span><p>إخراج جيل من حفظة كتاب الله يجمعون بين العلم والإيمان.</p></li>
-      </ol>
-    </aside>
-  </div>
-</section>
-
-<!-- ============ PROGRAMS ============ -->
-<section class="section programs" id="programs" aria-labelledby="programsTitle">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>البرامج التعليمية</p>
-      <h2 class="h2 reveal" id="programsTitle" style="--d:40ms">ستة برامج، مسار واحد نحو العلم والإيمان</h2>
-      <p class="section-head__sub reveal" style="--d:80ms">
-        من أول حرف في كتاب الله إلى الإجازة بالسند المتصل، برامج متكاملة تناسب الأطفال والكبار.
-      </p>
-    </header>
-
-    <figure class="prog__photo reveal">
-      <img src="assets/img/prog-banner.jpg" alt="طالبة تقرأ في مصحف" width="2400" height="900" loading="lazy" decoding="async">
-    </figure>
-    <div class="grid grid--3">
-      <article class="card reveal" style="--d:0ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠١</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.9 7.6 4.4 4.5 4.8v13.4c3.1-.4 5.5.1 7.5 1.7 2-1.6 4.4-2.1 7.5-1.7V4.8c-3.1-.4-5.5.1-7.5 1.7Z"/><path d="M12 6.5v13.4"/></svg></span>
-        </div>
-        <h3 class="card__title">تلاوة القرآن الكريم والتجويد</h3>
-        <p class="card__text">يُعلّم هذا البرنامج الطلاب كيفية تلاوة القرآن الكريم بطريقة صحيحة، مع التركيز على أحكام التجويد، مما يُساعدهم على تحسين نطقهم وفهمهم للآيات.</p>
-      </article>
-
-      <article class="card reveal" style="--d:60ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠٢</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.6h10.8v16.8L12 16.7l-5.4 3.7z"/></svg></span>
-        </div>
-        <h3 class="card__title">تحفيظ القرآن الكريم</h3>
-        <p class="card__text">يهدف هذا البرنامج إلى مساعدة الطلاب على حفظ أجزاء من القرآن الكريم، مع مراجعة مستمرة لضمان تثبيت الحفظ.</p>
-      </article>
-
-      <article class="card reveal" style="--d:120ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠٣</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10.6a7 7 0 0 1 14 0V20"/><path d="M9.6 20v-6.2a2.4 2.4 0 0 1 4.8 0V20"/><path d="M4 20h16"/></svg></span>
-        </div>
-        <h3 class="card__title">الدراسات الإسلامية</h3>
-        <p class="card__text">يُقدّم هذا البرنامج دروسًا في العقيدة، الفقه، السيرة النبوية، والتفسير، مما يُعزّز الفهم الصحيح للدين الإسلامي.</p>
-      </article>
-
-      <article class="card reveal" style="--d:0ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠٤</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.4S4.6 16 4.6 10.9A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.4 2.7c0 5.1-7.4 9.5-7.4 9.5Z"/></svg></span>
-        </div>
-        <h3 class="card__title">تعليم الأخلاق الإسلامية</h3>
-        <p class="card__text">يُركّز هذا البرنامج على غرس القيم والأخلاق الإسلامية في نفوس الطلاب، مثل الصدق، الأمانة، الاحترام، والتسامح، من خلال الأنشطة اليومية والتطبيقات العملية.</p>
-      </article>
-
-      <article class="card reveal" style="--d:60ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠٥</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.4v-6.1"/><path d="M12 14.3c0-3.4 2.4-6.1 5.6-6.6.1 3.6-2.3 6.6-5.6 6.6Z"/><path d="M12 14.3c0-2.6-1.9-4.8-4.4-5.2-.1 2.8 1.8 5.2 4.4 5.2Z"/></svg></span>
-        </div>
-        <h3 class="card__title">برنامج تأسيس الأطفال</h3>
-        <p class="card__text">يُخصَّص هذا البرنامج للأطفال في سن ما قبل المدرسة، ويهدف إلى تعليمهم الأساسيات الدينية واللغوية من خلال الألعاب التعليمية والأنشطة التفاعلية.</p>
-      </article>
-
-      <article class="card reveal card--feature" style="--d:120ms">
-        <div class="card__head">
-          <span class="card__num" aria-hidden="true">٠٦</span>
-          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.6" r="5.4"/><path d="M9 14.6 7.7 20.6l4.3-2.3 4.3 2.3-1.3-6"/></svg></span>
-        </div>
-        <h3 class="card__title">الحصول على إجازة في القرآن الكريم</h3>
-        <p class="card__text">يُوفّر هذا البرنامج فرصة للطلاب للحصول على إجازة في القرآن الكريم بالسند المتصل إلى رسول الله ﷺ، بإشراف معلمين ومعلمات مجازين.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHY ============ -->
-<section class="section why" id="why" aria-labelledby="whyTitle">
-  <div class="why__pattern" aria-hidden="true"></div>
-  <div class="container">
-    <header class="section-head section-head--light">
-      <p class="eyebrow eyebrow--light reveal"><span class="eyebrow__line" aria-hidden="true"></span>لماذا نحن</p>
-      <h2 class="h2 reveal" id="whyTitle" style="--d:40ms">خمسة أسباب تجعل المركز بيتًا للعلم</h2>
-    </header>
-
-    <ul class="why__grid">
-      <li class="why__item reveal" style="--d:0ms">
-        <span class="why__ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c0-5 4.5-8 10-8s10 3 10 8"/><path d="M22 7l2-2 2 2-2 2z"/></svg>
-        </span>
-        <h3>معلمون مؤهلون</h3>
-        <p>فريق من المعلمين والمعلمات الحاصلين على شهادات معتمدة في مجالات تخصصهم.</p>
-      </li>
-      <li class="why__item reveal" style="--d:60ms">
-        <span class="why__ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 13h24M11 6v7M21 6v7"/></svg>
-        </span>
-        <h3>برامج مرنة</h3>
-        <p>جداول دراسية مرنة تتناسب مع احتياجات الطلاب.</p>
-      </li>
-      <li class="why__item reveal" style="--d:120ms">
-        <span class="why__ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M4 9h18a4 4 0 0 1 4 4v14H8a4 4 0 0 1-4-4z"/><path d="M8 9V6a2 2 0 0 1 2-2h16v16"/><path d="M10 16h10M10 21h7"/></svg>
-        </span>
-        <h3>دروس تفاعلية</h3>
-        <p>استخدام وسائل تعليمية حديثة لضمان تجربة تعليمية ممتعة وفعّالة.</p>
-      </li>
-      <li class="why__item reveal" style="--d:180ms">
-        <span class="why__ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M6 25V13M13 25V7M20 25v-8M27 25V11"/><path d="M3 25h26"/></svg>
-        </span>
-        <h3>متابعة مستمرة</h3>
-        <p>تقييم دوري لمستوى الطلاب وتقديم تقارير مفصلة لأولياء الأمور.</p>
-      </li>
-      <li class="why__item reveal" style="--d:240ms">
-        <span class="why__ico" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v14M19.5 12.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 3.9 7 1.9 7 5.4 0 1.6-1.6 2.6-3.6 2.6-1.6 0-2.9-.6-3.6-1.6"/></svg>
-        </span>
-        <h3>أسعار مناسبة للجميع</h3>
-        <p>أسعار مناسبة للجميع.</p>
-      </li>
-      <li class="why__cta reveal" style="--d:300ms">
-        <span class="why__cta-orn" aria-hidden="true"></span>
-        <p>جاهز تبدأ معنا؟</p>
-        <a class="btn btn--gold btn--sm" href="#trial">احجز جلسة تجريبية</a>
-      </li>
-    </ul>
-  </div>
-</section>
-  <div class="ornament-divider" aria-hidden="true">
-    <span></span>
-    <svg viewBox="0 0 64 64"><polygon points="62.00,32.00 43.55,36.78 53.21,53.21 36.78,43.55 32.00,62.00 27.22,43.55 10.79,53.21 20.45,36.78 2.00,32.00 20.45,27.22 10.79,10.79 27.22,20.45 32.00,2.00 36.78,20.45 53.21,10.79 43.55,27.22"/><circle cx="32" cy="32" r="3.4"/></svg>
-    <span></span>
-  </div>
-  <section class="quoteband" aria-label="شعار المركز">
-    <div class="container quoteband__in">
-      <p class="quoteband__eyebrow"><span></span>بيئة تعليمية آمنة</p>
-      <p class="quoteband__quote">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
-      <p class="quoteband__sub">متابعة مستمرة لكل طالب، وتقييم دوري، وتواصل مباشر مع أولياء الأمور.</p>
-    </div>
-  </section>
-
-<!-- ============ REGISTER ============ -->
-
-<section class="section register" id="register" aria-labelledby="registerTitle">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>التسجيل والاشتراك</p>
-      <h2 class="h2 reveal" id="registerTitle" style="--d:40ms">خيارات تسجيل مرنة تناسب كل طالب</h2>
-      <p class="section-head__sub reveal" style="--d:80ms">نُوفّر خيارات تسجيل مرنة تتناسب مع احتياجات الطلاب، بما في ذلك:</p>
-    </header>
-
-    <div class="grid grid--3 opts">
-      <div class="opt reveal" style="--d:0ms">
-        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="23" cy="12" r="3.4"/><path d="M4 26c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><path d="M19.5 26c0-3.6 2.4-5.6 5.5-5.6"/></svg></span>
-        <h3>جلسات فردية أو جماعية</h3>
-        <p>اختر ما يناسب الطالب: حصة خاصة مع المعلم أو مجموعة صغيرة.</p>
-      </div>
-      <div class="opt reveal" style="--d:60ms">
-        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 13h24M11 6v7M21 6v7M10 19h4M18 19h4M10 23h4"/></svg></span>
-        <h3>جداول دراسية مرنة</h3>
-        <p>مواعيد تُبنى حول يومك، مع إمكانية التعديل مع المعلم.</p>
-      </div>
-      <div class="opt reveal" style="--d:120ms">
-        <span class="opt__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 5l9 4v7c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11V9z"/><path d="M12 16l3 3 6-6"/></svg></span>
-        <h3>خطط اشتراك شهرية أو فصلية</h3>
-        <p>اختر الخطة التي تناسبك: اشتراك شهري أو اشتراك فصلي.</p>
-      </div>
-    </div>
-
-    <!-- ============ ARTICLES TEASER ============ -->
-<section class="section" id="articlesTeaser" aria-labelledby="articlesTeaserTitle">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>المقالات</p>
-      <h2 class="h2 reveal" id="articlesTeaserTitle" style="--d:40ms">مقالات من المركز</h2>
-      <p class="section-head__sub reveal" style="--d:80ms">أفكار عملية للأهل في اختيار الحلقة، والتأسيس، والمراجعة.</p>
-    </header>
-    <div class="teaser-grid">
-      <a class="teaser reveal" href="article-choose-halaqa.html">
-        <img src="assets/img/article-1.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
-        <span class="teaser__body">
-          <span class="teaser__title">إزاي تختار حلقة مناسبة لسن طفلك</span>
-          <span class="teaser__text">الحلقة المناسبة مش الأقرب جغرافيًا ولا الأرخص. قرار صغير بيحدد علاقة طفلك بالقرآن لسنين.</span>
-          <span class="teaser__more">اقرأ المقال</span>
-        </span>
-      </a>
-      <a class="teaser reveal" href="article-foundation-tajweed-hifz.html">
-        <img src="assets/img/article-2.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
-        <span class="teaser__body">
-          <span class="teaser__title">التأسيس ولا التجويد ولا التحفيظ؟ إيه الترتيب الصح</span>
-          <span class="teaser__text">الترتيب بيفرق في النتيجة. إيه اللي يبدأ بيه الطفل، وإمتى ينتقل للتالي.</span>
-          <span class="teaser__more">اقرأ المقال</span>
-        </span>
-      </a>
-      <a class="teaser reveal" href="article-memorization-mistakes.html">
-        <img src="assets/img/article-3.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
-        <span class="teaser__body">
-          <span class="teaser__title">أخطاء شائعة في التحفيظ بتضيّع الوقت</span>
-          <span class="teaser__text">أخطاء بسيطة في الطريقة بتخلي الحفظ يتبخر بعد أسبوع. دي أشهرها وإزاي تتجنبها.</span>
-          <span class="teaser__more">اقرأ المقال</span>
-        </span>
-      </a>
-    </div>
-    <div class="section-actions reveal"><a class="btn btn--ghost" href="articles.html">كل المقالات</a></div>
-  </div>
-</section>
-
-<!-- ============ REVIEWS (API) ============ -->
-<section class="section reviews" id="reviews" aria-labelledby="reviewsTitle" hidden>
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>الآراء</p>
-      <h2 class="h2 reveal" id="reviewsTitle" style="--d:40ms">آراء أولياء الأمور</h2>
-    </header>
-    <div class="tgrid" id="tGrid"></div>
-  </div>
-</section>
-
-<div class="cta-band reveal" style="--d:80ms">
-      <p class="cta-band__text">سجّل الآن أو احجز جلسة تجريبية مجانية للتعرّف على برامجنا التعليمية.</p>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary" href="#trial">احجز جلسة تجريبية مجانية</a>
-        <a class="btn btn--outline" href="https://wa.me/201122920352" target="_blank" rel="noopener">تواصل على واتساب</a>
+    <div class="record__frame">
+      <div class="sheet">
+        <div class="sheet__top"><span>سجل الحصة</span><span class="sheet__badge">نموذج</span></div>
+        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>التلاوة:</b> سورة الملك، من أولها إلى موضع الوقف.</span></div>
+        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>الحفظ الجديد:</b> مقطع من سورة الملك مع تثبيت ما قبله.</span></div>
+        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>الأخطاء المتكررة:</b> مدّ طبيعي، وغنّة في النون والميم.</span></div>
+        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>الخطة القادمة:</b> تثبيت المقطع ومراجعة السابق قبل الحصة.</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TRIAL FORM ============ -->
-<section class="section trial" id="trial" aria-labelledby="trialTitle">
-  <div class="container trial__in">
-    <div class="trial__copy">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>جلسة تجريبية مجانية</p>
-      <h2 class="h2 reveal" id="trialTitle" style="--d:40ms">ابدأ بالتعرف علينا</h2>
-      <p class="body reveal" style="--d:80ms">
-        اكتب بياناتك واختر البرنامج الذي يهمك، وسنكمل معك التفاصيل على واتساب لتحديد الموعد المناسب.
-      </p>
-      <ul class="trial__points reveal" style="--d:120ms">
-        <li>التسجيل متاح للأطفال والكبار</li>
-        <li>جلسات فردية أو جماعية</li>
-        <li>متابعة وتقارير لأولياء الأمور</li>
-      </ul>
-    </div>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
 
-    <form class="form reveal" id="trialForm" style="--d:100ms" novalidate>
-      <div class="field">
-        <label for="fName">اسم ولي الأمر <span class="req">*</span></label>
-        <input id="fName" name="name" type="text" autocomplete="name" placeholder="الاسم الكامل" required>
-        <span class="field__err" data-err="fName"></span>
-      </div>
-      <div class="field">
-        <label for="fPhone">رقم الموبايل (واتساب) <span class="req">*</span></label>
-        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
-        <span class="field__err" data-err="fPhone"></span>
-      </div>
-      <div class="field">
-        <label for="fChild">اسم الطفل <span class="hint">(اختياري)</span></label>
-        <input id="fChild" name="child_name" type="text" placeholder="اسم الطالب">
-      </div>
-      <div class="field">
-        <label for="fAge">سن الطفل <span class="hint">(اختياري)</span></label>
-        <input id="fAge" name="child_age" type="text" inputmode="numeric" placeholder="مثال: 8">
-      </div>
-      <div class="field field--full">
-        <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
-        <select id="fProgram" name="program">
-          <option value="">اختر البرنامج</option><option>تلاوة القرآن الكريم والتجويد</option><option>تحفيظ القرآن الكريم</option><option>الدراسات الإسلامية</option><option>تعليم الأخلاق الإسلامية</option><option>برنامج تأسيس الأطفال</option><option>الحصول على إجازة في القرآن الكريم</option><option>غير متأكد، أرغب في الاستشارة</option></select>
-      </div>
-      <div class="field field--full">
-        <label for="fNote">ملاحظات <span class="hint">(اختياري)</span></label>
-        <textarea id="fNote" name="notes" rows="3" placeholder="الوقت المناسب للتواصل، مستوى الطالب، أي تفاصيل تحب إضافتها"></textarea>
-      </div>
-      <div class="form__foot">
-        <button class="btn btn--primary btn--block" type="submit" id="trialSubmit">
-          <span class="btn__label">إرسال طلب التسجيل</span>
-          <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
-        </button>
-        <p class="form__note">بياناتك بتوصل للمركز مباشرة، وهنتواصل معاك على واتساب.</p>
-        <p class="form__ok" id="formOk" role="status" hidden>وصلنا طلبك. هنتواصل معاك على واتساب في أقرب وقت.</p>
-        <div class="form__fail" id="formFail" hidden>
-          <p class="form__fail-text">مقدرناش نرسل الطلب دلوقتي. جرّب تاني، أو كمّل على واتساب بنفس البيانات.</p>
-          <a class="btn btn--ghost btn--block" id="waFallback" href="https://wa.me/201122920352" target="_blank" rel="noopener">كمّل على واتساب</a>
-        </div>
-      </div>
-    </form>
+<section class="section section--tint" id="how">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <span class="eyebrow">كيف تبدأ</span>
+      <h2>من التسجيل إلى <span class="h2b">أول تسميع</span></h2>
+      <p>أربع خطوات، وأول جلسة مجانية قبل أي التزام.</p>
+    </div>
+    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">١</div><h3 class="step__title">إنشاء حساب</h3><p class="step__text">بياناتك وبيانات ابنك في دقيقة واحدة.</p></div><div class="step"><div class="step__num">٢</div><h3 class="step__title">اختيار المحفظ</h3><p class="step__text">نرشّح لك معلمًا يناسب المستوى والموعد.</p></div><div class="step"><div class="step__num">٣</div><h3 class="step__title">حجز جلسة</h3><p class="step__text">تختار الوقت المناسب من المواعيد المتاحة.</p></div><div class="step"><div class="step__num">٤</div><h3 class="step__title">ابدأ الحفظ</h3><p class="step__text">جلسة تجريبية مجانية، ثم خطة واضحة.</p></div></div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact" aria-labelledby="contactTitle">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>تواصل معنا</p>
-      <h2 class="h2 reveal" id="contactTitle" style="--d:40ms">نحن قريبون منك</h2>
-      <p class="section-head__sub reveal" style="--d:80ms">تابعنا وتواصل معنا مباشرة على القنوات التالية.</p>
-      <p class="contact__loc reveal" style="--d:120ms">
-        <svg class="contact__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span>القاهرة، مصر</span>
-      </p>
-    </header>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
 
-    <div class="socials">
-      <a class="social reveal" style="--d:0ms" href="https://wa.me/201122920352" target="_blank" rel="noopener">
-        <span class="social__ico social__ico--wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.4c.3-.1.6 0 .8.3l.8 1.4c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .6.5.8 1.3 1.5 2.1 2 .3.2.5.2.7 0l.6-.6c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.5.3.8-.2.9-1 1.6-2 1.6-1 0-2.5-.6-3.8-1.9-1.3-1.3-2-2.7-2-3.7 0-1 .7-1.9 1.5-2.1z"/></svg></span>
-        <span class="social__meta"><strong>واتساب</strong><span>للتواصل المباشر</span></span>
-        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
-      </a>
-      <a class="social reveal" style="--d:60ms" href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">
-        <span class="social__ico social__ico--fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 8.5H17V5.6h-2.7c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.4v3h2.3V21h3.1v-7.1h2.3l.4-3h-2.7V9.7c0-.8.3-1.2.7-1.2z"/></svg></span>
-        <span class="social__meta"><strong>فيسبوك</strong><span>صفحة المركز</span></span>
-        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
-      </a>
-      <a class="social reveal" style="--d:120ms" href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener">
-        <span class="social__ico social__ico--ig" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="1"/></svg></span>
-        <span class="social__meta"><strong>إنستجرام</strong><span>صور وريلز المركز</span></span>
-        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
-      </a>
-      <a class="social reveal" style="--d:180ms" href="https://t.me/fatema1777" target="_blank" rel="noopener">
-        <span class="social__ico social__ico--tg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 5L3.8 11.4c-.7.3-.7 1.2 0 1.4l4.1 1.3 1.6 4.6c.2.6 1 .7 1.4.2l2.2-2.5 4 2.9c.5.4 1.3.1 1.4-.5L22.6 6c.2-.7-.5-1.3-1.6-1z"/><path d="M8.2 13.6L19 7.2l-8.6 8.1"/></svg></span>
-        <span class="social__meta"><strong>تليجرام</strong><span>قناة المركز</span></span>
-        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
-      </a>
-      <a class="social reveal" style="--d:240ms" href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener">
-        <span class="social__ico social__ico--yt" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M11 9.5l4 2.5-4 2.5z"/></svg></span>
-        <span class="social__meta"><strong>يوتيوب</strong><span>فيديوهات المركز</span></span>
-        <svg class="social__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>
-      </a>
+<section class="section" id="articles">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">المقالات</span>
+      <h2>مقالات <span class="h2b">للأهل</span></h2>
+      <p>مقالات قصيرة وعملية، مكتوبة من داخل العمل مع الطلاب.</p>
+    </div>
+    <div class="grid3"><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">اختيار الحلقة</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl879" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp879" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr879" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg879" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh879" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz879"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf879" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg879)"/>
+<ellipse cx="60" cy="20" rx="150" ry="120" fill="url(#gl879)"/>
+<path d="M0 150h320v30H0z" fill="#02110E" opacity=".45"/>
+<g filter="url(#sh879)"><rect x="58" y="60" width="150" height="96" rx="6" fill="url(#pp879)" transform="rotate(-4 133 108)"/></g>
+<g transform="rotate(-4 133 108)" stroke="#8FA79B" stroke-width="1.3" opacity=".85"><path d="M76 100h104"/><path d="M76 118h96"/><path d="M76 136h64"/></g><text x="196" y="94" font-family="Amiri Sub, Amiri, serif" font-size="34" text-anchor="middle" fill="#1E5631" transform="rotate(-4 133 108)" opacity=".85">ق</text>
+<g filter="url(#sh879)" transform="rotate(-18 250 108)"><rect x="244" y="40" width="11" height="96" rx="2" fill="url(#au879)"/><path d="M244 136h11l-5.5 18z" fill="#F2E3C0"/></g>
+<g filter="url(#sh879)"><path d="M232 128h44l-6 24h-32z" fill="#0F3B33"/><ellipse cx="254" cy="128" rx="22" ry="6" fill="#D39F40" opacity=".55"/><ellipse cx="254" cy="129" rx="15" ry="4" fill="#04211D"/></g>
+<ellipse cx="254" cy="126" rx="16" ry="5" fill="#D39F40" opacity=".25" filter="url(#sf879)"/><rect width="320" height="180" filter="url(#nz879)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg879)"/></svg></div><h3 class="pcard__title">إزاي تختار حلقة مناسبة لسن طفلك</h3><p class="pcard__text">الحلقة المناسبة مش الأقرب جغرافيًا ولا الأرخص. قرار صغير بيحدد علاقة طفلك بالقرآن لسنين.</p><a class="pcard__cta pcard__cta--ghost" href="article-choose-halaqa.html">اقرأ <span aria-hidden="true">←</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">المسار</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl979" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp979" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr979" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg979" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh979" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz979"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf979" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg979)"/>
+<ellipse cx="160" cy="120" rx="140" ry="120" fill="url(#gl979)"/>
+<path d="M120 180V96a40 40 0 0 1 80 0v84z" fill="#04211D" opacity=".55"/>
+<path d="M60 0h200" stroke="#D39F40" stroke-width="1" opacity=".3"/>
+<g filter="url(#sh979)">
+ <path d="M160 8v34" stroke="#8A6420" stroke-width="2"/>
+ <path d="M138 42h44l-6 10h-32z" fill="url(#au979)"/>
+ <path d="M134 52h52v52a26 26 0 0 1-52 0z" fill="url(#au979)" opacity=".9"/>
+ <path d="M140 58h40v46a20 20 0 0 1-40 0z" fill="#F6E7C4"/>
+ <path d="M160 58v46" stroke="#C9A063" stroke-width="1.2"/>
+ <path d="M138 110h44l-8 12h-28z" fill="url(#au979)"/>
+</g>
+<ellipse cx="160" cy="86" rx="60" ry="50" fill="#F6E7C4" opacity=".28" filter="url(#sf979)"/>
+<ellipse cx="160" cy="120" rx="40" ry="14" fill="#F6E7C4" opacity=".18" filter="url(#sf979)"/><rect width="320" height="180" filter="url(#nz979)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg979)"/></svg></div><h3 class="pcard__title">التأسيس ولا التجويد ولا التحفيظ؟</h3><p class="pcard__text">الترتيب بيفرق في النتيجة. إيه اللي يبدأ بيه الطفل، وإمتى ينتقل للتالي.</p><a class="pcard__cta pcard__cta--ghost" href="article-foundation-tajweed-hifz.html">اقرأ <span aria-hidden="true">←</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">التحفيظ</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl1079" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp1079" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr1079" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg1079" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh1079" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz1079"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf1079" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg1079)"/>
+<ellipse cx="240" cy="20" rx="140" ry="110" fill="url(#gl1079)"/>
+<g filter="url(#sh1079)">
+ <rect x="40" y="60" width="26" height="82" rx="2" fill="#1E5631"/>
+ <rect x="70" y="52" width="22" height="90" rx="2" fill="url(#au1079)"/>
+ <rect x="96" y="66" width="28" height="76" rx="2" fill="#0A2E28"/>
+ <g transform="rotate(12 150 142)"><rect x="130" y="60" width="24" height="82" rx="2" fill="#2C7A4B"/></g>
+ <g transform="rotate(-9 190 142)"><rect x="176" y="56" width="22" height="86" rx="2" fill="#F2F6F3"/></g>
+ <rect x="212" y="64" width="30" height="78" rx="2" fill="url(#wd1079)"/>
+ <rect x="252" y="58" width="24" height="84" rx="2" fill="#123A2E"/>
+</g>
+<g stroke="#D39F40" stroke-width="1" opacity=".7"><path d="M46 78h14"/><path d="M46 100h14"/><path d="M76 70h10"/><path d="M76 92h10"/><path d="M222 82h12"/></g>
+<g filter="url(#sh1079)"><rect x="28" y="142" width="268" height="12" rx="3" fill="url(#wd1079)"/></g>
+<path d="M0 154h320v26H0z" fill="#02110E" opacity=".45"/><rect width="320" height="180" filter="url(#nz1079)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg1079)"/></svg></div><h3 class="pcard__title">أخطاء شائعة في التحفيظ بتضيّع الوقت</h3><p class="pcard__text">أخطاء بسيطة في الطريقة بتخلي الحفظ يتبخر بعد أسبوع.</p><a class="pcard__cta pcard__cta--ghost" href="article-memorization-mistakes.html">اقرأ <span aria-hidden="true">←</span></a></article></div>
+    <p style="margin-top:28px"><a class="link-gold" href="articles.html">كل المقالات <span aria-hidden="true">←</span></a></p>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+
+<section class="section trial-sec" id="trial">
+  <div class="wrap">
+    <div class="trial-sec__box">
+      <h2>هل فيه جلسة تجريبية؟</h2>
+      <p>نعم، جلسة تجريبية مجانية قبل أي التزام. احجزها من الصفحة الرئيسية.</p>
+      <a class="btn btn--primary" href="register.html">احجز جلسة تجريبية</a>
     </div>
   </div>
 </section>
 
+
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+
+<section class="section section--tint" id="faq">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>أسئلة <span class="h2b">قبل ما تبدأ</span></h2>
+    </div>
+    <div class="faq"><details><summary>الحصة أونلاين ولا في مكان؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">كل الحصص فردية أونلاين، بلا مجموعات ولا قاعات. الحصة بين الطالب والمعلم فقط.</p></details><details><summary>التسجيل للأطفال والكبار؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، التسجيل متاح للأطفال والكبار، ويبدأ كل طالب من المستوى الذي هو فيه.</p></details><details><summary>إيه اللي بيوصل ولي الأمر بعد الحصة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">سجل مكتوب فيه الموضع، والغلط باسمه، والمراجعة القادمة، ومهمة الحصة التي بعدها.</p></details><details><summary>هل فيه جلسة تجريبية؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، جلسة تجريبية مجانية قبل أي التزام. احجزها من الصفحة الرئيسية.</p></details><details><summary>إزاي أبدأ؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">احجز جلسة تجريبية مجانية، وبنكلمك على واتساب لتحديد الموعد، وبعدها تختار البرنامج.</p></details><details><summary>السند في الإجازة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">الإجازة بسند متصل، لمن أكمل المسار.</p></details></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div><h2>ابدأ بجلسة <span class="gold">تجريبية</span></h2><p>احجز موعدك وبنكلمك على واتساب لتأكيد الموعد.</p></div>
+    <div class="hero__actions" style="margin:0">
+      <a class="btn btn--primary" href="register.html">سجّل الآن</a>
+      <a class="btn btn--ghost-light" href="https://wa.me/201122920352" target="_blank" rel="noopener">كلمنا على واتساب</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="container footer__in">
-    <div class="footer__brand">
-      <img src="assets/img/logo-white.png" alt="مركز فاطمة الزهراء التعليمي" width="86" height="72" loading="lazy" decoding="async">
-      <p class="footer__tag">تعليم يثمر نورًا،<br>وتربية تُزهر إيمانًا</p>
-      <p class="footer__loc">القاهرة، مصر</p>
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
+          <img class="brand__logo" src="assets/img/logo-full-white.png" alt="مركز فاطمة الزهراء التعليمي" width="239" height="200" decoding="async">
+        </a>
+        <p style="margin-top:16px">تعليم القرآن الكريم واللغة العربية والدراسات الإسلامية، حصص فردية أونلاين.</p>
+        <div class="social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام" title="تليجرام"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+      </div>
+      <div>
+        <h3>الموقع</h3>
+        <ul>
+          <li><a href="about.html">عن المركز</a></li>
+          <li><a href="programs.html">البرامج</a></li>
+          <li><a href="packages.html">الباقات</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المساعدة</h3>
+        <ul>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="register.html">سجّل الآن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>تواصل</h3>
+        <ul>
+          <li><a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a></li>
+          <li><a href="https://t.me/fatema1777" target="_blank" rel="noopener">قناة تليجرام</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">فيسبوك</a></li>
+          <li><a href="contact.html">القاهرة، مصر</a></li>
+        </ul>
+      </div>
     </div>
-    <nav class="footer__nav" aria-label="روابط التذييل">
-      <a href="about.html">عن المركز</a>
-      <a href="programs.html">البرامج</a>
-      <a href="about.html#why">لماذا نحن</a>
-      <a href="register.html">التسجيل</a>
-      <a href="register.html#trial">جلسة تجريبية</a>
-      <a href="articles.html">المقالات</a>
-      <a href="faq.html">الأسئلة الشائعة</a>
-      <a href="testimonials.html">الآراء</a>
-      <a href="contact.html">تواصل معنا</a>
-    </nav>
-    <div class="footer__social" aria-label="حسابات المركز">
-      <a href="https://wa.me/201122920352" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/></svg></a>
-      <a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14.5 8.5H17V5.6h-2.7c-2.2 0-3.6 1.4-3.6 3.7v1.6H8.4v3h2.3V21h3.1v-7.1h2.3l.4-3h-2.7V9.7c0-.8.3-1.2.7-1.2z"/></svg></a>
-      <a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/></svg></a>
-      <a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام"><svg viewBox="0 0 24 24"><path d="M21 5L3.8 11.4c-.7.3-.7 1.2 0 1.4l4.1 1.3 1.6 4.6c.2.6 1 .7 1.4.2l2.2-2.5 4 2.9c.5.4 1.3.1 1.4-.5L22.6 6c.2-.7-.5-1.3-1.6-1z"/></svg></a>
-      <a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M11 9.5l4 2.5-4 2.5z"/></svg></a>
+    <div class="footer__bottom">
+      <span>© <span id="yr"></span> مركز فاطمة الزهراء التعليمي. جميع الحقوق محفوظة.</span>
+      <span>حصص فردية أونلاين · إجازة بالسند المتصل</span>
     </div>
-  </div>
-  <div class="container footer__bottom">
-    <p>© <span id="year">2026</span> مركز فاطمة الزهراء التعليمي. جميع الحقوق محفوظة.</p>
-    <p class="footer__made">قرآن كريم · لغة عربية · دراسات إسلامية</p>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" type="button" aria-label="العودة إلى الأعلى">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
-</button>
+<div class="floaters" id="floaters">
+  <a class="floater floater--gold" href="https://wa.me/201122920352" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span><span class="sr-only">واتساب</span></a>
+  <a class="floater" href="tel:+201122920352" aria-label="اتصل" title="اتصل"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span><span class="sr-only">اتصل</span></a>
+</div>
 
-<script src="assets/js/main.js" defer></script>
-<a class="wa-fab" href="https://wa.me/201122920352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35M12.05 2C6.5 2 2 6.5 2 12.05c0 1.77.46 3.44 1.27 4.89L2 22l5.2-1.24a10 10 0 0 0 4.85 1.24h.01c5.54 0 10.04-4.5 10.04-10.05C22.1 6.5 17.6 2 12.05 2"/></svg></a>
-</body>
-</html>
+<script>
+(function(){
+  var d=document;
+  var yr=d.getElementById('yr'); if(yr){yr.textContent=new Date().getFullYear();}
+  var b=d.getElementById('burger'), m=d.getElementById('mobileNav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});}
+  function run(){
+    var C=2*Math.PI*30;
+    d.querySelectorAll('.ring__svg .val').forEach(function(c){
+      var p=+c.getAttribute('data-pct')||0;
+      c.style.strokeDasharray=C; c.style.strokeDashoffset=C;
+      requestAnimationFrame(function(){c.style.strokeDashoffset=C*(1-p/100);});
+    });
+    d.querySelectorAll('.bar__fill').forEach(function(f){
+      var p=+f.getAttribute('data-pct')||0;
+      requestAnimationFrame(function(){f.style.width=p+'%';});
+    });
+  }
+  if(d.readyState==='complete'){run();}else{window.addEventListener('load',run);}
+  var els=d.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('is-in');});},1500);
+  } else { els.forEach(function(e){e.classList.add('is-in');}); }
+  var f=d.getElementById('floaters');
+  if(f){
+    var lastY=0, tucked=false;
+    var upd=function(){
+      var y=window.pageYOffset||d.documentElement.scrollTop;
+      var hide=(y<420)||(y>lastY+6&&y>520);
+      if(hide!==tucked){f.classList.toggle('is-tucked',hide);tucked=hide;}
+      lastY=y;
+    };
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+})();
+</script>

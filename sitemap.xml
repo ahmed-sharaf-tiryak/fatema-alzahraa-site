@@ -176,4 +176,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/packages.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/packages.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/en/packages.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/stats.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/stats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmed-sharaf-tiryak.github.io/fatema-alzahraa-site/en/stats.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
