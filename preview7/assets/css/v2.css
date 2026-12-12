@@ -2524,7 +2524,7 @@ main > .banner + .section .section__head:first-of-type h2::before { display: non
 .pcard--v2 .pcard__media { background: linear-gradient(145deg, #04211D 0%, #1E5631 55%, #0A2E28 100%); }
 .pcard--v3 .pcard__media { background: linear-gradient(160deg, #1E5631 0%, #0A2E28 58%, #04211D 100%); }
 .pcard__media::after {
-  content: ""; position: absolute; inset: 0; opacity: .55;
+  content: ""; position: absolute; inset: 0; opacity: .16;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%23D39F40' stroke-opacity='.30' stroke-width='1'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z'/%3E%3Cpath d='M28 48l24 14v28L28 104 4 90V62z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 56px 96px;
 }
@@ -2542,12 +2542,7 @@ main > .banner + .section .section__head:first-of-type h2::before { display: non
 }
 .pcard__ico .i { width: 22px; height: 22px; }
 .pcard__ico svg { width: 22px; height: 22px; }
-.pcard__star,
-.pcard__motif {
-  position: absolute; inset: 0; margin: auto; z-index: 1;
-  width: 40%; max-width: 150px; height: auto;
-  color: rgba(211,159,64,.72);
-}
+.pcard__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .pcard__title {
   font-family: var(--font-head, "Amiri", serif); font-size: 25px; line-height: 1.4;
   color: #04211D; margin: 16px 0 0; text-align: start;
