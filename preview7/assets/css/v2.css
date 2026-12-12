@@ -2449,8 +2449,8 @@ main p, main li, main h2, main h3, .section__head, .prose, .card__text, .faq .an
   width: 64px; height: 3px; border-radius: 2px; background: #D39F40;
 }
 .section__head h2::after { display: none !important; }
-.prose > h2:first-child, .section__head h2:first-of-type { padding-top: 0; border-top: 0; margin-top: 0; }
-.prose > h2:first-child::before, .section__head h2:first-of-type::before { display: none; }
+.prose > h2:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
+.prose > h2:first-child::before { display: none; }
 /* حجم واحد للمتن في كل الصفحات */
 .card__text, .faq .answer, main p, .article__body p { font-size: 19px; line-height: 1.95; }
 @media (max-width: 900px) { :root { --measure: 100%; } }
@@ -2499,3 +2499,9 @@ p, li, .lead, .prose, .note-line, .note > span, .faq .answer, .card__text, block
 /* كروت الثقة تبدأ من حد واحد */
 .trust-row .trust__item { align-items: flex-start; text-align: start; }
 .trust-row .trust__item .iconbox { margin-inline-start: 0; }
+
+/* العنوان الأول بعد البانر بس هو اللي من غير خط — الباقي كله بيفضل معاه الـhairline والقطعة الذهبية */
+main > .banner + .section .section__head:first-of-type h2 {
+  padding-top: 0; border-top: 0; margin-top: 0;
+}
+main > .banner + .section .section__head:first-of-type h2::before { display: none; }
