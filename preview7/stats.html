@@ -147,7 +147,7 @@
     rows.forEach(function(p){
       var v=toNum(o?o[p[0]]:null);
       if(v===null) return;
-      html+='<article class="card"><div class="card__head"><span class="card__medal card__medal--gold">'+
+      html+='<article class="card"><div class="card__head"><span class="card__medal" card__medal--gold">'+
         '<span class="i i--20" aria-hidden="true">'+ICON+'</span>'+
         '</span></div><div class="stat__num">'+d(v)+'</div><p class="card__text">'+p[1]+'</p></article>';
     });
