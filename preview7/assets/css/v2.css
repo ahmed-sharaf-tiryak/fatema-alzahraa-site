@@ -2146,3 +2146,54 @@ p, li, .card__text, .faq .answer, .banner .lead, .banner__text .lead,
 @media (max-width: 900px) { .banner + .trust { padding-top: var(--pad); } }
 .note > span:not(.i) { max-width: 25em; }
 [lang="en"] .note > span:not(.i) { max-width: 33em; }
+
+/* ================= v37: تبادل الغامق والفاتح في البرامج والباقات والتواصل ================= */
+body.page-dark main.bands > .section--tint {
+  background-color: #F7FBF9 !important; background-image: none !important;
+  border-top: 1px solid rgba(4, 33, 29, .07); border-bottom: 1px solid rgba(4, 33, 29, .07);
+}
+body.page-dark main.bands > .section--plain {
+  background-color: #FDFFFF !important; background-image: none !important;
+}
+.section--open-b { padding-bottom: 32px; }
+.section--open-t { padding-top: 32px; }
+.section--open-b .section__head { margin-bottom: 0; }
+@media (max-width: 900px) { .section--open-b { padding-bottom: 24px; } .section--open-t { padding-top: 24px; } }
+
+/* نص الباند الفاتح يبقى غامق */
+body.page-dark main.bands > .section--tint .section__head h2,
+body.page-dark main.bands > .section--plain h2:not(.card__title),
+body.page-dark main.bands > .section--plain h3:not(.card__title):not(.plan__name) { color: #04211D; }
+body.page-dark main.bands > .section--tint .section__head p,
+body.page-dark main.bands > .section--plain > .wrap > p { color: #3F4643; }
+body.page-dark main.bands > .section--plain .note {
+  background: #F7FBF9; border: 1px solid rgba(4, 33, 29, .1); color: #3F4643;
+}
+body.page-dark main.bands > .section--plain .social a {
+  color: #1E5631; border-color: rgba(30, 86, 49, .28);
+}
+body.page-dark main.bands > .section--plain .social a:hover { color: #04211D; border-color: rgba(30, 86, 49, .55); }
+body.page-dark main.bands > .section--plain > .wrap > p > .link-gold { color: #1E5631; }
+
+/* صف الباقات: تلاتة بس */
+.plans-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 1200px) { .plans-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .plans-grid { grid-template-columns: 1fr; } }
+
+/* كارت الباقة المخصصة بقى شريط عريض مش باقة رابعة */
+.custom-cta {
+  margin-top: 20px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+  padding: 24px 26px; border-radius: 18px; background: #0A2E28;
+  border: 1px dashed rgba(211, 159, 64, .45);
+}
+.custom-cta__title { margin: 0; font-family: var(--font-head); font-size: 20px; color: #FDFFFF; }
+.custom-cta__text p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; color: rgba(231, 239, 235, .82); max-width: 30em; }
+.custom-cta .btn { flex: none; }
+@media (max-width: 760px) {
+  .custom-cta { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .custom-cta .btn { width: 100%; }
+}
+
+/* v38: الباند الفاتح يبان — نعناعي خفيف من نفس الباليت */
+body.page-dark main.bands > .section--tint { background-color: #E7EFEB !important; border-top: 0; border-bottom: 0; }
+body.page-dark main.bands > .section--plain { background-color: #FDFFFF !important; }
