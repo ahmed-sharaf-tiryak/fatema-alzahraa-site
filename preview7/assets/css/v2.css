@@ -1273,3 +1273,81 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .card .link-gold { padding-top: 12px; }
   .mihrab { max-width: 172px; }
 }
+
+/* --- كروت صفحة الأرقام: تركيب أفقي مضغوط --- */
+#statsGrid { gap: 18px; }
+#statsGrid .card {
+  display: grid; grid-template-columns: auto 1fr; align-items: center;
+  gap: 2px 18px; padding: 20px 22px; min-height: 0;
+}
+#statsGrid .card__head { grid-row: 1 / span 2; flex-wrap: nowrap; justify-self: start; }
+#statsGrid .card__medal { width: 52px; height: 52px; }
+#statsGrid .stat__num { margin: 0; font-size: 46px; line-height: 1; justify-self: end; }
+#statsGrid .card__text { margin: 0; font-size: 15px; line-height: 1.5; justify-self: end; text-align: end; }
+
+/* ================= v6: مسافات أضيق، بانر داخلي متوازن، كروت مضغوطة ================= */
+:root { --ink2: #3F4643; --pad: 56px; }
+.lead { font-size: 18px; }
+.section__head { margin-bottom: 30px; }
+.section__head p { font-size: 18px; margin-top: 12px; }
+h2 { margin-top: 8px; }
+.hero { padding: 36px 0 var(--pad); }
+.hero__actions { margin-top: 26px; }
+.banner { padding: 16px 0 0; }
+.grid3, .grid4 { gap: 20px; }
+
+.banner--page { padding: 16px 0 0; }
+.banner--page .banner__card { padding: 26px 44px 30px; }
+.banner--page h1 { font-size: clamp(30px, 3.5vw, 50px); max-width: 24ch; margin-top: 10px; line-height: 1.35; }
+.banner--page .lead { font-size: 18px; margin-top: 12px; max-width: 66ch; }
+
+.card { padding: 20px; }
+.card__head { justify-content: flex-start; gap: 10px; row-gap: 10px; }
+.card__medal { width: 52px; height: 52px; }
+.card__title { margin-top: 10px; font-size: 19px; }
+.card__text { margin-top: 8px; font-size: 15px; line-height: 1.65; }
+.card .link-gold { padding-top: 12px; }
+
+.plan::before { display: none; }
+.plan__price small { font-size: .5em; vertical-align: baseline; margin-inline-start: 5px; }
+.plan__features li { font-size: 14px; }
+.plan__dur { font-size: 14px; }
+
+.faq details { background: #F1F7F4; border-color: #C6D6CE; box-shadow: 0 1px 2px rgba(4, 33, 29, .06); }
+.faq details[open] { border-color: rgba(30, 86, 49, .55); background: #fff; }
+.faq summary { min-height: 58px; padding: 15px 0; }
+.faq .answer { font-size: 17px; }
+.points li, .list-check li { font-size: 17px; }
+.footer p, .footer a { font-size: 15px; }
+
+@media (max-width: 900px) {
+  :root { --pad: 36px; }
+  .section__head { margin-bottom: 22px; }
+  .banner--page .banner__card { padding: 22px 20px 24px; }
+  .banner--page h1 { font-size: 27px; }
+}
+@media (max-width: 640px) {
+  .card__medal { width: 44px; height: 44px; }
+  .card { padding: 18px; }
+  .card__title { font-size: 18px; }
+}
+
+/* ================= v6b: ضغط إضافي ================= */
+:root { --pad: 48px; }
+.section__head { margin-bottom: 26px; }
+.plan { padding: 26px; }
+.plan__price { margin-top: 10px; }
+.plan__features { margin: 18px 0 22px; gap: 8px; }
+@media (max-width: 900px) {
+  :root { --pad: 28px; }
+  .section__head { margin-bottom: 18px; }
+  .orn { display: none; }
+  .hero { padding-top: 24px; }
+  .card { padding: 16px; }
+  .card__title { font-size: 17px; }
+  .card__text { font-size: 14.5px; line-height: 1.6; }
+  .plan { padding: 22px; }
+  .plan__features { margin: 14px 0 18px; gap: 7px; }
+  .banner__card { border-radius: 22px; }
+  .faq summary { min-height: 52px; padding: 13px 0; font-size: 16px; }
+}
