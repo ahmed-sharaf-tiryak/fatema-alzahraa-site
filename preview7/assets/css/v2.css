@@ -2695,3 +2695,16 @@ body.page-dark .brand__name, .header .brand__name { color: #04211D !important; }
 /* v56: الكريمي #F7F3E8 هو الإضافة الوحيدة — مفيش كريمي تاني */
 html body main .section.section--tint,
 body.page-dark main.bands > .section--tint { background: #F7F3E8 !important; }
+
+/* v57: عنوان القسم بلونين على حدود كلمة + شيل الزخرفتين القديمين */
+.section__head h2 {
+  background: none !important; background-image: none !important;
+  -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #04211D !important;
+}
+.section__head h2 .h2b { color: #1E5631 !important; -webkit-text-fill-color: #1E5631 !important; }
+.section__head h2::before, .section__head h2::after { display: none !important; content: none !important; }
+
+/* v58: شيل الخط الرقيق فوق عنوان القسم (من نفس الزخرفة القديمة) */
+.section__head h2 { border-top: 0 !important; padding-top: 0 !important; }
