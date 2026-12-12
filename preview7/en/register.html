@@ -57,7 +57,7 @@
 </section>
 
 <section class="section">
-  <div class="wrap record">
+  <div class="wrap">
     <div>
       <form class="form" id="trialForm" novalidate>
         <div class="field"><label for="fName">Guardian name <span class="req">*</span></label>
@@ -66,13 +66,15 @@
           <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx" dir="ltr" required><span class="field__err" data-err="fPhone"></span></div>
         <div class="field"><label for="fChild">Student name <span class="hint">(optional)</span></label>
           <input id="fChild" name="child_name" type="text" placeholder="Student name"></div>
-        <div class="fieldgroup">
+        <div class="field"><label for="fProgram">Program <span class="hint">(optional)</span></label>
+          <select id="fProgram" name="program"><option value="">Choose a program</option><option>Quran recitation and tajweed</option><option>Quran memorisation</option><option>Islamic studies</option><option>Islamic character</option><option>Children's foundation program</option><option>Ijazah in Quran</option><option>Not sure, I would like advice</option></select></div>
+        
         <div class="field" data-field="country">
           <label for="fCountry">Country <span class="req">*</span></label>
           <select id="fCountry" name="country" aria-describedby="fCountryErr"><option value="Egypt" selected>Egypt</option><option value="Saudi Arabia">Saudi Arabia</option><option value="UAE">UAE</option><option value="Kuwait">Kuwait</option><option value="Qatar">Qatar</option><option value="Bahrain">Bahrain</option><option value="Oman">Oman</option><option value="Jordan">Jordan</option><option value="Palestine">Palestine</option><option value="Lebanon">Lebanon</option><option value="Syria">Syria</option><option value="Iraq">Iraq</option><option value="Yemen">Yemen</option><option value="Sudan">Sudan</option><option value="Libya">Libya</option><option value="Tunisia">Tunisia</option><option value="Algeria">Algeria</option><option value="Morocco">Morocco</option><option value="Mauritania">Mauritania</option><option value="Turkey">Turkey</option><option value="__other">Other</option></select>
           <span class="field__err" id="fCountryErr" data-err="fCountry"></span>
         </div>
-        <div class="field" id="fCountryOtherWrap" hidden>
+        <div class="field field--full" id="fCountryOtherWrap" hidden>
           <label for="fCountryOther">Country name <span class="req">*</span></label>
           <input id="fCountryOther" name="country_other" type="text">
           <span class="field__err" id="fCountryOtherErr" data-err="fCountryOther"></span>
@@ -86,7 +88,7 @@
           </select>
           <span class="field__err" id="fAgeErr" data-err="fAge"></span>
         </div>
-        <div class="field" data-field="teacher">
+        <div class="field field--full" data-field="teacher">
           <label id="fTeacherLbl">Teacher preference <span class="req">*</span></label>
           <div class="seg" role="radiogroup" aria-labelledby="fTeacherLbl">
             <label class="seg__opt"><input type="radio" name="teacher_preference" value="male"><span>Male teacher</span></label>
@@ -95,9 +97,8 @@
           </div>
           <span class="field__err" id="fTeacherErr" data-err="fTeacher"></span>
         </div>
-        </div>
-        <div class="field field--full"><label for="fProgram">Program <span class="hint">(optional)</span></label>
-          <select id="fProgram" name="program"><option value="">Choose a program</option><option>Quran recitation and tajweed</option><option>Quran memorisation</option><option>Islamic studies</option><option>Islamic character</option><option>Children's foundation program</option><option>Ijazah in Quran</option><option>Not sure, I would like advice</option></select></div>
+        
+        
         <div class="field field--full"><label for="fNote">Notes <span class="hint">(optional)</span></label>
           <textarea id="fNote" name="notes" rows="3" placeholder="Preferred time to be contacted, the student's level, anything you would like to add"></textarea></div>
         <div class="form__foot">
@@ -107,8 +108,7 @@
           <div class="form__fail" id="formFail" hidden><p class="form__fail-text">We could not send the request. Please try again in a moment.</p></div>
         </div>
       </form>
-    </div>
-    <div class="record__frame">
+      <div class="record__frame reg-aside">
       <div class="sheet">
         <div class="sheet__top"><span>Before you enrol</span><span class="sheet__badge">Center</span></div>
         <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>One-to-one online:</b> one student and one teacher, no groups.</span></div>
@@ -117,6 +117,8 @@
         <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>A free trial lesson:</b> before any commitment, and it settles the level.</span></div>
       </div>
     </div>
+    </div>
+    
   </div>
 </section>
 

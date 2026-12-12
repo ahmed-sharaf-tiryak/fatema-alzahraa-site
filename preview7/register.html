@@ -57,7 +57,7 @@
 </section>
 
 <section class="section">
-  <div class="wrap record">
+  <div class="wrap">
     <div>
       <form class="form" id="trialForm" novalidate>
         <div class="field">
@@ -74,13 +74,17 @@
           <label for="fChild">اسم الطالب <span class="hint">(اختياري)</span></label>
           <input id="fChild" name="child_name" type="text" placeholder="اسم الطالب">
         </div>
-        <div class="fieldgroup">
+        <div class="field">
+          <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
+          <select id="fProgram" name="program"><option value="">اختر البرنامج</option><option>تلاوة القرآن الكريم والتجويد</option><option>تحفيظ القرآن الكريم</option><option>الدراسات الإسلامية</option><option>تعليم الأخلاق الإسلامية</option><option>برنامج تأسيس الأطفال</option><option>الحصول على إجازة في القرآن الكريم</option><option>غير متأكد، أرغب في الاستشارة</option></select>
+        </div>
+        
         <div class="field" data-field="country">
           <label for="fCountry">الدولة <span class="req">*</span></label>
           <select id="fCountry" name="country" aria-describedby="fCountryErr"><option value="مصر" selected>مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="فلسطين">فلسطين</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="تركيا">تركيا</option><option value="__other">أخرى</option></select>
           <span class="field__err" id="fCountryErr" data-err="fCountry"></span>
         </div>
-        <div class="field" id="fCountryOtherWrap" hidden>
+        <div class="field field--full" id="fCountryOtherWrap" hidden>
           <label for="fCountryOther">اسم الدولة <span class="req">*</span></label>
           <input id="fCountryOther" name="country_other" type="text">
           <span class="field__err" id="fCountryOtherErr" data-err="fCountryOther"></span>
@@ -94,7 +98,7 @@
           </select>
           <span class="field__err" id="fAgeErr" data-err="fAge"></span>
         </div>
-        <div class="field" data-field="teacher">
+        <div class="field field--full" data-field="teacher">
           <label id="fTeacherLbl">تفضيل المعلم <span class="req">*</span></label>
           <div class="seg" role="radiogroup" aria-labelledby="fTeacherLbl">
             <label class="seg__opt"><input type="radio" name="teacher_preference" value="male"><span>معلم</span></label>
@@ -103,11 +107,8 @@
           </div>
           <span class="field__err" id="fTeacherErr" data-err="fTeacher"></span>
         </div>
-        </div>
-        <div class="field field--full">
-          <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
-          <select id="fProgram" name="program"><option value="">اختر البرنامج</option><option>تلاوة القرآن الكريم والتجويد</option><option>تحفيظ القرآن الكريم</option><option>الدراسات الإسلامية</option><option>تعليم الأخلاق الإسلامية</option><option>برنامج تأسيس الأطفال</option><option>الحصول على إجازة في القرآن الكريم</option><option>غير متأكد، أرغب في الاستشارة</option></select>
-        </div>
+        
+        
         <div class="field field--full">
           <label for="fNote">ملاحظات <span class="hint">(اختياري)</span></label>
           <textarea id="fNote" name="notes" rows="3" placeholder="الوقت المناسب للتواصل، مستوى الطالب، أي تفاصيل تحب إضافتها"></textarea>
@@ -121,8 +122,7 @@
           </div>
         </div>
       </form>
-    </div>
-    <div class="record__frame">
+      <div class="record__frame reg-aside">
       <div class="sheet">
         <div class="sheet__top"><span>قبل ما تسجّل</span><span class="sheet__badge">المركز</span></div>
         <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>حصص فردية أونلاين:</b> طالب واحد ومعلم واحد، بلا مجموعات.</span></div>
@@ -131,6 +131,8 @@
         <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>جلسة تجريبية مجانية:</b> قبل أي التزام، وتحدد منها المستوى.</span></div>
       </div>
     </div>
+    </div>
+    
   </div>
 </section>
 

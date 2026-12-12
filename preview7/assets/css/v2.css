@@ -1920,20 +1920,21 @@ body:not(.page-dark) .crest__badge-s { color: rgba(6,42,36,.62); }
 .modal__title { font-family: var(--font-head); font-size: 24px; line-height: 1.4; margin: 0 0 6px; color: #FDFFFF; }
 .modal__sub { margin: 0 0 18px; font-size: 13.5px; line-height: 1.8; color: rgba(231, 239, 235, .72); }
 .field { display: grid; gap: 6px; margin-bottom: 12px; }
-.field label { font-size: 13px; font-weight: 700; color: #E7EFEB; }
-.field__opt { font-weight: 400; color: rgba(231, 239, 235, .55); }
-.field input, .field select, .field textarea {
+.modal .field label { font-size: 13px; font-weight: 700; color: #E7EFEB; }
+.modal .field__opt { font-weight: 400; color: rgba(231, 239, 235, .55); }
+.modal .field input, .modal .field select, .modal .field textarea {
   width: 100%; background: rgba(253, 255, 255, .05); border: 1px solid rgba(231, 239, 235, .22);
   border-radius: 12px; padding: 11px 13px; color: #FDFFFF; font-family: inherit; font-size: 14px;
 }
-.field textarea { resize: vertical; min-height: 62px; }
-.field select option { background: #062A24; color: #FDFFFF; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(231, 239, 235, .38); }
-.field input:focus, .field select:focus, .field textarea:focus {
+.modal .field textarea { resize: vertical; min-height: 62px; }
+.modal .field select option { background: #062A24; color: #FDFFFF; }
+.modal .field input::placeholder, .modal .field textarea::placeholder { color: rgba(231, 239, 235, .38); }
+.modal .field input:focus, .modal .field select:focus, .modal .field textarea:focus {
   outline: none; border-color: #D39F40; box-shadow: 0 0 0 3px rgba(211, 159, 64, .18);
 }
 .field--err input, .field--err select { border-color: #D9776F; }
-.field__err { font-size: 12px; line-height: 1.6; color: #F0A7A0; min-height: 0; }
+.modal .field__err { font-size: 12px; line-height: 1.6; color: #F0A7A0; min-height: 0; }
+.field__err { font-size: 12px; line-height: 1.6; color: #8a6420; min-height: 0; }
 .field__err:empty { display: none; }
 .modal__submit { width: 100%; justify-content: center; margin-top: 6px; }
 .modal__status { margin: 14px 0 0; font-size: 13.5px; line-height: 1.8; }
@@ -2202,3 +2203,53 @@ body.page-dark main.bands > .section--plain { background-color: #FDFFFF !importa
 .section--open-b { padding-bottom: var(--pad); }
 .section--open-b .section__head { margin-bottom: 0; }
 body.page-dark main.bands > .section--plain .social { margin-top: 12px; }
+
+/* ================= v40: فورم التسجيل على الفاتح + مقاسات القراءة ================= */
+/* حقول الفورم الفاتح (register) — كانت واخدة ستايل المودال الغامق */
+.form .field label, .form .field legend { color: #04211D; }
+.form .field input, .form .field select, .form .field textarea {
+  background: #FFFFFF; border: 1px solid rgba(4, 33, 29, .22); color: #04211D;
+}
+.form .field input::placeholder, .form .field textarea::placeholder { color: rgba(4, 33, 29, .42); }
+.form .field input:focus, .form .field select:focus, .form .field textarea:focus {
+  border-color: #1E5631; box-shadow: 0 0 0 3px rgba(30, 86, 49, .12);
+}
+.form .field select option { background: #FFFFFF; color: #04211D; }
+.fieldgroup__t { color: #1E5631; }
+body.page-dark .fieldgroup__t, .modal .fieldgroup__t { color: #D39F40; }
+
+/* نص المتن ١٨px وارتفاع سطر ١٫٩ */
+.section__head p, .prose p, .faq .answer, .banner__text p, .banner__card p,
+.record__text p, .article__body p, .form__note, .page-hero p { font-size: 18px; line-height: 1.9; }
+.lead { font-size: 20px; line-height: 1.75; }
+.section__head h2 + p, .section__head h2 + .lead, .banner h1 + .lead, h2 + p, h3 + p { margin-top: 16px; }
+.prose p + p, .prose p + ul, .prose ul + p { margin-top: 20px; }
+.prose p { margin-bottom: 0; }
+.section__head { margin-bottom: 32px; }
+
+/* ================= v41: شبكة الفورم + بلوك البورتريه ================= */
+.form { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.form .field { margin-bottom: 0; }
+.form .field input, .form .field select { height: 52px; }
+.form .field textarea { min-height: 118px; }
+.form .field--full, .form__foot { grid-column: 1 / -1; }
+.form .seg { width: 100%; }
+.reg-aside { margin-top: 28px; }
+.reg-aside .sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.reg-aside .sheet__top { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .form { grid-template-columns: 1fr; }
+  .reg-aside .sheet { grid-template-columns: 1fr; }
+}
+
+/* البورتريه ٤٦٠px وكروت الثقة جنبه والأرقام تحته */
+.tutor { text-align: start; }
+.tutor__grid { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 44px; align-items: center; }
+.tutor__fig { max-width: 460px; margin: 0; }
+.trust-stack { display: grid; gap: 14px; }
+.trust-stack .trust__item { justify-content: flex-start; }
+.statsbar { max-width: 100%; }
+@media (max-width: 900px) {
+  .tutor__grid { grid-template-columns: 1fr; gap: 24px; }
+  .tutor__fig { max-width: 100%; margin: 0 auto; }
+}
