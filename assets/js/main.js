@@ -102,15 +102,17 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }, 1200);
   }
 
   /* ---------- registration form -> API, WhatsApp as fallback ---------- */
   var form = document.getElementById('trialForm');
   if (form) {
-    var API = 'https://fatema-alzahraa.onrender.com/api/registrations';
+    var API = '/api/registrations';
     var okBox = document.getElementById('formOk');
     var failBox = document.getElementById('formFail');
-    var waBtn = document.getElementById('waFallback');
     var submitBtn = document.getElementById('trialSubmit');
     var labelEl = submitBtn ? submitBtn.querySelector('.btn__label') : null;
     var baseLabel = labelEl ? labelEl.textContent : '';
@@ -139,14 +141,6 @@
         notes: val('notes') || null,
         locale: EN ? 'en' : 'ar'
       };
-    };
-    var waUrl = function (p) {
-      var lines = [T.intro, '', T.name + p.name, T.phone + p.phone];
-      if (p.child_name) lines.push(T.child + p.child_name);
-      if (p.child_age) lines.push(T.age + p.child_age);
-      if (p.program) lines.push(T.program + p.program);
-      if (p.notes) lines.push(T.note + p.notes);
-      return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     };
     var busy = function (on) {
       if (!submitBtn) return;
@@ -190,7 +184,6 @@
         form.reset();
       }).catch(function () {
         finish();
-        if (waBtn) waBtn.href = waUrl(p);
         if (failBox) {
           failBox.hidden = false;
           failBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -254,7 +247,7 @@
     };
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
-    fetch('https://fatema-alzahraa.onrender.com/api/reviews', { signal: ctrl ? ctrl.signal : undefined })
+    fetch('/api/reviews', { signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         clearTimeout(timer);
@@ -322,4 +315,299 @@
     };
     demo();
   }
+})();
+
+/* ---------- live numbers + packages, read from the API ---------- */
+(function () {
+  var API = '';
+  var isEN = ((document.documentElement.lang || 'ar').slice(0, 2) === 'en');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return String(n == null ? '' : n);
+    try { return v.toLocaleString(isEN ? 'en-US' : 'ar-EG'); } catch (e) { return String(v); }
+  }
+  function getJSON(path, ms, done) {
+    if (!window.fetch) { done(null); return; }
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 6000);
+    fetch(API + path, { signal: ctrl ? ctrl.signal : undefined, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { clearTimeout(timer); done(d); })
+      .catch(function () { clearTimeout(timer); done(null); });
+  }
+  function pickArray(d, keys) {
+    if (Array.isArray(d)) return d;
+    if (d && typeof d === 'object') {
+      for (var i = 0; i < keys.length; i++) { if (Array.isArray(d[keys[i]])) return d[keys[i]]; }
+    }
+    return [];
+  }
+  function countUp(el, target) {
+    if (reduce || !window.requestAnimationFrame) { el.textContent = num(target); return; }
+    var t0 = null, dur = 1200;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = num(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step); else el.textContent = num(target);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- stats ---------------- */
+  var STAT_KEYS = [
+    ['students', isEN ? 'Students' : 'طالب'],
+    ['teachers', isEN ? 'Teachers' : 'معلم'],
+    ['classes_completed', isEN ? 'Sessions completed' : 'حصة مكتملة'],
+    ['countries', isEN ? 'Countries' : 'دولة'],
+    ['guardians', isEN ? 'Parents' : 'ولي أمر'],
+    ['reviews', isEN ? 'Reviews' : 'تقييم']
+  ];
+  function renderStats(box, data, extra, limit) {
+    if (!box || !data || typeof data !== 'object') return false;
+    var rows = [];
+    for (var i = 0; i < STAT_KEYS.length; i++) {
+      var v = Number(data[STAT_KEYS[i][0]]);
+      if (isFinite(v) && v > 0) rows.push([v, STAT_KEYS[i][1]]);
+    }
+    if (!rows.length) return false;
+    if (limit) rows = rows.slice(0, limit);
+    box.innerHTML = rows.map(function (r) {
+      return '<div class="numcard ' + (extra || '') + '">' +
+        '<span class="numcard__num" data-to="' + r[0] + '">' + num(reduce ? r[0] : 0) + '</span>' +
+        '<span class="numcard__lab">' + esc(r[1]) + '</span></div>';
+    }).join('');
+    var nodes = box.querySelectorAll('.numcard__num');
+    for (var j = 0; j < nodes.length; j++) countUp(nodes[j], Number(nodes[j].getAttribute('data-to')));
+    return true;
+  }
+  /* الأرقام: جرّب الـAPI، ولو فشل اقرأ الملف المحلي data/stats.json */
+  function getStats(done) {
+    /* الأرقام المعتمدة بس من data/stats.json — ممنوع قراءة /api/stats على الصفحات العامة */
+    if (!window.fetch) { done(null); return; }
+    fetch('data/stats.json', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(done)
+      .catch(function () { done(null); });
+  }
+  var sGrid = document.getElementById('statsGrid');
+  if (sGrid) {
+    getStats(function (d) {
+      if (!renderStats(sGrid, d, '', 6)) {
+        sGrid.innerHTML = '<article class="card card--soon"><h3 class="card__title">قريبًا</h3>' +
+          '<p class="card__text">الأرقام بتتحدّث تلقائيًا من قاعدة بيانات المركز، وأول ما تتوفر هتظهر هنا.</p></article>';
+      }
+    });
+  }
+  var tNums = document.getElementById('statsTeaserNums');
+  if (tNums) {
+    var tSec = document.getElementById('statsTeaser');
+    getStats(function (d) {
+      if (renderStats(tNums, d, 'numcard--teaser', 3)) { if (tSec) tSec.hidden = false; }
+    });
+  }
+
+  /* ---------------- visitor country (cached per session) ---------------- */
+  var GEO_KEY = 'fz_country';
+  function cachedCountry() {
+    try { return sessionStorage.getItem(GEO_KEY); } catch (e) { return null; }
+  }
+  function storeCountry(c) {
+    try { sessionStorage.setItem(GEO_KEY, c); } catch (e) {}
+  }
+  function lookupCountry(done) {
+    var c = cachedCountry();
+    if (c) { done(c); return; }
+    var sources = [
+      ['https://ipwho.is/', function (d) { return d && d.success !== false && d.country_code; }],
+      ['https://ipapi.co/json/', function (d) { return d && d.country_code; }]
+    ];
+    var i = 0;
+    function next() {
+      if (i >= sources.length) { done('EG'); return; }
+      var src = sources[i++];
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 2500);
+      fetch(src[0], { signal: ctrl ? ctrl.signal : undefined, headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          clearTimeout(timer);
+          var code = src[1](d);
+          if (code && /^[A-Za-z]{2}$/.test(String(code))) {
+            var up = String(code).toUpperCase();
+            storeCountry(up);
+            done(up);
+          } else { next(); }
+        })
+        .catch(function () { clearTimeout(timer); next(); });
+    }
+    next();
+  }
+  function loadPackages(done) {
+    lookupCountry(function (cc) {
+      getJSON('/api/packages?country=' + encodeURIComponent(cc), 6000, done);
+    });
+  }
+
+  /* ---------------- packages ---------------- */
+  var CUR = {
+    EGP: ['ج.م', 'EGP'], USD: ['دولار', 'USD'], SAR: ['ر.س', 'SAR'], AED: ['د.إ', 'AED'],
+    KWD: ['د.ك', 'KWD'], QAR: ['ر.ق', 'QAR'], JOD: ['د.أ', 'JOD'], NGN: ['نايرا', 'NGN'],
+    GBP: ['جنيه إسترليني', 'GBP'], EUR: ['يورو', 'EUR']
+  };
+  var PERIOD = {
+    month: ['شهر', 'month'], monthly: ['شهر', 'month'], '30_days': ['شهر', 'month'],
+    quarter: ['فصل', 'term'], quarterly: ['فصل', 'term'], term: ['فصل', 'term'], '3_months': ['فصل', 'term'],
+    year: ['سنة', 'year'], yearly: ['سنة', 'year'], annual: ['سنة', 'year'],
+    week: ['أسبوع', 'week'], weekly: ['أسبوع', 'week'],
+    session: ['حصة', 'session'], hour: ['ساعة', 'hour']
+  };
+  function money(p) {
+    var v = Number(p.price);
+    var cur = CUR[String(p.currency || 'EGP').toUpperCase()] || [String(p.currency || ''), String(p.currency || '')];
+    var amount = isFinite(v) && p.price !== null && p.price !== '' ? num(v) : String(p.price == null ? '' : p.price);
+    if (!amount) return '';
+    var per = PERIOD[String(p.period || '').toLowerCase().trim()] || null;
+    return isEN ? (amount + ' ' + cur[1] + (per ? ' / ' + per[1] : '')) : (amount + ' ' + cur[0] + (per ? ' / ' + per[0] : ''));
+  }
+  function asList(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === 'string' && v.trim()) {
+      try { var j = JSON.parse(v); if (Array.isArray(j)) return j; } catch (e) {}
+      return v.split(/\r?\n|؛|;/).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    return [];
+  }
+  function pkgCard(p, teaser) {
+    var name = isEN ? (p.name_en || p.name_ar) : (p.name_ar || p.name_en);
+    var desc = isEN ? (p.description_en || p.description_ar) : (p.description_ar || p.description_en);
+    var feats = asList(isEN ? (p.features_en || p.features_ar) : (p.features_ar || p.features_en));
+    if (teaser) feats = feats.slice(0, 2);
+    var chips = [];
+    if (p.sessions) chips.push(num(p.sessions) + ' ' + (isEN ? 'sessions' : 'حصة'));
+    var dur = isEN ? (p.duration_label_en || p.duration_label_ar) : (p.duration_label_ar || p.duration_label_en);
+    if (dur) {
+      var digits = function (v) { return String(v).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).replace(/[^0-9]/g, ''); };
+      if (!chips.length || digits(dur) !== digits(chips[0])) chips.push(dur);
+    }
+    var price = money(p);
+    var tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+    var html = '<article class="pkg reveal in' + (p.is_featured ? ' pkg--feat' : '') + '">';
+    if (p.is_featured) html += '<span class="pkg__badge">' + (isEN ? 'Featured' : 'الباقة المميزة') + '</span>';
+    html += '<h3 class="pkg__name">' + esc(name) + '</h3>';
+    if (desc) html += '<p class="pkg__desc">' + esc(desc) + '</p>';
+    if (price) html += '<div class="pkg__price"><span class="pkg__amount">' + esc(price.split(' / ')[0]) + '</span>' +
+      (price.indexOf(' / ') > -1 ? '<span class="pkg__per">/ ' + esc(price.split(' / ')[1]) + '</span>' : '') + '</div>';
+    if (chips.length) html += '<div class="pkg__chips">' + chips.map(function (c) { return '<span class="pkg__chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+    if (feats.length) html += '<ul class="pkg__feats">' + feats.map(function (f) { return '<li>' + tick + '<span>' + esc(f) + '</span></li>'; }).join('') + '</ul>';
+    if (!teaser) html += '<div class="pkg__cta"><a class="btn btn--gold" href="register.html">' + (isEN ? 'Register for this plan' : 'سجّل في الباقة دي') + '</a></div>';
+    return html + '</article>';
+  }
+  function renderPkgs(grid, empty, data, teaser) {
+    if (!grid) return;
+    var items = pickArray(data, ['packages', 'items', 'data']).filter(function (p) {
+      return p && (p.name_ar || p.name_en);
+    });
+    items.sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
+    if (teaser) items = items.slice(0, 3);
+    if (!items.length) { if (grid.getAttribute('data-baked') === '1' && grid.children.length) { grid.hidden = false; if (empty) empty.hidden = true; return; } grid.hidden = true; if (empty) empty.hidden = false; return; }
+    grid.innerHTML = items.map(function (p) { return pkgCard(p, teaser); }).join('');
+    grid.hidden = false;
+    if (empty) empty.hidden = true;
+  }
+  var pGrid = document.getElementById('pkgGrid');
+  if (pGrid) {
+    loadPackages(function (d) { renderPkgs(pGrid, document.getElementById('pkgEmpty'), d, false); });
+  }
+  var ptGrid = document.getElementById('pkgTeaserGrid');
+  if (ptGrid) {
+    loadPackages(function (d) { renderPkgs(ptGrid, document.getElementById('pkgTeaserEmpty'), d, true); });
+  }
+})();
+
+/* ---------- method: the mushaf page follows the step in view ---------- */
+(function () {
+  var page = document.getElementById('mpage');
+  var tag = document.getElementById('mpageTag');
+  var steps = document.querySelectorAll('.mstep');
+  if (!page || !steps.length) return;
+  var en = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+  var L = en
+    ? { '1': 'Recites — new passage', '2': 'Corrected — one place', '3': 'Revision confirmed — near and far' }
+    : { '1': 'يُسمِّع — الجديد', '2': 'يُصحَّح — موضع واحد', '3': 'تُثبَّت المراجعة — القريب والبعيد' };
+  function set(n) {
+    page.setAttribute('data-state', n);
+    if (tag) tag.textContent = L[n] || '';
+    steps.forEach(function (s) { s.classList.toggle('is-active', s.getAttribute('data-step') === n); });
+  }
+  if (!('IntersectionObserver' in window)) { set('1'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) set(e.target.getAttribute('data-step')); });
+  }, { threshold: 0, rootMargin: '-50% 0px -50% 0px' });
+  steps.forEach(function (s) { io.observe(s); });
+})();
+
+/* ---------- pathways rail ---------- */
+(function () {
+  var rail = document.querySelector('.path__rail');
+  if (!rail) return;
+  var stops = Array.prototype.slice.call(rail.querySelectorAll('.path__stop'));
+  var line = document.getElementById('pathLine');
+  var panel = document.querySelector('.path__panel');
+  var ghost = null;
+  if (panel) { ghost = document.createElement('span'); ghost.className = 'path__ghost'; ghost.setAttribute('aria-hidden', 'true'); panel.appendChild(ghost); }
+  var K = document.getElementById('pathK'), H = document.getElementById('pathH'),
+      D = document.getElementById('pathD'), L = document.getElementById('pathLevel');
+  var en = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+  var ORD = en ? ['one', 'two', 'three', 'four', 'five', 'six'] : ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+  function select(i) {
+    var b = stops[i];
+    if (!b) return;
+    stops.forEach(function (s, j) {
+      s.classList.toggle('is-active', j === i);
+      s.setAttribute('aria-selected', j === i ? 'true' : 'false');
+    });
+    if (line) {
+      line.style.width = (100 / stops.length) + '%';
+      line.style.marginInlineStart = (i * 100 / stops.length) + '%';
+    }
+    if (K) K.textContent = (en ? 'Path ' + ORD[i] : 'المسار ' + ORD[i]);
+    if (H) H.textContent = b.getAttribute('data-h') || '';
+    if (D) D.textContent = b.getAttribute('data-d') || '';
+    if (L) L.textContent = b.getAttribute('data-k') || '';
+    if (ghost) ghost.textContent = b.getAttribute('data-n') || '';
+  }
+  stops.forEach(function (b, i) {
+    b.addEventListener('click', function () { select(i); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        var next = (e.key === 'ArrowLeft' ? i + 1 : i - 1 + stops.length) % stops.length;
+        stops[next].focus(); select(next);
+      }
+    });
+  });
+  select(0);
+})();
+
+/* reveal (new system) */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')}); return;
+  }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} });
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);
 })();
