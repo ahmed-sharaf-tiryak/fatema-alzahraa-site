@@ -2547,9 +2547,10 @@ main > .banner + .section .section__head:first-of-type h2::before { display: non
   font-family: var(--font-head, "Amiri", serif); font-size: 25px; line-height: 1.4;
   color: #04211D; margin: 16px 0 0; text-align: start;
 }
-.pcard__text { font-size: 16.5px; line-height: 1.8; color: #3F4643; margin: 8px 0 0; max-width: none; text-align: start; }
+.pcard__text { font-size: 16.5px; line-height: 1.8; color: #3F4643; margin: 8px 0 0; max-width: none; text-align: start; min-height: calc(2 * 1.8em); }
 .pcard__feats {
   list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;
+  align-content: flex-start;
 }
 .pcard__feats li {
   display: inline-flex; align-items: center; gap: 7px;
@@ -2558,7 +2559,7 @@ main > .banner + .section .section__head:first-of-type h2::before { display: non
 }
 .pcard__feats li::before { content: "\2713"; color: #D39F40; font-weight: 700; font-size: 13px; }
 .pcard__cta {
-  margin: 18px 0 0; min-height: 46px; padding: 12px 16px; border-radius: 12px;
+  margin: auto 0 0; min-height: 46px; padding: 12px 16px; border-radius: 12px;
   background: #1E5631; color: #FDFFFF; font-size: 15.5px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   text-align: center; text-decoration: none; transition: background .18s ease;
