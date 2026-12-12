@@ -2120,3 +2120,29 @@ p, li, .card__text, .faq .answer, .banner--page .lead { max-width: 27em; }
 [lang="en"] .prose { max-width: 36em; }
 main .wrap > p { margin-inline: auto; }
 .art__cover { max-width: 60em; margin-inline: auto; }
+
+/* ================= v36: إيقاع أوسع ومقياس أضيق ================= */
+:root { --pad: 72px; }
+@media (max-width: 1024px) { :root { --pad: 56px; } }
+@media (max-width: 900px) { :root { --pad: 48px; } }
+.section, .section:has(.card), #audience, .trust, .section--tint {
+  padding-top: var(--pad); padding-bottom: var(--pad);
+}
+.banner { padding-bottom: 0; }
+
+/* ~٦٦ حرف في السطر للعربي و~٦٦ للاتيني */
+p, li, .card__text, .faq .answer, .banner .lead, .banner__text .lead,
+.banner__card .lead, .record__text p, .note-line, .note-line > span { max-width: 25em; }
+[lang="en"] p, [lang="en"] li, [lang="en"] .card__text, [lang="en"] .faq .answer,
+[lang="en"] .banner .lead, [lang="en"] .banner__card .lead, [lang="en"] .note-line,
+[lang="en"] .note-line > span { max-width: 33em; }
+.prose { max-width: 27em; }
+[lang="en"] .prose { max-width: 34em; }
+.prose p { font-size: 18px; }
+[lang="en"] .prose p { font-size: 17.5px; }
+.lead { max-width: 25em; }
+[lang="en"] .lead { max-width: 33em; }
+.banner + .trust { padding-top: var(--pad); }
+@media (max-width: 900px) { .banner + .trust { padding-top: var(--pad); } }
+.note > span:not(.i) { max-width: 25em; }
+[lang="en"] .note > span:not(.i) { max-width: 33em; }
