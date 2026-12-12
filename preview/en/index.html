@@ -99,7 +99,7 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="heroTitle">
+<section class="hero" id="hero" aria-labelledby="heroTitle">
   <div class="banner">
     <picture>
       <source type="image/avif" srcset="../assets/img/hero-banner-800.avif 800w, ../assets/img/hero-banner-1200.avif 1200w, ../assets/img/hero-banner-1600.avif 1600w" sizes="(max-width:900px) 100vw, 62vw">
@@ -149,7 +149,7 @@
     </div>
   </div>
 
-  <div class="recordstrip">
+  <div class="recordstrip" id="record">
     <div class="container recordstrip__in">
       <div class="recordstrip__copy">
         <p class="recordstrip__k">The lesson record</p>
@@ -258,6 +258,38 @@
       </div>
     </div>
   </div>
+  </div>
+</section>
+
+<section class="section whys" id="why" aria-labelledby="whyTitle">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow reveal"><span class="eyebrow__line" aria-hidden="true"></span>Before you register</p>
+      <h2 class="h2 reveal" id="whyTitle" style="--d:40ms">Why us</h2>
+      <p class="section-head__sub reveal" style="--d:80ms">Four things, each one you can check on this page before you register.</p>
+    </header>
+    <ul class="whylist">
+      <li class="whyitem reveal" style="--d:0ms">
+        <span class="whyitem__mark" aria-hidden="true"></span>
+        <p class="whyitem__claim">One-to-one lessons online, in the riwayah of Hafs 'an 'Asim, for children and adults.</p>
+        <p class="whyitem__note">Stated at the top of this page and in the registration options. <a href="#hero">See the top of the page</a></p>
+      </li>
+      <li class="whyitem reveal" style="--d:60ms">
+        <span class="whyitem__mark" aria-hidden="true"></span>
+        <p class="whyitem__claim">Every lesson is recorded: position, result, next review, and the next lesson's task, and the record reaches the guardian.</p>
+        <p class="whyitem__note">The same record shown in the lesson strip. <a href="#record">See the lesson record</a></p>
+      </li>
+      <li class="whyitem reveal" style="--d:120ms">
+        <span class="whyitem__mark" aria-hidden="true"></span>
+        <p class="whyitem__claim">Programmes run from the first letter to the ijazah with a connected chain, and each student starts at the level they are actually at.</p>
+        <p class="whyitem__note">All the pathways are in the programmes section. <a href="#programs">See the pathways</a></p>
+      </li>
+      <li class="whyitem reveal" style="--d:180ms">
+        <span class="whyitem__mark" aria-hidden="true"></span>
+        <p class="whyitem__claim">Direct contact on WhatsApp before you register, and a free trial session before any commitment.</p>
+        <p class="whyitem__note">Both sit in the registration block. <a href="#trial">See the trial session</a></p>
+      </li>
+    </ul>
   </div>
 </section>
 

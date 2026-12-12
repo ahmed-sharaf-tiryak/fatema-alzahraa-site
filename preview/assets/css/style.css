@@ -1479,3 +1479,13 @@ html[dir="ltr"] .path__ghost{inset-inline-end:auto;left:clamp(14px,2.4vw,34px)}
 .path__panel .path__body{min-height:clamp(220px,26vw,300px)}
 .form input::placeholder,.form textarea::placeholder,.form select:invalid{color:#8A8377;opacity:1}
 [data-theme="dark"] .form input::placeholder,[data-theme="dark"] .form textarea::placeholder{color:#9A938A}
+
+/* ============ why: four verifiable statements ============ */
+.whys .whylist{list-style:none;margin:clamp(26px,3.4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,34px) clamp(28px,4vw,64px)}
+.whys .whyitem{position:relative;padding-inline-start:26px;border-top:1px solid var(--rule-soft);padding-top:22px}
+.whys .whyitem__mark{position:absolute;inset-inline-start:0;top:34px;width:16px;height:2px;background:var(--gold);border-radius:2px}
+.whys .whyitem__claim{margin:0;font-family:var(--font-display);font-size:clamp(1.12rem,1.55vw,1.32rem);line-height:1.9;color:var(--ink)}
+.whys .whyitem__note{margin:10px 0 0;font-size:.9rem;color:var(--ink-3);line-height:1.9}
+.whys .whyitem__note a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(3,106,98,.35);white-space:nowrap;padding-bottom:1px}
+.whys .whyitem__note a:hover{border-color:var(--brand)}
+@media (max-width:900px){.whys .whylist{grid-template-columns:1fr}}
