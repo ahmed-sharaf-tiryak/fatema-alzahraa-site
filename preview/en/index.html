@@ -105,7 +105,10 @@
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="heroTitle">
   <div class="banner">
-    <img class="banner__img" src="../assets/img/hero-banner.jpg" alt="مصحف مفتوح في ضوء الشمس" width="2400" height="1200" fetchpriority="high" decoding="async">
+    <picture>
+      <source type="image/avif" srcset="../assets/img/hero-banner-800.avif 800w, ../assets/img/hero-banner-1200.avif 1200w, ../assets/img/hero-banner-1600.avif 1600w" sizes="(max-width:900px) 100vw, 62vw">
+      <img class="banner__img" src="../assets/img/hero-banner-1200.jpg" srcset="../assets/img/hero-banner-800.jpg 800w, ../assets/img/hero-banner-1200.jpg 1200w, ../assets/img/hero-banner-1600.jpg 1600w" sizes="(max-width:900px) 100vw, 62vw" alt="مصحف مفتوح في ضوء الشمس" width="2400" height="1200" fetchpriority="high" decoding="async">
+    </picture>
     <span class="banner__scrim" aria-hidden="true"></span>
     <svg class="banner__orn" viewBox="0 0 720 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
