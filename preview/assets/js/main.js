@@ -102,6 +102,9 @@
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }, 1200);
   }
 
   /* ---------- registration form -> API, WhatsApp as fallback ---------- */

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html class="no-js" lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <script>
   // theme before paint, no flash
-  (function(){
+  (function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");
     var p = new URLSearchParams(location.search).get('theme');
     var s = null;
     try { s = localStorage.getItem('fz-theme'); } catch(e){}
