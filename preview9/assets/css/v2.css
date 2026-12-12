@@ -2813,3 +2813,74 @@ html.js .reveal { opacity: 1; transform: none; transition: none; }
 /* v65c: the badge gets its own strip inside the card so the three titles stay on one line */
 .plan { position: relative; padding-top: 60px; }
 .plan__badge { position: absolute; top: 22px; inset-inline-start: 24px; align-self: auto; }
+
+/* ================= v66: قسم «كيف تبدأ» رجع في النص ================= */
+/* البلوكات اللي كانت بتفرض البداية على الشمال اتخصّصت هنا (آخر الملف = أعلى أولوية) */
+.step, .step__title, .step__text, .step__num, .step__head { text-align: center; }
+.step { justify-items: center; }
+.step__head { justify-content: center; }
+.step__num { margin-inline: auto; margin-block: 0; }
+
+/* ================= v67: قسم المعلم بقى القسم نفسه، مش كارت جواه ================= */
+.tutor { background: #04211D; padding-block: 0; }
+.tutor .wrap { max-width: var(--wrap); padding-block: 64px; }
+.tutor-panel { background: transparent; border-radius: 0; padding: 0; }
+.tutor-panel .statsbar { border-radius: 0; padding: 24px 0 0; margin: 64px 0 0; }
+.tutor-panel .statsbar__cell { padding: 0 12px; }
+@media (max-width: 1000px) {
+  .tutor .wrap { padding-block: 40px; padding-inline: 24px; }
+  .tutor-panel { padding: 0; }
+  .tutor-panel .statsbar { margin-top: 34px; padding: 18px 0 0; }
+}
+/* v67b: القسم الغامق لازم يكسر خلفية .section الفاتحة (main > .section و .section:has(.card)) */
+main > .section.tutor { background-color: #04211D; background-image: none; }
+/* v67c: في قاعدة سابقة بتفرض الكريمي على .section بـ!important — القسم الغامق بياخد الأولوية */
+html body main > .section.tutor { background-color: #04211D !important; background-image: none !important; }
+
+/* ================= v68: قسم «لمن هذا؟» — عنوان باين + قوس أوضح + مكان صورة ================= */
+/* 1) العنوان بقى بادج واضح زي الهيرو (أخضر غامق على كريمي = 7.8:1) */
+.section__head--split .eyebrow--pill { background: #1E5631; color: #FDFFFF; font-size: 14px; padding: 9px 18px; gap: 8px; }
+.section__head--split .eyebrow--pill .dot { background: #D39F40; }
+/* 2) إطار القوس أوضح: خط أتخن وذهبي أغمق شوية (3.29:1 على الكريمي) */
+.crest--section { color: #B07C22; }
+.crest--section .crest__frame path { stroke-width: 1.8; }
+/* 3) مكان صورة الطالب جنب القوس — نفس أبعاد القوس بالظبط */
+.section__head--split.section__head--media { grid-template-columns: minmax(0, 1fr) 240px 240px; gap: 32px; align-items: start; }
+.audience__photo { position: relative; width: 240px; aspect-ratio: 100 / 132; margin: 0; display: flex; align-items: center; justify-content: center; }
+.audience__photo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.audience__photo svg path { fill: rgba(211, 159, 64, .07); stroke: #B07C22; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-dasharray: 7 6; stroke-linejoin: round; }
+.audience__photo-lbl { position: relative; font-size: 12.5px; font-weight: 700; color: #8F6416; text-align: center; padding: 0 14px; line-height: 1.7; }
+@media (max-width: 900px) {
+  .section__head--split.section__head--media { grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .section__head--split.section__head--media .section__text { grid-column: 1 / -1; }
+  .audience__photo { width: 100%; }
+  .audience__photo-lbl { font-size: 11.5px; padding: 0 8px; }
+}
+/* v68b: البلوك بياخد عرض الحاوية كامل عشان عمود النص مايتزنقش بين القوس والصورة */
+.section__head--split.section__head--media { max-width: none; width: 100%; }
+@media (max-width: 900px) {
+  .section__head--split.section__head--media { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .section__head--split.section__head--media .audience__photo { grid-column: 1; grid-row: 2; justify-self: stretch; }
+  .section__head--split.section__head--media .crest { grid-column: 2; grid-row: 2; justify-self: end; }
+}
+
+/* ================= v69: قسم الآراء رجع — شبكة ٣ كروت بدل السلايدر اللي كان بيقص التالت ================= */
+.quotes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.quotes-grid .quote { position: relative; padding: 28px 24px 24px; gap: 14px; }
+.quotes-grid .quote::before {
+  content: "\201D"; position: absolute; inset-block-start: 4px; inset-inline-end: 18px;
+  font-family: var(--font-head); font-size: 64px; line-height: 1; color: rgba(211, 159, 64, .3); pointer-events: none;
+}
+.quotes-grid .quote p { font-size: 16px; line-height: 1.95; }
+.quotes-grid .quote__who { margin-top: auto; padding-top: 16px; border-top: 1px solid #E7EFEB; }
+@media (max-width: 900px) {
+  .quotes-grid { grid-template-columns: 1fr; gap: 16px; }
+  .quotes-grid .quote { padding: 24px 20px 20px; }
+  .quotes-grid .quote::before { font-size: 52px; inset-inline-end: 14px; }
+}
+/* v68c: مكان الصورة بنفس أبعاد القوس بالظبط على الموبايل كمان */
+@media (max-width: 900px) {
+  .section__head--split.section__head--media .audience__photo { width: 124px; justify-self: start; }
+}
+/* v70: مسافة تحت الفوتر على الموبايل عشان الزراير العائمة ما تقعش على آخر سطر */
+@media (max-width: 900px) { .footer { padding-bottom: 28px; } }
