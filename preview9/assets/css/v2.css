@@ -2904,3 +2904,75 @@ html body main > .section.tutor { background-color: #04211D !important; backgrou
   .crest--section .crest__badge-t { font-size: 10px; }
   .crest--section .crest__badge-s { font-size: 9px; }
 }
+/* ================= v74: فراغ كريمي بين بانر الرئيسية وقسم المحفظ الغامق ================= */
+.banner + .tutor { margin-top: 64px; }
+@media (max-width: 900px) { .banner + .tutor { margin-top: 40px; } }
+
+/* ================= v75: صفحة البرامج — فهرس مسار بدل شبكة الكروت ================= */
+.idx-sec { padding-block: 56px 0; }
+.idx-sec--parallel { padding-block: 8px 72px; }
+.idx__head { display: grid; gap: 10px; max-width: 780px; margin-bottom: 26px; }
+.idx__head h2 { margin: 0; font-size: clamp(23px, 2.6vw, 33px); line-height: 1.45; }
+.idx__lead { margin: 0; font-size: 16px; line-height: 1.95; color: var(--ink2); max-width: 70ch; }
+.idx { list-style: none; margin: 0; padding: 0; position: relative; }
+.idx__row {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 30px;
+  align-items: baseline; padding: 24px 0; border-block-end: 1px solid #E3E9E5;
+}
+.idx__row:first-child { border-block-start: 1px solid #E3E9E5; }
+.idx__num {
+  font-family: var(--font-head); font-weight: 700; font-size: 54px; line-height: 1;
+  color: #D39F40; text-align: end; letter-spacing: 0;
+}
+.idx__name { margin: 0; font-family: var(--font-head); font-size: 25px; line-height: 1.45; color: var(--green); }
+.idx__desc { margin: 6px 0 0; font-size: 16px; line-height: 1.9; color: var(--ink2); max-width: 64ch; }
+.idx__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: 10px; }
+.idx__meta { margin: 0; font-size: 13px; line-height: 1.8; color: #6B7B72; letter-spacing: 0; }
+.idx__link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  font-size: 15px; font-weight: 700; color: #8F6416; text-decoration: none; white-space: nowrap;
+}
+.idx__link:hover, .idx__link:focus-visible { color: #04211D; }
+.idx__link span { transition: transform .18s ease; }
+.idx__link:hover span { transform: translateX(-4px); }
+[dir="ltr"] .idx__link:hover span { transform: translateX(4px); }
+/* الخط الذهبي الرأسي: بيوصل أرقام مجموعة المسار بس */
+.idx--path::before {
+  content: ""; position: absolute; inset-inline-start: 103px; inset-block: 52px 52px; width: 1px;
+  background: linear-gradient(180deg, rgba(211,159,64,0), rgba(211,159,64,.7) 10%, rgba(211,159,64,.7) 90%, rgba(211,159,64,0));
+}
+@media (max-width: 900px) {
+  .idx-sec { padding-block: 36px 0; }
+  .idx-sec--parallel { padding-block: 4px 48px; }
+  .idx__head { margin-bottom: 20px; }
+  .idx__row { grid-template-columns: 54px minmax(0, 1fr); column-gap: 20px; padding: 18px 0; }
+  .idx__num { font-size: 32px; }
+  .idx__name { font-size: 20px; }
+  .idx__desc { font-size: 15px; line-height: 1.85; }
+  .idx__foot { margin-top: 12px; gap: 6px 16px; }
+  .idx--path::before { inset-inline-start: 65px; inset-block: 40px 40px; }
+}
+/* v75b: القائمة بعرض الصفحة كامل — قاعدة الـli العامة بتحبسها على 62ch */
+.idx, .idx__row { max-width: none; }
+.idx__row { padding: 20px 0; }
+.idx__num { font-size: 48px; }
+.idx__name { font-size: 24px; }
+@media (max-width: 900px) { .idx__row { padding: 16px 0; } .idx__num { font-size: 30px; } }
+.idx .idx__row { max-width: none; }
+/* v75c: ألوان النص على الكريمي + الـpill ما يتمدشش + الرقم أكبر */
+.idx__head .eyebrow { width: fit-content; justify-self: start; }
+body.page-dark .idx__desc { color: #3F4643; max-width: 74ch; }
+body.page-dark .idx__meta { color: #5B6A62; }
+.idx__num { font-size: 64px; }
+@media (max-width: 900px) { .idx__num { font-size: 40px; } }
+body.page-dark .idx__lead { color: #3F4643; }
+.idx__num { font-size: 72px; }
+@media (max-width: 900px) { .idx__num { font-size: 44px; } }
+/* الرقم لازم يبان: ذهبي أغمق بتباين ٣٫٢٩:١ على الكريمي */
+.idx__num { color: #B07C22; }
+/* أرقام الفهرس بالعربي بخط المتن: أرقام أميري رفيعة جدًا على المقاس الكبير */
+:lang(ar) .idx__num { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+@media (max-width: 900px) {
+  .idx__foot { gap: 6px 12px; }
+  .idx__link { font-size: 14px; }
+}
