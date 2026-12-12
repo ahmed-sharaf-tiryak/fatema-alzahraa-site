@@ -1,0 +1,7 @@
+@font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url("Amiri-700.woff2") format("woff2");unicode-range:U+20,U+60C,U+621-63A,U+640-64C,U+64E-651,U+660-669}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600 700;font-display:swap;src:url("Alexandria-var-ar.woff2") format("woff2");unicode-range:U+60C,U+61B,U+61F,U+621-63A,U+640-64B,U+64E-651,U+660-669}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600 700;font-display:swap;src:url("Alexandria-var-lat.woff2") format("woff2");unicode-range:U+20-23,U+25-5A,U+5F,U+61-7A,U+7C,U+A9,U+AB,U+B7,U+BB}
+@font-face{font-family:"Plex Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("Plex-400-ar.woff2") format("woff2");unicode-range:U+20,U+60C,U+61B,U+61F,U+621-63A,U+640-64C,U+64E-651,U+660-669}
+@font-face{font-family:"Plex Arabic";font-style:normal;font-weight:600;font-display:swap;src:url("Plex-600-ar.woff2") format("woff2");unicode-range:U+20,U+60C,U+61B,U+61F,U+621-63A,U+640-64C,U+64E-651,U+660-669}
+@font-face{font-family:"Plex Latin";font-style:normal;font-weight:400;font-display:swap;src:url("Plex-400-lat.woff2") format("woff2");unicode-range:U+20-23,U+26-3B,U+3F,U+41-46,U+48-49,U+4B-55,U+57,U+59-5A,U+61-7A,U+7C,U+AB,U+B7,U+BB,U+2013-2014,U+2026}
+@font-face{font-family:"Plex Latin";font-style:normal;font-weight:600;font-display:swap;src:url("Plex-600-lat.woff2") format("woff2");unicode-range:U+20-23,U+26-3B,U+3F,U+41-46,U+48-49,U+4B-55,U+57,U+59-5A,U+61-7A,U+7C,U+AB,U+B7,U+BB,U+2013-2014,U+2026}

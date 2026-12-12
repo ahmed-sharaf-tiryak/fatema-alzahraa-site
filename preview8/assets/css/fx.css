@@ -1,0 +1,170 @@
+/* ==========================================================================
+   fx.css — طبقة حركة على نمط Framer للصفحة الرئيسية
+   كل الحركة على transform/opacity بس (مفيش layout shift)، وبتتقفل بالكامل
+   مع prefers-reduced-motion لأن كلاس fx-on مش بيتضاف أصلاً.
+   ========================================================================== */
+
+/* ---------- 1) Appear (Layer in View) ---------- */
+html.fx-on .fx-appear {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(.985);
+  transition: opacity .70s cubic-bezier(.22,.61,.36,1),
+              transform .80s cubic-bezier(.16,.84,.24,1);
+  transition-delay: calc(var(--fx-d, 0) * 1ms);
+}
+html.fx-on .fx-appear.is-in { opacity: 1; transform: none; }
+
+/* ترقية الـreveal الموجود بدل ما نركّب عليه حركة تانية */
+html.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(.985);
+  transition: opacity .70s cubic-bezier(.22,.61,.36,1),
+              transform .80s cubic-bezier(.16,.84,.24,1);
+  transition-delay: calc(var(--fx-d, 0) * 1ms);
+}
+html.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 2) Text Effect: كلمة كلمة ---------- */
+html.fx-on .fx-words .fxw { display: inline-block; }
+html.fx-on .fx-words .fxw__i {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, .42em, 0);
+  transition: opacity .62s cubic-bezier(.22,.61,.36,1),
+              transform .92s cubic-bezier(.16,.84,.24,1);
+  transition-delay: calc(var(--fx-d, 0) * 1ms);
+}
+html.fx-on .fx-words.is-in .fxw__i { opacity: 1; transform: none; }
+/* البانر عنده أنيميشن قديم على أولاده — نقفله ونستخدم الجديد */
+html.fx-on .banner .banner__text > * { animation: none !important; }
+
+/* ---------- 3) Scroll Transform: parallax ---------- */
+html.fx-on .mihrab__inner,
+html.fx-on .tutor__fig { overflow: hidden; }
+html.fx-on .mihrab__inner img,
+html.fx-on .tutor__fig img { will-change: transform; }
+
+/* ---------- 4) Sticky: سجل الحصة يثبت وهو بتقرا ---------- */
+@media (min-width: 1000px) {
+  html.fx-on #record .record { align-items: start; }
+  html.fx-on #record .record__frame { position: sticky; top: 28px; }
+}
+
+/* ---------- 5) Scroll Transform: خط الخطوات ---------- */
+html.fx-on .fx-steps .steps__line::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), #E7C583);
+  transform: scaleX(var(--fx-p, 0));
+  transform-origin: 0 50%;
+}
+html[dir="rtl"].fx-on .fx-steps .steps__line::after { transform-origin: 100% 50%; }
+html.fx-on .fx-steps .step__num {
+  transition: transform .55s cubic-bezier(.16,.84,.24,1),
+              box-shadow .55s ease, background-color .45s ease, color .45s ease;
+}
+html.fx-on .fx-steps .step.is-lit .step__num {
+  transform: scale(1.12);
+  box-shadow: 0 10px 22px rgba(211, 159, 64, .38);
+}
+html.fx-on .fx-steps .step__title { transition: color .45s ease; }
+html.fx-on .fx-steps .step.is-lit .step__title { color: var(--green-dark); }
+
+/* ---------- 6) Ticker ---------- */
+.fx-ticker {
+  position: relative;
+  overflow: hidden;
+  background: #04211D;
+  padding-block: 13px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.fx-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: fxTick 44s linear infinite;
+  will-change: transform;
+}
+.fx-ticker:hover .fx-ticker__track { animation-play-state: paused; }
+.fx-ticker__row { display: flex; align-items: center; }
+.fx-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-inline: 20px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #EBD9AE;
+  white-space: nowrap;
+}
+.fx-ticker__item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: .85;
+  flex: none;
+}
+@keyframes fxTick { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+html[dir="rtl"] .fx-ticker__track { animation-direction: reverse; }
+
+/* ---------- 7) Micro-interactions ---------- */
+@media (hover: hover) {
+  html.fx-on .card, html.fx-on .pcard, html.fx-on .plan, html.fx-on .quote {
+    transition: transform .38s cubic-bezier(.16,.84,.24,1),
+                box-shadow .38s ease, border-color .38s ease;
+  }
+  html.fx-on .card:hover, html.fx-on .pcard:hover {
+    transform: translate3d(0,-6px,0);
+    box-shadow: 0 20px 40px rgba(4, 33, 29, .13);
+  }
+  html.fx-on .plan:hover { transform: translate3d(0,-8px,0); }
+}
+html.fx-on .link-gold span[aria-hidden] {
+  display: inline-block;
+  transition: transform .35s cubic-bezier(.16,.84,.24,1);
+}
+html.fx-on .link-gold:hover span[aria-hidden] { transform: translateX(-5px); }
+html.fx-on .btn:active { transform: scale(.97); }
+
+/* ---------- 8) Page enter: كشف صورة البانر ---------- */
+html.fx-on .banner .mihrab__inner {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.15s cubic-bezier(.16,.84,.24,1) .12s;
+}
+html.fx-on .banner .mihrab__inner.is-in { clip-path: inset(0 0 0 0); }
+
+/* ---------- 9) شريط التقدم ---------- */
+.fx-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+}
+.fx-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold), #EBCB8B);
+  box-shadow: 0 0 10px rgba(211, 159, 64, .45);
+}
+html[dir="rtl"] .fx-progress__bar { transform-origin: 100% 50%; }
+
+/* ---------- إيقاف كامل لو المستخدم طالب حركة أقل ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.fx-on .fx-appear, html.js .reveal,
+  html.fx-on .fx-words .fxw__i { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.fx-on .banner .mihrab__inner { clip-path: none !important; }
+  .fx-ticker__track { animation: none !important; }
+  .fx-progress { display: none; }
+}
