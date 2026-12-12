@@ -2253,3 +2253,160 @@ body.page-dark .fieldgroup__t, .modal .fieldgroup__t { color: #D39F40; }
   .tutor__grid { grid-template-columns: 1fr; gap: 24px; }
   .tutor__fig { max-width: 100%; margin: 0 auto; }
 }
+
+/* ================= v42: صفحة التسجيل على سطح نضيف بلا زخرفة ================= */
+main > .section--form { background-color: #F7FBF9 !important; background-image: none !important; }
+.form-card {
+  background: #FFFFFF; border: 1px solid #E7EFEB; border-radius: 20px;
+  padding: 32px; max-width: 900px; margin: 0 auto;
+  box-shadow: 0 1px 2px rgba(4, 33, 29, .04), 0 20px 44px -34px rgba(4, 33, 29, .40);
+}
+.section--form .form .field label, .section--form .form .field legend {
+  color: #04211D; font-size: 14px; font-weight: 600;
+}
+.section--form .form input, .section--form .form select, .section--form .form textarea {
+  background: #FFFFFF; border: 1px solid #C6D6CE;
+}
+.section--form .form input:focus, .section--form .form select:focus, .section--form .form textarea:focus {
+  border-color: #1E5631; box-shadow: 0 0 0 3px rgba(30, 86, 49, .16);
+}
+.section--form .form input:hover, .section--form .form select:hover, .section--form .form textarea:hover { border-color: #9FB8AC; }
+.section--form .form .has-error input, .section--form .form .has-error select,
+.section--form .form .field--err input, .section--form .form .field--err select { border-color: #C98A2E; }
+.section--form .reg-aside { max-width: 900px; margin: 24px auto 0; background: #FDFFFF; }
+@media (max-width: 760px) {
+  .form-card { padding: 20px; border-radius: 16px; }
+  .section--form .reg-aside { margin-top: 18px; }
+}
+/* صف تفضيل المعلم ياخد عرض الصف كامل بثلاث خانات متساوية */
+.section--form .form .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.section--form .form .seg__opt { display: flex; }
+.section--form .form .seg__opt span {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 44px; padding: 0 10px;
+  border: 1px solid #C6D6CE; background: #FFFFFF; color: #04211D; font-size: 14px;
+}
+.section--form .form .seg__opt input:checked + span { background: #1E5631; border-color: #1E5631; color: #fff; }
+
+/* ================= v43: كروت الثقة صف واحد فوق البورتريه ================= */
+.tutor__grid { display: block; }
+.trust-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 40px; }
+.trust-row .trust__item {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 10px; text-align: center; padding: 20px 16px; min-height: 106px;
+  background: #FFFFFF; border: 1px solid #E7EFEB; border-radius: 16px;
+  font-size: 15px; font-weight: 700; color: #04211D; line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(4, 33, 29, .03);
+}
+.trust-row .trust__item .iconbox { width: 38px; height: 38px; border-radius: 10px; }
+.tutor__fig { max-width: 420px; margin: 0 auto; }
+.tutor .statsbar { max-width: 660px; margin: 28px auto 0; }
+@media (max-width: 900px) {
+  .trust-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+  .trust-row .trust__item {
+    flex-direction: row; align-items: center; justify-content: flex-start;
+    text-align: start; min-height: 0; padding: 12px 16px; font-size: 14.5px;
+  }
+  .tutor__fig { max-width: 320px; }
+  .tutor .statsbar { margin-top: 20px; }
+}
+
+/* ================= v44: هيكل القراءة — محاذاة بداية، بوليتس، هيراركي ================= */
+body { font-size: 19px; line-height: 1.95; }
+.prose, .article__body, .faq .answer, .record__text p, .card__text, .section__head p,
+.banner__card p, .banner__text p, .page-hero p, .band p, .plan__dur { font-size: 19px; line-height: 1.95; }
+.lead, .banner .lead { font-size: 21px; line-height: 1.8; }
+.prose { max-width: 30em; text-align: start; }
+[lang="en"] .prose { max-width: 34em; }
+.prose p, .prose li, .bullets li, .card__text, .faq .answer, .record__text p { text-align: start; }
+.section__head { text-align: start; }
+.section__head--center, .section__head--center p { text-align: center; }
+.prose h2 {
+  font-family: var(--font-head); font-size: 28px; line-height: 1.45; font-weight: 700;
+  color: #04211D; margin: 46px 0 14px;
+}
+.prose h2::before {
+  content: ""; display: block; width: 34px; height: 3px; border-radius: 2px;
+  background: #D39F40; margin-bottom: 16px;
+}
+.prose > h2:first-child::before { display: none; }
+.prose p { margin: 0 0 12px; }
+.art__lead { font-size: 19px; line-height: 1.9; color: #33403B; margin: 0 0 16px; }
+.bullets { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 10px; max-width: 30em; }
+[lang="en"] .bullets { max-width: 34em; }
+.bullets li { position: relative; padding-inline-start: 24px; font-size: 19px; line-height: 1.8; }
+.bullets li::before {
+  content: ""; position: absolute; inset-inline-start: 5px; top: .78em;
+  width: 7px; height: 7px; border-radius: 2px; background: #D39F40; transform: rotate(45deg);
+}
+@media (max-width: 760px) {
+  .prose h2 { font-size: 22px; margin-top: 34px; }
+  .bullets li, .art__lead, .prose p { font-size: 18px; }
+}
+
+/* هيراركي الموبايل: h1 أكبر من h2 */
+@media (max-width: 760px) {
+  .banner h1, .banner--page h1, h1 { font-size: 36px; line-height: 1.3; }
+  h2, .section__head h2 { font-size: 25px; line-height: 1.45; }
+  .statsbar__lbl { font-size: 12px; }
+  .crest__badge-t { font-size: 12px; }
+  .crest__badge-s { font-size: 11px; }
+  .card .link-gold { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* الحقول: خط ١٦px وحدود بتباين ٣:١ */
+.form input, .form select, .form textarea,
+.field input, .field select, .field textarea { font-size: 16px; }
+.form .field input, .form .field select, .form .field textarea,
+.section--form .form input, .section--form .form select, .section--form .form textarea { border: 1px solid #8D9B99; }
+.form .field input:focus, .form .field select:focus, .form .field textarea:focus,
+.section--form .form input:focus, .section--form .form select:focus, .section--form .form textarea:focus {
+  border-color: #1E5631; box-shadow: 0 0 0 1px #1E5631, 0 0 0 4px rgba(30, 86, 49, .14);
+}
+/* نسبة h1 إلى h2 لا تقل عن ١٫٤ */
+h2 { font-size: clamp(25px, 2.6vw, 34px); }
+/* لون البوليتس على الباندات الفاتحة */
+body.page-dark main.bands > .section--tint .bullets li,
+body.page-dark main.bands > .section--plain .bullets li,
+.section--tint .bullets li, .section--plain .bullets li { color: #3F4643; }
+body.page-dark main.bands > .section--tint .art__lead,
+body.page-dark main.bands > .section--plain .art__lead { color: #3F4643; }
+.banner .bullets li, body.page-dark .banner .bullets li { color: rgba(231,239,235,.92); }
+/* عمود المقال في وسط الصفحة مع محاذاة بداية */
+.prose { margin-inline: auto; }
+/* صف تعريفي بعمودين: العنوان يمين والنص المختصر شمال */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 100%; }
+.split .split__col h2 { margin-top: 10px; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 20px; } }
+/* كروت المقالات: محاذاة بداية، وأربع كروت في صفين */
+.card__head, .card__title, .card__text, .card .link-gold { text-align: start; }
+.grid3:has(> article:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .grid3:has(> article:nth-child(4):last-child) { grid-template-columns: 1fr; } }
+/* أرقام شريط الإحصاء بخط المتن عشان تبان بحجمها */
+.statsbar__num { font-family: var(--font-body); font-size: 30px; font-weight: 700; line-height: 1.25; }
+@media (max-width: 900px) { .statsbar__num { font-size: 22px; } }
+/* كل بلوك في المتن بياخد عرض العمود بالكامل: حد واحد يمين وحد واحد شمال */
+.prose p, .prose li, .prose .art__lead, .prose h2,
+.bullets, .bullets li, .art__lead,
+.split__col p, .split__col li, .split__col .bullets, .split__col h2 { max-width: none; margin-inline: 0; }
+/* العلامة بره كتلة النص: النص على نفس حد الباراجراف والعلامة في الهامش */
+.bullets { padding-inline-start: 0; margin-inline-start: -26px; padding-inline-end: 0; }
+.bullets li { padding-inline-start: 26px; }
+.bullets li::before { inset-inline-start: 6px; }
+.split__col .bullets { margin-inline-start: -26px; }
+/* أولوية أعلى داخل المتن */
+.prose ul.bullets, .article__body ul.bullets { margin-inline-start: -26px; margin-inline-end: 0; padding-inline-start: 0; padding-inline-end: 0; }
+.prose ul.bullets li, .article__body ul.bullets li { padding-inline-start: 26px; }
+.prose ul.bullets li::before, .article__body ul.bullets li::before { inset-inline-start: 6px; }
+/* عنوان القسم: خط كامل بعرض العمود + قطعة ذهبية على نفس حد الباراجراف */
+.prose h2 {
+  position: relative; padding-top: 24px; margin-top: 52px;
+  border-top: 1px solid #E7EFEB; text-align: start;
+}
+.prose h2::before {
+  content: ""; display: block; position: absolute; inset-inline-start: 0; top: -2px;
+  width: 64px; height: 3px; border-radius: 2px; background: #D39F40; margin: 0;
+}
+.prose > h2:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
+.prose > h2:first-child::before { display: none; }
+.prose h2, .prose .art__lead, .prose p { text-align: start; }
