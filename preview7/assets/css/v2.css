@@ -2197,3 +2197,8 @@ body.page-dark main.bands > .section--plain > .wrap > p > .link-gold { color: #1
 /* v38: الباند الفاتح يبان — نعناعي خفيف من نفس الباليت */
 body.page-dark main.bands > .section--tint { background-color: #E7EFEB !important; border-top: 0; border-bottom: 0; }
 body.page-dark main.bands > .section--plain { background-color: #FDFFFF !important; }
+
+/* v39: الباند النعناعي متناظر + أيقونات السوشيال لازقة تحت الكروت */
+.section--open-b { padding-bottom: var(--pad); }
+.section--open-b .section__head { margin-bottom: 0; }
+body.page-dark main.bands > .section--plain .social { margin-top: 12px; }
