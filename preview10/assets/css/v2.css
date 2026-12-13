@@ -6761,3 +6761,151 @@ html body.page-dark .header .lang{ color:#E7EFEB !important; border-color:rgba(2
 html body.page-dark .header .burger{ color:#E7EFEB !important; background:transparent !important; border-color:rgba(231,239,235,.30) !important; box-shadow:none !important; }
 html body.page-dark .header .header__end .btn--ghost{ color:#E7EFEB !important; border-color:rgba(231,239,235,.35) !important; background:transparent !important; }
 html body.page-dark .header .header__end .btn--primary{ background:#D39F40 !important; border-color:#D39F40 !important; color:#04211D !important; }
+
+/* cream surround: quiet geometric ornament behind the arch (round 9a) */
+.hero-t{ background-color:#F7F3E8; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MicgaGVpZ2h0PSc3Micgdmlld0JveD0nMCAwIDcyIDcyJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyNDMDhBMkUnIHN0cm9rZS1vcGFjaXR5PScwLjIwJyBzdHJva2Utd2lkdGg9JzEnPjxyZWN0IHg9JzE4LjUnIHk9JzE4LjUnIHdpZHRoPSczNScgaGVpZ2h0PSczNScvPjxyZWN0IHg9JzE4LjUnIHk9JzE4LjUnIHdpZHRoPSczNScgaGVpZ2h0PSczNScgdHJhbnNmb3JtPSdyb3RhdGUoNDUgMzYgMzYpJy8+PGNpcmNsZSBjeD0nMzYnIGN5PSczNicgcj0nMy4yJy8+PGNpcmNsZSBjeD0nMzYnIGN5PSc2JyByPScxLjYnLz48Y2lyY2xlIGN4PSczNicgY3k9JzY2JyByPScxLjYnLz48Y2lyY2xlIGN4PSc2JyBjeT0nMzYnIHI9JzEuNicvPjxjaXJjbGUgY3g9JzY2JyBjeT0nMzYnIHI9JzEuNicvPjwvZz48L3N2Zz4="); background-repeat:repeat; background-size:72px 72px; background-position:center; padding-bottom:80px !important; }
+.hero-t__arch{ background-color:#04211D; }
+@media (max-width:900px){ .hero-t{ padding-bottom:48px !important; background-size:56px 56px; } }
+
+/* round 9b: arch height follows its content (reference arch ~767@1440 / ~795@390) + cream band above */
+.hero-t{ padding-top:40px !important; }
+.hero-t__arch{ min-height:0 !important; }
+@media (min-width:901px){ .hero-t__arch{ padding-top:88px !important; padding-bottom:64px !important; } }
+@media (max-width:900px){
+  .hero-t{ padding-top:24px !important; }
+  .hero-t__arch{ padding:56px 20px 40px !important; }
+  .hero-t__feats{ margin-top:40px !important; gap:8px !important; }
+  .hero-t__feats li{ padding:10px 8px !important; gap:4px !important; font-size:11.5px !important; border-radius:14px !important; }
+  .hero-t__feats b{ font-size:12.5px !important; }
+  .hero-t__fic{ width:26px !important; height:26px !important; }
+  .hero-t__fic svg{ width:15px !important; height:15px !important; }
+}
+
+/* round 9c: reference rhythm at both widths (gap below arch 66@1440 / 80@390; arch inner bottom air) */
+.hero-t{ padding-bottom:66px !important; }
+@media (min-width:901px){ .hero-t__arch{ padding-bottom:88px !important; } }
+@media (max-width:900px){
+  .hero-t{ padding-bottom:80px !important; }
+  .hero-t__arch{ padding-bottom:100px !important; }
+  .hero-t__actions .btn{ width:calc(100% - 40px) !important; }
+}
+
+/* round 9d: ornament density on small screens */
+@media (max-width:900px){ .hero-t{ background-size:48px 48px !important; } }
+
+/* round 9e: login button in header (desktop pill + mobile menu row) */
+.mobile-nav a.mnav__login{ border:1px solid rgba(211,159,64,.55) !important; border-radius:12px; text-align:center; padding:11px 0 !important; margin:6px 0 4px; color:#8A6520 !important; font-weight:700; }
+html body.page-dark .header .mobile-nav a.mnav__login, body.page-dark .mobile-nav a.mnav__login{ color:#E7C87A !important; border-color:rgba(211,159,64,.55) !important; }
+
+/* round 9f: dark mobile menu panel to match the dark header */
+.mobile-nav{ background:#04211D !important; border-bottom:1px solid rgba(211,159,64,.35) !important; }
+.mobile-nav a{ color:#E7EFEB !important; border-bottom:1px solid rgba(231,239,235,.12) !important; }
+.mobile-nav a:hover{ color:#FDFFFF !important; }
+.mobile-nav a.mnav__login{ color:#E7C87A !important; border:1px solid rgba(211,159,64,.55) !important; }
+.mobile-nav a.mnav__cta{ color:#D39F40 !important; }
+.mnav__extra{ background:transparent !important; }
+.mnav__extra-links a{ color:#CBDCD6 !important; }
+.mnav__extra-social a{ color:#E7EFEB !important; border-color:rgba(231,239,235,.3) !important; }
+
+/* ===== round 10: home page mirrors Tiryak's section stack ===== */
+body.home{ background:#F7F3E8 !important; }
+body.home main > section.section{ padding-block:80px !important; background:transparent; }
+@media (max-width:900px){ body.home main > section.section{ padding-block:56px !important; } }
+body.home main > section.section--tint{ background:transparent !important; }
+
+/* 1) verse band inside the hero cream surround */
+.hero-t__verse{ position:relative; z-index:2; padding:40px 0 0; text-align:center; }
+.hero-t__verse::before{ content:""; display:block; width:min(620px,86%); height:1px; margin:0 auto 30px; background:linear-gradient(90deg,transparent,rgba(211,159,64,.55),transparent); }
+.hero-t__hadith{ font-family:"Amiri",serif !important; font-size:34px; line-height:1.75; color:#04211D !important; margin:0 0 4px; }
+.hero-t__src{ display:block; font-size:13px; color:rgba(4,33,29,.55); margin-bottom:30px; }
+.hero-t__ticks{ list-style:none; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 18px; max-width:940px; }
+.hero-t__ticks li{ display:flex; align-items:center; justify-content:center; gap:9px; font-size:14px; font-weight:600; color:#04211D; }
+.hero-t__tk{ display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; border:1.5px solid #D39F40; color:#B98A2E; flex:none; }
+@media (max-width:900px){
+  .hero-t__verse{ padding-top:32px; }
+  .hero-t__hadith{ font-size:25px; line-height:1.8; }
+  .hero-t__ticks{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; max-width:none; }
+  .hero-t__ticks li{ justify-content:flex-start; font-size:13px; }
+}
+
+/* 2) program chooser: image cards */
+.ch-t__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:44px; }
+.chcard{ position:relative; display:block; border-radius:18px; overflow:hidden; aspect-ratio:1/0.92; }
+.chcard img{ width:100%; height:100%; object-fit:cover; display:block; }
+.chcard::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,33,29,.10) 0%,rgba(4,33,29,.35) 55%,rgba(4,33,29,.88) 100%); }
+.chcard__ic{ position:absolute; top:14px; inset-inline-end:14px; z-index:2; width:38px; height:38px; border-radius:50%; background:#FDFFFF; color:#04211D; display:grid; place-items:center; }
+.chcard__t{ position:absolute; z-index:2; inset-inline:16px; bottom:40px; color:#FDFFFF; font-size:16px; font-weight:700; }
+.chcard__go{ position:absolute; z-index:2; inset-inline:16px; bottom:16px; color:#E7C87A; font-size:12.5px; }
+.chcard:hover img{ transform:scale(1.03); transition:transform .4s ease; }
+@media (max-width:900px){ .ch-t__grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:28px; } .chcard{ aspect-ratio:1/1.1; } .chcard__t{ font-size:13.5px; bottom:34px; } .chcard__go{ font-size:11px; bottom:13px; } .chcard__ic{ width:30px; height:30px; } }
+
+/* 3) trial: two columns, text + action card */
+.tsplit__grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
+.tsplit__text h2{ font-family:"Amiri",serif; font-size:40px; line-height:1.35; margin:14px 0 16px; color:#04211D; }
+.tsplit__text p{ font-size:16px; line-height:1.9; color:rgba(4,33,29,.75); margin:0; max-width:46ch; }
+.tsplit__card{ background:#FDFFFF; border:1px solid rgba(4,33,29,.09); border-radius:22px; padding:30px 28px 26px; box-shadow:0 20px 44px rgba(4,33,29,.07); text-align:center; }
+.tsplit__card h3{ font-size:19px; margin:0 0 14px; color:#04211D; }
+.tsplit__note{ font-size:14.5px; font-weight:700; color:#04211D; margin:0 0 6px; }
+.tsplit__note2{ font-size:13.5px; line-height:1.85; color:rgba(4,33,29,.65); margin:0 0 20px; }
+.tsplit__btn{ width:100%; }
+.tsplit__link{ display:inline-block; margin-top:14px; font-size:13px; color:#1E5631; font-weight:700; }
+@media (max-width:900px){ .tsplit__grid{ grid-template-columns:minmax(0,1fr); gap:26px; } .tsplit__text h2{ font-size:29px; } .tsplit__card{ padding:24px 20px 22px; } }
+
+/* 4) program cards: 2 columns, white cards, dark button (Tiryak's tracks) */
+body.home .prog-t .prog-t__grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px; }
+body.home .prog-t .pcard-t{ background:#FDFFFF !important; border:1px solid rgba(4,33,29,.09) !important; border-radius:20px !important; box-shadow:none !important; }
+body.home .prog-t .pcard-t__media{ border-radius:0 !important; aspect-ratio:16/6.4; }
+body.home .prog-t .pcard-t__media img{ width:100%; height:100%; object-fit:cover; }
+body.home .prog-t .pcard-t__body{ padding:22px 24px 24px; }
+body.home .prog-t .pcard-t__title{ font-size:20px; margin:0 0 8px; color:#04211D; }
+body.home .prog-t .pcard-t__text{ font-size:14.5px; line-height:1.85; color:rgba(4,33,29,.72); margin:0; }
+body.home .prog-t .pcard-t__pills{ display:none !important; }
+body.home .prog-t .pcard-t__cta{ display:block !important; margin-top:18px; background:#04211D !important; color:#FDFFFF !important; border-radius:999px !important; text-align:center; padding:12px 0 !important; font-weight:700; font-size:14px; }
+body.home .prog-t .pcard-t__cta:hover{ background:#1E5631 !important; }
+@media (max-width:900px){ body.home .prog-t .prog-t__grid{ grid-template-columns:minmax(0,1fr) !important; gap:16px; } body.home .prog-t .pcard-t__media{ aspect-ratio:16/8; } }
+
+/* 5) numbers band */
+body.home .nums-t{ background:#04211D !important; border-block:1px solid rgba(211,159,64,.45); color:#FDFFFF; }
+body.home .nums-t__kicker{ color:#D39F40 !important; display:block; text-align:center; }
+body.home .nums-t__kicker i{ background:rgba(211,159,64,.5) !important; }
+.nums-t__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:26px; text-align:center; }
+.numt b{ display:block; font-family:"Amiri",serif; font-size:46px; line-height:1.25; color:#D39F40; font-weight:700; }
+.numt span{ font-size:14px; color:rgba(231,239,235,.82); }
+@media (max-width:900px){ .numt b{ font-size:34px; } .numt span{ font-size:12.5px; } }
+
+/* 6) how: CTA row */
+.how-cta{ display:flex; align-items:center; justify-content:center; gap:20px; margin-top:40px; flex-wrap:wrap; }
+.how-cta__alt{ font-size:14px; color:rgba(4,33,29,.7); }
+.how-cta__alt a{ color:#1E5631; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+
+/* 7) faq: head row + two-column cards */
+body.home #faq .section__head--row{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; }
+body.home #faq .faq{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:36px; align-items:start; }
+body.home #faq .faq details{ background:#FDFFFF !important; border:1px solid rgba(4,33,29,.09) !important; border-radius:16px !important; padding:4px 18px !important; }
+body.home #faq .faq summary{ padding:14px 0 !important; font-size:15px; }
+@media (max-width:900px){ body.home #faq .faq{ grid-template-columns:minmax(0,1fr); } body.home #faq .section__head--row{ flex-direction:column; align-items:flex-start; } }
+
+/* 8) footer: Tiryak composition */
+body.home .footer__grid{ grid-template-columns:1.5fr 1fr 1fr 1fr !important; gap:32px; }
+body.home .footer h3{ color:#D39F40 !important; font-size:14px; }
+@media (max-width:900px){ body.home .footer__grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px; } }
+
+/* round 10b: chooser cards sized like the reference (6 across at desktop) */
+@media (min-width:901px){
+  .ch-t__grid{ grid-template-columns:repeat(6,minmax(0,1fr)) !important; gap:12px !important; }
+  .chcard{ aspect-ratio:1/1.12; }
+  .chcard__ic{ width:32px; height:32px; top:10px; inset-inline-end:10px; }
+  .chcard__t{ font-size:13px; inset-inline:12px; bottom:34px; }
+  .chcard__go{ font-size:11px; inset-inline:12px; bottom:12px; }
+}
+
+/* round 10c: verse band text alignment + breathing room for the marks */
+.hero-t__hadith{ text-align:center !important; unicode-bidi:normal !important; direction:rtl !important; font-size:31px !important; line-height:2 !important; padding-top:6px; max-width:100% !important; }
+.hero-t__src{ text-align:center !important; unicode-bidi:normal !important; }
+.hero-t__ticks{ text-align:center; }
+@media (max-width:900px){ .hero-t__hadith{ font-size:23px !important; line-height:1.95 !important; } }
+
+/* round 10d: eyebrow/kicker bars align with their text */
+.sec-t__kicker, .eyebrow{ display:inline-flex !important; align-items:center; gap:8px; }
+body.home .nums-t__kicker{ display:flex !important; align-items:center; justify-content:center; }
+body.home #faq .section__head--row .eyebrow{ display:inline-flex !important; }
