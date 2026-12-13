@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="assets/fonts/type.css">
 <link rel="stylesheet" href="assets/css/v2.css">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
-<style>.form--off{display:block !important}.form--off > :not(.form__unavailable){display:none !important}.form--off > .form__unavailable{margin:0}</style>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -33,7 +32,7 @@
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
-      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">مركز فاطمة الزهراء التعليمي</span><span class="brand__name brand__name--short">مركز فاطمة الزهراء</span>
+      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">مركز فاطمة الزهراء التعليمي</span><span class="brand__name brand__name--short">مركز فاطمة الزهراء</span><span class="brand__tag">تعليم يُثمر نورًا، وتربية تُزهر إيمانًا</span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي"><a href="about.html">عن المركز</a><a href="programs.html">البرامج</a><a href="packages.html">الباقات</a><a href="articles.html">المقالات</a><a href="faq.html">الأسئلة</a><a href="contact.html">تواصل معنا</a></nav>
     <div class="header__end">
@@ -59,7 +58,7 @@
       <nav class="crumb" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span aria-hidden="true">/</span><span aria-current="page">التسجيل والاشتراك</span></nav>
       <span class="eyebrow eyebrow--pill"><span class="dot"></span>التسجيل والاشتراك</span>
       <h1>ابدأ بـ<span class="gold">جلسة تجريبية</span> قبل أي التزام</h1>
-      <p class="lead">كلّمنا على واتساب، وبنحدد معاك الموعد المناسب لحصة تجريبية مجانية. التسجيل متاح للأطفال والكبار.</p>
+      <p class="lead">اكتب بياناتك واختر البرنامج الذي يهمك، وبنكلمك على واتساب لتحديد الموعد المناسب. التسجيل متاح للأطفال والكبار.</p>
     </div>
   </div>
 </section>
@@ -251,7 +250,6 @@
   function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'بنرسل...':baseLabel; }
 
   if(!API){
-    form.classList.add('form--off');
     if(unavailable) unavailable.hidden=false;
     if(btn){ btn.disabled=true; btn.setAttribute('aria-disabled','true'); }
   }
