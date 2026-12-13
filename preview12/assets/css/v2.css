@@ -7183,3 +7183,7 @@ body.home .hero-t__verse{ padding-top:24px !important; }
   body.home .hero-t__feats li b{ font-size:14.5px !important; }
   body.home .hero-t__feats li > span:not(.hero-t__fic){ font-size:12.5px !important; }
 }
+
+/* round 18: a visible waiting state while the platform wakes up */
+.form__wait{ margin:10px 0 0; font-size:12.5px; line-height:1.7; color:#8F6416; background:#F7F3E8;
+  border:1px solid rgba(211,159,64,.3); border-radius:12px; padding:9px 12px; text-align:center; }
