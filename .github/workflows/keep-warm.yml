@@ -1,0 +1,30 @@
+name: keep-warm
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '5,15,25,35,45,55 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: keep-warm
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ping the platform
+        run: |
+          url="https://fatema-alzahraa.onrender.com/api/ping"
+          code=000
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o /tmp/ping.json -w '%{http_code}' --max-time 90 "$url" || echo 000)
+            echo "attempt ${attempt}: HTTP ${code}"
+            [ "$code" = "200" ] && break
+            sleep 20
+          done
+          cat /tmp/ping.json 2>/dev/null || true
+          echo
+          [ "$code" = "200" ]
