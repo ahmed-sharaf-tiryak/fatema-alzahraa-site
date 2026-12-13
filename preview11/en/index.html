@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatima Al-Zahraa Educational Centre | Quran and Tajweed online</title>
+<meta name="description" content="One-to-one online lessons in Quran, Tajweed, memorisation and Islamic studies, for children and adults.">
+<meta name="theme-color" content="#1E5631">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/type.css">
+<link rel="stylesheet" href="../assets/css/v2.css?v=31993009">
+<script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','Review '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+var bar=document.querySelector('.statsbar');if(!bar)return;
+var cells=[].slice.call(bar.querySelectorAll('[data-stat]'));
+var isEn=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
+var LOC=isEn?'en-US':'ar-EG';
+var nf0=new Intl.NumberFormat(LOC);
+var nf1=new Intl.NumberFormat(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+var MAP={'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u066b':'.'};
+function parseNum(t){var s=String(t).replace(/[\u0660-\u0669\u066b]/g,function(c){return MAP[c]||c;}).replace(/[^0-9.]/g,'');var v=parseFloat(s);return isFinite(v)?v:null;}
+function isDec(el){return el.getAttribute('data-dec')==='1';}
+function render(el,v){el.textContent=isDec(el)?nf1.format(v):nf0.format(Math.round(v));}
+var targets=cells.map(function(el){return parseNum(el.textContent);});
+cells.forEach(function(el,i){var v=targets[i];if(v!==null&&Math.abs(v-Math.round(v))>0.001)el.setAttribute('data-dec','1');});
+var started=false;
+function final(){cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]);});}
+function setData(d){if(!d)return;cells.forEach(function(el,i){var v=d[el.getAttribute('data-stat')];if(typeof v==='number'&&v>0){targets[i]=v;if(!started)render(el,v);}});}
+function run(){
+  if(started)return;started=true;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return;}
+  cells.forEach(function(el){var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';});
+  var dur=1400,t0=null;
+  function tick(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/dur);var e=1-Math.pow(1-p,3);
+    cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]*e);});
+    if(p<1){requestAnimationFrame(tick);}else{final();}}
+  cells.forEach(function(el,i){if(targets[i]!==null)render(el,0);});
+  requestAnimationFrame(tick);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();run();}});},{threshold:0.35});
+  io.observe(bar);
+}else{run();}
+fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(setData).catch(function(){});
+});</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" aria-label="Fatima Al-Zahraa Educational Centre">
+      <img class="brand__logo" src="../assets/img/logo-full-green.png" alt="Fatima Al-Zahraa Educational Centre" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span><span class="brand__tag">Teaching that bears light, and upbringing that blossoms faith</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a></nav>
+    <div class="header__end">
+      <a class="lang" href="../index.html" hreflang="ar" lang="ar">ع</a>
+      <a class="btn btn--ghost btn--sm header__pill header__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a><a class="btn btn--primary btn--sm header__pill" href="register.html">Book a trial</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
+    <ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../index.html" hreflang="ar" lang="ar">العربية</a></li></ul>
+    <div class="mnav__extra">
+      <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://t.me/fatema1777" target="_blank" rel="noopener">Telegram</a>
+      <a href="register.html">Enroll now</a></div>
+      <div class="mnav__extra-social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="Telegram"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="Facebook"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="Instagram"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="YouTube"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero-t">
+  <div class="wrap">
+    <div class="hero-t__arch">
+      <img class="hero-t__img" src="../assets/img/hero-mihrab.jpg" srcset="../assets/img/hero-mihrab-480.webp 480w, ../assets/img/hero-mihrab-800.webp 800w, ../assets/img/hero-mihrab-1200.webp 1200w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <div class="hero-t__in">
+        <span class="hero-t__eyebrow"><i></i>Online Quran academy<i></i></span>
+        <h1>A letter mastered, a verse memorised,<br><span class="gold">a chain that connects</span></h1>
+        <p class="hero-t__lead">Quran, tajweed and memorisation in one-to-one live sessions, with a written record for every lesson and a report that reaches you after it.</p>
+        <div class="hero-t__actions">
+          <a class="btn btn--gold" href="register.html">Book a free trial</a>
+          <a class="btn btn--ghost-light" href="programs.html">See the programs</a>
+        </div>
+      </div>
+      <ul class="hero-t__feats">
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>One-to-one online</b><span>One student and one teacher</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>A record after every lesson</b><span>The passage, the mistake, the next step</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Free trial lesson</b><span>No commitment</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Ijazah with a connected chain</b><span>On completing the track</span></li>
+      </ul>
+    </div>
+  </div>
+
+    <div class="hero-t__verse">
+      <div class="wrap">
+        <p class="hero-t__hadith">&laquo;The best of you are those who learn the Qur&rsquo;an and teach it.&raquo;</p>
+        <span class="hero-t__src">Narrated by al-Bukhari</span>
+        <ul class="hero-t__ticks">
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Qur&rsquo;an memorisation</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Recitation and tajweed</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Islamic studies</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Islamic character</li>
+        </ul>
+      </div>
+    </div>
+</section>
+
+<section class="section ch-t" id="start">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>Where to start?<i></i></span>
+      <h2>Choose the program <span class="gold">that suits you</span></h2>
+    </div>
+    <div class="ch-t__grid">
+        <a class="chcard" href="programs.html#tajweed">
+          <img src="../assets/img/article-3.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+          <b class="chcard__t">Recitation and tajweed</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#hifz">
+          <img src="../assets/img/article-4.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+          <b class="chcard__t">Qur&rsquo;an memorisation</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#islamic">
+          <img src="../assets/img/hero-mihrab.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+          <b class="chcard__t">Islamic studies</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#akhlaq">
+          <img src="../assets/img/circle-wide.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">Islamic character</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#kids">
+          <img src="../assets/img/hero-kids-v5.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <b class="chcard__t">Foundation for children</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#ijaza">
+          <img src="../assets/img/hero-teacher.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">Ijazah with a connected chain</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="section tsplit" id="trial">
+  <div class="wrap">
+    <div class="tsplit__grid">
+      <div class="tsplit__text">
+        <span class="sec-t__kicker"><i></i>Trial lesson<i></i></span>
+        <h2>Try a lesson <span class="gold">before you decide</span></h2>
+        <p>See it for yourself first: book a free trial lesson, we look at your level, and we agree the right starting plan for you or your child, with no obligation.</p>
+      </div>
+      <div class="form-card">
+            <form class="form" id="trialForm" novalidate>
+              <div class="form__unavailable" id="formUnavailable" hidden>
+                <p class="form__unavailable-t">Registration from this page is not available right now.</p>
+                <p class="form__unavailable-s">To book a trial lesson, message the Center on WhatsApp and we will reply and agree a time with you.</p>
+                <a class="btn btn--primary btn--block" href="https://wa.me/201122920352" target="_blank" rel="noopener">Message us on WhatsApp</a>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="field"><label for="fName">Guardian name <span class="req">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="Full name" required><span class="field__err" data-err="fName"></span></div>
+              <div class="field"><label for="fPhone">Mobile (WhatsApp) <span class="req">*</span></label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx" dir="ltr" required><span class="field__err" data-err="fPhone"></span></div>
+              <div class="field"><label for="fChild">Student name <span class="hint">(optional)</span></label>
+                <input id="fChild" name="child_name" type="text" placeholder="Student name"></div>
+              <div class="field"><label for="fProgram">Program <span class="hint">(optional)</span></label>
+                <select id="fProgram" name="program"><option value="">Choose a program</option><option>Quran recitation and tajweed</option><option>Quran memorisation</option><option>Islamic studies</option><option>Islamic character</option><option>Children's foundation program</option><option>Ijazah in Quran</option><option>Not sure, I would like advice</option></select></div>
+              
+              <div class="field" data-field="country">
+                <label for="fCountry">Country <span class="req">*</span></label>
+                <select id="fCountry" name="country" aria-describedby="fCountryErr"><option value="Egypt" selected>Egypt</option><option value="Saudi Arabia">Saudi Arabia</option><option value="UAE">UAE</option><option value="Kuwait">Kuwait</option><option value="Qatar">Qatar</option><option value="Bahrain">Bahrain</option><option value="Oman">Oman</option><option value="Jordan">Jordan</option><option value="Palestine">Palestine</option><option value="Lebanon">Lebanon</option><option value="Syria">Syria</option><option value="Iraq">Iraq</option><option value="Yemen">Yemen</option><option value="Sudan">Sudan</option><option value="Libya">Libya</option><option value="Tunisia">Tunisia</option><option value="Algeria">Algeria</option><option value="Morocco">Morocco</option><option value="Mauritania">Mauritania</option><option value="Turkey">Turkey</option><option value="__other">Other</option></select>
+                <span class="field__err" id="fCountryErr" data-err="fCountry"></span>
+              </div>
+              <div class="field field--full" id="fCountryOtherWrap" hidden>
+                <label for="fCountryOther">Country name <span class="req">*</span></label>
+                <input id="fCountryOther" name="country_other" type="text">
+                <span class="field__err" id="fCountryOtherErr" data-err="fCountryOther"></span>
+              </div>
+              <div class="field" data-field="age">
+                <label for="fAge">Student's age <span class="req">*</span></label>
+                <select id="fAge" name="student_age" aria-describedby="fAgeErr">
+                  <option value="">Choose…</option>
+                  <option value="lt6">Under 6</option><option value="6-9">6-9</option><option value="10-13">10-13</option>
+                  <option value="14-17">14-17</option><option value="18-25">18-25</option><option value="gt25">Over 25</option>
+                </select>
+                <span class="field__err" id="fAgeErr" data-err="fAge"></span>
+              </div>
+              <div class="field field--full" data-field="teacher">
+                <label id="fTeacherLbl">Teacher preference <span class="req">*</span></label>
+                <div class="seg" role="radiogroup" aria-labelledby="fTeacherLbl">
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="male"><span>Male teacher</span></label>
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="female"><span>Female teacher</span></label>
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="any" checked><span>No preference</span></label>
+                </div>
+                <span class="field__err" id="fTeacherErr" data-err="fTeacher"></span>
+              </div>
+              
+              
+              <div class="field field--full"><label for="fNote">Notes <span class="hint">(optional)</span></label>
+                <textarea id="fNote" name="notes" rows="3" placeholder="Preferred time to be contacted, the student's level, anything you would like to add"></textarea></div>
+              <div class="form__foot">
+                <button class="btn btn--primary btn--block" type="submit" id="trialSubmit"><span class="btn__label">Send enrollment request</span></button>
+                <p class="form__note">Your details go straight to the center and we will contact you on WhatsApp.</p>
+                <p class="form__ok" id="formOk" role="status" hidden>We have your request. We will contact you on WhatsApp shortly.</p>
+                <div class="form__fail" id="formFail" hidden><p class="form__fail-text">We could not send the request. Please try again in a moment.</p><a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">Request the lesson on WhatsApp</a></div>
+                <p class="form__alt"><a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">Or request the lesson directly on WhatsApp</a></p>
+              </div>
+            </form>
+          </div>
+    </div>
+  </div>
+</section>
+
+<section class="section prog-t" id="programmes">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>Programs<i></i></span>
+      <h2>Six programs, <span class="gold">online and one-to-one</span></h2>
+      <p>Each program has a clear path and levels, and you pick what fits your level or your child's.</p>
+    </div>
+    <div class="prog-t__grid">
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/article-1.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">01</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Quran recitation and tajweed</h3>
+          <p class="pcard-t__text">Pronunciation and tajweed corrected from your current level, with a written report after every session.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/hero-mihrab.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">02</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Quran memorisation</h3>
+          <p class="pcard-t__text">Gradual memorisation with continuous revision, and the teacher sets the right amount with you.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/hero-banner.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">03</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Islamic studies</h3>
+          <p class="pcard-t__text">Aqeedah, fiqh, seerah and tafseer in a simple style that fits the student's age, one-to-one online.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/hero-teacher.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">04</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Islamic character</h3>
+          <p class="pcard-t__text">Honesty, trust and respect built on everyday situations, taught alongside the track.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/article-3.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">05</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Early-childhood foundation</h3>
+          <p class="pcard-t__text">Religion and language basics for children before school, through play, with a report for the guardian.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="../assets/img/article-4.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">06</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">Ijazah program</h3>
+          <p class="pcard-t__text">A Quranic ijazah with a connected chain of transmission, granted on completing the track.</p>
+          <div class="pcard-t__pills"><span>One-to-one</span><span>Online</span></div>
+          <a class="pcard-t__cta" href="programs.html">Learn more <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section nums-t" id="numbers">
+  <div class="wrap">
+    <span class="sec-t__kicker nums-t__kicker"><i></i>The centre in numbers<i></i></span>
+    <div class="nums-t__grid">
+      <div class="numt"><b>20</b><span>Qur&rsquo;an teachers</span></div>
+      <div class="numt"><b>150</b><span>Students</span></div>
+      <div class="numt"><b>6</b><span>Programs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="how">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>How to start<i></i></span>
+      <h2>From enrolling to your <span class="gold">first recitation</span></h2>
+      <p>Four steps, and the first lesson is free before any commitment.</p>
+    </div>
+    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">1</div><h3 class="step__title">Create an account</h3><p class="step__text">Your details and your child's in one minute.</p></div><div class="step"><div class="step__num">2</div><h3 class="step__title">Choose the teacher</h3><p class="step__text">We suggest a teacher that fits the level and the time.</p></div><div class="step"><div class="step__num">3</div><h3 class="step__title">Book a lesson</h3><p class="step__text">You pick a time from the available slots.</p></div><div class="step"><div class="step__num">4</div><h3 class="step__title">Start memorising</h3><p class="step__text">A free trial lesson, then a clear plan.</p></div></div>
+  </div>
+    <div class="how-cta">
+      <a class="btn btn--primary" href="register.html">Create your account</a>
+      <span class="how-cta__alt">Already have an account? <a href="https://fatema-alzahraa.onrender.com/login">Log in</a></span>
+    </div>
+</section>
+
+<section class="section pkg-t" id="pricing">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>Packages<i></i></span>
+      <h2>Choose your <span class="gold">package</span></h2>
+      <p>Prices are monthly in Egyptian pounds, and lessons are one-to-one and thirty minutes.</p>
+    </div>
+    <div class="pkg-t__grid">
+      <article class="pkg-t__card is-featured">
+        <span class="pkg-t__badge">Recommended</span>
+        <h3 class="pkg-t__name">Balanced</h3>
+        <p class="pkg-t__lessons">8 lessons / month</p>
+        <p class="pkg-t__desc">A faster pace for clearer progress: two sessions a week with a memorisation and revision plan and a weekly report.</p>
+        <p class="pkg-t__price"><b>650</b> <span>EGP</span> <em>per month</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free trial lesson</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One-to-one 30-minute lesson</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Memorisation and revision plan</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly report for the guardian</li>
+        </ul>
+        <a class="btn btn--block btn--gold" href="register.html">Subscribe</a>
+      </article>
+      <article class="pkg-t__card">
+        
+        <h3 class="pkg-t__name">Starter</h3>
+        <p class="pkg-t__lessons">4 lessons / month</p>
+        <p class="pkg-t__desc">A good start if you want one session a week, with a monthly report for the guardian.</p>
+        <p class="pkg-t__price"><b>350</b> <span>EGP</span> <em>per month</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free trial lesson</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One-to-one 30-minute lesson with a certified teacher</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Monthly report for the guardian</li>
+        </ul>
+        <a class="btn btn--block btn--primary" href="register.html">Subscribe</a>
+      </article>
+      <article class="pkg-t__card">
+        
+        <h3 class="pkg-t__name">Intensive</h3>
+        <p class="pkg-t__lessons">12 lessons / month</p>
+        <p class="pkg-t__desc">The fastest pace: three sessions a week with daily follow-up and priority in booking times.</p>
+        <p class="pkg-t__price"><b>900</b> <span>EGP</span> <em>per month</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free trial lesson</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One-to-one 30-minute lesson</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Memorisation and revision plan</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Daily follow-up</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority booking</li>
+        </ul>
+        <a class="btn btn--block btn--primary" href="register.html">Subscribe</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="faq">
+  <div class="wrap">
+    <div class="sec-t__head"><span class="sec-t__kicker"><i></i>FAQ<i></i></span><h2>Questions <span class="gold">before you start</span></h2><p>Short answers to the recurring questions.</p><a class="btn btn--ghost btn--sm faq__all" href="faq.html">All questions</a></div>
+    <div class="faq"><details><summary>Are lessons online or in person?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Every lesson is one-to-one online, with no groups and no classrooms. The lesson is between the student and the teacher only.</p></details><details><summary>Do you teach children and adults?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes. Both are enrolled, and every student starts from the level they are actually at.</p></details><details><summary>What does the guardian receive after a lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">A written record with the passage, the mistake by name, the next revision and the homework for the following lesson.</p></details><details><summary>Is there a trial lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes, a free trial lesson before any commitment. Book it from the home page.</p></details><details><summary>How do I start?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Book a free trial lesson, we confirm the time on WhatsApp, and then you choose the program.</p></details><details><summary>Is the chain connected?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">The ijazah is with a connected chain for those who finish the path.</p></details></div>
+  </div>
+</section>
+
+<section class="section" id="articles">
+  <div class="wrap">
+    <div class="sec-t__head"><span class="sec-t__kicker"><i></i>Articles<i></i></span><h2>Articles <span class="gold">for parents</span></h2><p>Short, practical articles written from the work with students.</p><a class="btn btn--ghost btn--sm art__all" href="articles.html">All articles <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="grid3"><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">Teaching note</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg876" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl876" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp876" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd876" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au876" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr876" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg876" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh876" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz876"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf876" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg876)"/>
+<ellipse cx="60" cy="20" rx="150" ry="120" fill="url(#gl876)"/>
+<path d="M0 150h320v30H0z" fill="#02110E" opacity=".45"/>
+<g filter="url(#sh876)"><rect x="58" y="60" width="150" height="96" rx="6" fill="url(#pp876)" transform="rotate(-4 133 108)"/></g>
+<g transform="rotate(-4 133 108)" stroke="#8FA79B" stroke-width="1.3" opacity=".85"><path d="M76 100h104"/><path d="M76 118h96"/><path d="M76 136h64"/></g><text x="196" y="94" font-family="Amiri Sub, Amiri, serif" font-size="34" text-anchor="middle" fill="#1E5631" transform="rotate(-4 133 108)" opacity=".85">ق</text>
+<g filter="url(#sh876)" transform="rotate(-18 250 108)"><rect x="244" y="40" width="11" height="96" rx="2" fill="url(#au876)"/><path d="M244 136h11l-5.5 18z" fill="#F2E3C0"/></g>
+<g filter="url(#sh876)"><path d="M232 128h44l-6 24h-32z" fill="#0F3B33"/><ellipse cx="254" cy="128" rx="22" ry="6" fill="#D39F40" opacity=".55"/><ellipse cx="254" cy="129" rx="15" ry="4" fill="#04211D"/></g>
+<ellipse cx="254" cy="126" rx="16" ry="5" fill="#D39F40" opacity=".25" filter="url(#sf876)"/><rect width="320" height="180" filter="url(#nz876)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg876)"/></svg></div><h3 class="pcard__title">How to choose the right circle for your child's age</h3><p class="pcard__text">The right circle is not the closest one or the cheapest. A small decision shapes your child's relationship with the Qur'an for years. Here is how to choose well.</p><a class="pcard__cta pcard__cta--ghost" href="article-choose-halaqa.html">Read the article <span aria-hidden="true">&rarr;</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">Teaching note</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg976" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl976" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp976" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd976" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au976" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr976" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg976" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh976" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz976"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf976" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg976)"/>
+<ellipse cx="160" cy="120" rx="140" ry="120" fill="url(#gl976)"/>
+<path d="M120 180V96a40 40 0 0 1 80 0v84z" fill="#04211D" opacity=".55"/>
+<path d="M60 0h200" stroke="#D39F40" stroke-width="1" opacity=".3"/>
+<g filter="url(#sh976)">
+ <path d="M160 8v34" stroke="#8A6420" stroke-width="2"/>
+ <path d="M138 42h44l-6 10h-32z" fill="url(#au976)"/>
+ <path d="M134 52h52v52a26 26 0 0 1-52 0z" fill="url(#au976)" opacity=".9"/>
+ <path d="M140 58h40v46a20 20 0 0 1-40 0z" fill="#F6E7C4"/>
+ <path d="M160 58v46" stroke="#C9A063" stroke-width="1.2"/>
+ <path d="M138 110h44l-8 12h-28z" fill="url(#au976)"/>
+</g>
+<ellipse cx="160" cy="86" rx="60" ry="50" fill="#F6E7C4" opacity=".28" filter="url(#sf976)"/>
+<ellipse cx="160" cy="120" rx="40" ry="14" fill="#F6E7C4" opacity=".18" filter="url(#sf976)"/><rect width="320" height="180" filter="url(#nz976)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg976)"/></svg></div><h3 class="pcard__title">Foundation, tajweed, memorization: which comes first?</h3><p class="pcard__text">Three different tracks that parents often mix up. Understanding them saves a child years of effort and unnecessary detours.</p><a class="pcard__cta pcard__cta--ghost" href="article-foundation-tajweed-hifz.html">Read the article <span aria-hidden="true">&rarr;</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">Teaching note</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg1076" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl1076" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp1076" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd1076" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au1076" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr1076" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg1076" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh1076" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz1076"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf1076" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg1076)"/>
+<ellipse cx="240" cy="20" rx="140" ry="110" fill="url(#gl1076)"/>
+<g filter="url(#sh1076)">
+ <rect x="40" y="60" width="26" height="82" rx="2" fill="#1E5631"/>
+ <rect x="70" y="52" width="22" height="90" rx="2" fill="url(#au1076)"/>
+ <rect x="96" y="66" width="28" height="76" rx="2" fill="#0A2E28"/>
+ <g transform="rotate(12 150 142)"><rect x="130" y="60" width="24" height="82" rx="2" fill="#2C7A4B"/></g>
+ <g transform="rotate(-9 190 142)"><rect x="176" y="56" width="22" height="86" rx="2" fill="#F2F6F3"/></g>
+ <rect x="212" y="64" width="30" height="78" rx="2" fill="url(#wd1076)"/>
+ <rect x="252" y="58" width="24" height="84" rx="2" fill="#123A2E"/>
+</g>
+<g stroke="#D39F40" stroke-width="1" opacity=".7"><path d="M46 78h14"/><path d="M46 100h14"/><path d="M76 70h10"/><path d="M76 92h10"/><path d="M222 82h12"/></g>
+<g filter="url(#sh1076)"><rect x="28" y="142" width="268" height="12" rx="3" fill="url(#wd1076)"/></g>
+<path d="M0 154h320v26H0z" fill="#02110E" opacity=".45"/><rect width="320" height="180" filter="url(#nz1076)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg1076)"/></svg></div><h3 class="pcard__title">Common mistakes that undo a child's memorization</h3><p class="pcard__text">It is rarely intelligence or memory that loses memorization. Usually it is small, repeated mistakes in method. Here are the most common ones.</p><a class="pcard__cta pcard__cta--ghost" href="article-memorization-mistakes.html">Read the article <span aria-hidden="true">&rarr;</span></a></article></div>
+  </div>
+</section>
+
+<!-- TODO: sample testimonial cards. Replace with real quotes or remove before the site goes live on his domain. -->
+<section class="section quote-t" id="testimonials">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>Reviews<i></i></span>
+      <h2>What guardians <span class="gold">and students say</span></h2>
+    </div>
+    <div class="quote-t__empty">
+      <svg class="quote-t__star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.6 6.1 6.6.5-5 4.3 1.5 6.5L12 16.5 6.3 20l1.5-6.5-5-4.3 6.6-.5z"/></svg>
+      <p>No reviews are published yet. As soon as real quotes arrive from guardians and students, they will appear here word for word.</p>
+      <span class="quote-t__note">Real quotes only, with no names and no photos.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div><h2>Start with a <span class="gold">free trial</span></h2><p>Book a time and we confirm it with you on WhatsApp.</p></div>
+    <div class="hero__actions" style="margin:0">
+      <a class="btn btn--primary" href="register.html">Enroll now</a>
+      <a class="btn btn--ghost-light" href="https://wa.me/201122920352" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Fatima Al-Zahraa Educational Centre">
+          <img class="brand__logo" src="../assets/img/logo-full-white.png" alt="Fatima Al-Zahraa Educational Centre" width="239" height="200" decoding="async">
+        </a>
+        <p style="margin-top:16px">Quran, Tajweed and Islamic studies, taught one-to-one online.</p>
+        <div class="social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+      </div>
+      <div><h3>Site</h3><ul>
+        <li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li>
+        <li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li></ul></div>
+      <div><h3>Help</h3><ul>
+        <li><a href="faq.html">FAQ</a></li><li></li>
+        <li><a href="contact.html">Contact</a></li><li><a href="register.html">Enroll now</a></li></ul></div>
+      <div><h3>Contact</h3><ul>
+        <li><a href="https://wa.me/201122920352" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://t.me/fatema1777" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="contact.html">Cairo, Egypt</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; <span id="yr"></span> Fatima Al-Zahraa Educational Centre. All rights reserved.</span>
+      <span>One-to-one online · Ijazah with a connected chain</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floaters" id="floaters">
+  <a class="floater floater--gold" href="https://wa.me/201122920352" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span><span class="sr-only">واتساب</span></a>
+  <a class="floater" href="tel:+201122920352" aria-label="اتصل" title="اتصل"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span><span class="sr-only">اتصل</span></a>
+</div>
+
+<script>
+(function(){var d=document;var y=d.getElementById('yr');if(y){y.textContent=new Date().getFullYear();}
+var b=d.getElementById('burger'),m=d.getElementById('mobileNav');
+if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});}
+var els=d.querySelectorAll('.reveal');
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e);});setTimeout(function(){els.forEach(function(e){e.classList.add('is-in');});},1500);
+} else { els.forEach(function(e){e.classList.add('is-in');}); }  var f=d.getElementById('floaters');
+  if(f){
+    var lastY=0, tucked=false;
+    var upd=function(){
+      var y=window.pageYOffset||d.documentElement.scrollTop;
+      var hide=(y<420)||(y>lastY+6&&y>520);
+      if(hide!==tucked){f.classList.toggle('is-tucked',hide);tucked=hide;}
+      lastY=y;
+    };
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+})();
+</script>
