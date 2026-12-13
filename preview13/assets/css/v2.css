@@ -7307,3 +7307,12 @@ footer .i, footer .i--20{ display:grid !important; place-items:center !important
 .form input, .form select, .form textarea{ width:100%; max-width:100%; box-sizing:border-box; }
 .form .field label, .form .field legend{ overflow-wrap:anywhere; }
 @media (max-width:760px){ .form{ grid-template-columns:minmax(0,1fr); } }
+
+/* ===== round 24: teacher-preference chips keep one line each and never spill ===== */
+@media (max-width:560px){
+  .section--form .form .seg{ display:flex; flex-wrap:wrap; gap:8px; }
+  .section--form .form .seg__opt{ flex:0 1 auto; }
+  .section--form .form .seg__opt span{ width:auto; height:auto; min-height:44px; padding:8px 14px; white-space:nowrap; line-height:1.2; }
+}
+.section--form .form .seg__opt span{ height:auto; min-height:44px; }
+@media (max-width:400px){ .section--form .form .seg{ gap:6px; } }
