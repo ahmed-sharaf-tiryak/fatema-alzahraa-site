@@ -7841,3 +7841,18 @@ html[data-theme="dark"] body.page-dark .header .brand__logo{
   html body.page-dark .header .brand__logo,
   html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
 }
+
+/* r31: the mobile "lane" that kept content clear of the floating buttons was applied to the
+   inline-start side only (56px) while the inline-end side kept the base 24px, so on every page the
+   content sat 32px further from the right edge than from the left in Arabic (and mirrored in
+   English). One symmetric padding now, logical so both directions stay equal. */
+@media (max-width:900px){
+  html body .wrap.wrap,
+  html body .band__inner.band__inner,
+  html body .footer__in.footer__in{ padding-inline:24px !important; }
+}
+/* r31b: with the content lane gone, the floating buttons sit over the footer's bottom line at the
+   end of the page on phones. Give the footer's last bar room to clear them vertically. */
+@media (max-width:900px){
+  html body .footer .footer__bottom{ padding-block-end:60px !important; }
+}
