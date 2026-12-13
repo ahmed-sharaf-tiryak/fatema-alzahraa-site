@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=53e50df5">
+<link rel="stylesheet" href="../assets/css/v2.css?v=f81132f4">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','Review '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -56,7 +56,7 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="Fatima Al-Zahraa Educational Centre">
-      <img class="brand__logo" src="../assets/img/logo-mark-white.png" alt="Fatima Al-Zahraa Educational Centre" width="142" height="84" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span><span class="brand__tag">Teaching that bears light, and upbringing that blossoms faith</span>
+      <img class="brand__logo" src="../assets/img/logo-mark-white.png" alt="Fatima Al-Zahraa Educational Centre" width="143" height="97" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span><span class="brand__tag">Teaching that bears light, and upbringing that blossoms faith</span>
     </a>
     <nav class="nav" aria-label="Main navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a></nav>
     <div class="header__end">
@@ -322,6 +322,41 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
   </div>
 </section>
 
+<section class="section ijazah" id="ijazah" aria-labelledby="ijazah-title">
+  <div class="wrap">
+    <h2 class="sr-only" id="ijazah-title">Quranic Ijāzah with an unbroken chain</h2>
+    <div class="ijazah__stage">
+      <svg class="ijazah__frame" viewBox="0 0 720 860" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="ijazah-orn" width="120" height="120" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#D39F40" stroke-opacity="0.06" stroke-width="1.25">
+              <polygon points="104.0,60.0 78.5,67.7 91.1,91.1 67.7,78.5 60.0,104.0 52.3,78.5 28.9,91.1 41.5,67.7 16.0,60.0 41.5,52.3 28.9,28.9 52.3,41.5 60.0,16.0 67.7,41.5 91.1,28.9 78.5,52.3"/>
+              <polygon points="26.0,0.0 11.1,4.6 18.4,18.4 4.6,11.1 0.0,26.0 -4.6,11.1 -18.4,18.4 -11.1,4.6 -26.0,0.0 -11.1,-4.6 -18.4,-18.4 -4.6,-11.1 -0.0,-26.0 4.6,-11.1 18.4,-18.4 11.1,-4.6" transform="translate(0,0)"/>
+              <polygon points="146.0,0.0 131.1,4.6 138.4,18.4 124.6,11.1 120.0,26.0 115.4,11.1 101.6,18.4 108.9,4.6 94.0,0.0 108.9,-4.6 101.6,-18.4 115.4,-11.1 120.0,-26.0 124.6,-11.1 138.4,-18.4 131.1,-4.6" transform="translate(0,0)"/>
+              <polygon points="26.0,120.0 11.1,124.6 18.4,138.4 4.6,131.1 0.0,146.0 -4.6,131.1 -18.4,138.4 -11.1,124.6 -26.0,120.0 -11.1,115.4 -18.4,101.6 -4.6,108.9 -0.0,94.0 4.6,108.9 18.4,101.6 11.1,115.4" transform="translate(0,0)"/>
+              <polygon points="146.0,120.0 131.1,124.6 138.4,138.4 124.6,131.1 120.0,146.0 115.4,131.1 101.6,138.4 108.9,124.6 94.0,120.0 108.9,115.4 101.6,101.6 115.4,108.9 120.0,94.0 124.6,108.9 138.4,101.6 131.1,115.4" transform="translate(0,0)"/>
+              <circle cx="60" cy="60" r="9"/>
+            </g>
+          </pattern>
+          <radialGradient id="ijazah-glow" cx="50%" cy="42%" r="58%">
+            <stop offset="0" stop-color="#1E5631" stop-opacity="0.30"/>
+            <stop offset="1" stop-color="#04211D" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="720" height="860" fill="url(#ijazah-orn)"/>
+        <rect width="720" height="860" fill="url(#ijazah-glow)"/>
+        <path class="ijazah__arch" d="M56 806 L56 690 L116 690 L116 372 C116 268 190 176 360 62 C530 176 604 268 604 372 L604 690 L664 690 L664 806 Z" fill="none"/>
+        <path class="ijazah__arch-in" d="M142 690 L142 372 C142 288 206 202 360 96 C514 202 578 288 578 372 L578 690" fill="none"/>
+      </svg>
+      <img class="ijazah__logo" src="../assets/img/logo-full-white.png" alt="Fatima Al-Zahraa Educational Centre" width="239" height="200" decoding="async">
+      <div class="ijazah__badge">
+        <span class="ijazah__badge-t">Quranic Ijāzah</span>
+        <span class="ijazah__badge-s">Unbroken chain of transmission</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section nums-t" id="numbers">
   <div class="wrap">
     <span class="sec-t__kicker nums-t__kicker"><i></i>The centre in numbers<i></i></span>
@@ -483,11 +518,28 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
 </section>
 
 <!-- TODO: sample testimonial cards. Replace with real quotes or remove before the site goes live on his domain. -->
-<section class="section quote-t" id="testimonials">
+<section class="section quote-t" id="testimonials" data-quotes="empty" data-quote-interval="6000">
   <div class="wrap">
     <div class="sec-t__head">
       <span class="sec-t__kicker"><i></i>Reviews<i></i></span>
-      <h2>What guardians <span class="gold">and students say</span></h2>
+      <h2 class="quote-t__title quote-t__title--empty">What guardians <span class="gold">and students say</span></h2>
+      <h2 class="quote-t__title quote-t__title--full">Reviews <span class="quote-t__grad">and experiences</span></h2>
+    </div>
+    <!-- Carousel is ready for the approved quotes. Each quote goes in its own slide:
+         <div class="quote-t__slide"><figure class="quote-t__card">
+           <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+           <blockquote>QUOTE</blockquote>
+           <figcaption><span class="quote-t__name">NAME</span><span class="quote-t__role">ROLE</span></figcaption>
+         </figure></div>
+         With cards in place, switch the section to data-quotes="full". -->
+    <div class="quote-t__carousel" data-quote-carousel>
+      <div class="quote-t__viewport" data-quote-viewport role="group" aria-roledescription="carousel" aria-label="Reviews from guardians and students">
+        <div class="quote-t__track" data-quote-track></div>
+      </div>
+      <button class="quote-t__toggle" type="button" data-quote-toggle aria-pressed="false" aria-label="Stop automatic rotation" title="Stop automatic rotation">
+        <span class="quote-t__toggle-ic quote-t__toggle-ic--pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></span>
+        <span class="quote-t__toggle-ic quote-t__toggle-ic--play" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg></span>
+      </button>
     </div>
     <div class="quote-t__empty">
       <svg class="quote-t__star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.6 6.1 6.6.5-5 4.3 1.5 6.5L12 16.5 6.3 20l1.5-6.5-5-4.3 6.6-.5z"/></svg>
@@ -660,3 +712,48 @@ els.forEach(function(e){io.observe(e);});setTimeout(function(){els.forEach(funct
 })();
 </script>
 <script>(function(){var b=document.querySelector(".theme-t");if(!b)return;function dark(){return document.documentElement.getAttribute("data-theme")==="dark";}var en=b.getAttribute("aria-label")==="Dark mode";function paint(){var d=dark();b.setAttribute("aria-pressed",d?"true":"false");var l=d?(en?"Light mode":"الوضع النهاري"):(en?"Dark mode":"الوضع الليلي");b.setAttribute("aria-label",l);b.setAttribute("title",l);}b.addEventListener("click",function(){var d=dark();if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("fz-theme",d?"light":"dark");}catch(e){}paint();});paint();})();</script>
+
+<script>(function(){
+  var sec=document.getElementById('testimonials'); if(!sec) return;
+  var vp=sec.querySelector('[data-quote-viewport]'), track=sec.querySelector('[data-quote-track]'), btn=sec.querySelector('[data-quote-toggle]');
+  if(!vp||!track) return;
+  var en=(document.documentElement.lang||'').indexOf('en')===0 || (btn&&btn.getAttribute('aria-label')||'').indexOf('Stop')===0;
+  var L={stop:en?'Stop automatic rotation':'إيقاف العرض التلقائي', start:en?'Start automatic rotation':'تشغيل العرض التلقائي'};
+  var interval=parseInt(sec.getAttribute('data-quote-interval')||'6000',10);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides=function(){return track.children;};
+  var idx=0, userPaused=reduce, hoverPaused=false, dragging=false;
+  function paint(){
+    if(!btn) return;
+    btn.setAttribute('aria-pressed', userPaused?'true':'false');
+    var l=userPaused?L.start:L.stop;
+    btn.setAttribute('aria-label',l); btn.setAttribute('title',l);
+  }
+  function nearest(){
+    var n=slides().length; if(!n) return 0;
+    var mid=vp.getBoundingClientRect();
+    mid=mid.left+mid.width/2; var best=0, dist=1e9;
+    for(var i=0;i<n;i++){var r=slides()[i].getBoundingClientRect();var c=r.left+r.width/2;var d=Math.abs(c-mid);if(d<dist){dist=d;best=i;}}
+    return best;
+  }
+  function go(i){
+    var n=slides().length; if(!n) return;
+    idx=((i%n)+n)%n;
+    slides()[idx].scrollIntoView({behavior:reduce?'auto':'smooth', inline:'center', block:'nearest'});
+  }
+  if(btn) btn.addEventListener('click', function(){ userPaused=!userPaused; paint(); });
+  vp.addEventListener('mouseenter', function(){ hoverPaused=true; });
+  vp.addEventListener('mouseleave', function(){ hoverPaused=false; });
+  vp.addEventListener('focusin', function(){ hoverPaused=true; });
+  vp.addEventListener('focusout', function(){ hoverPaused=false; });
+  vp.addEventListener('pointerdown', function(){ dragging=true; vp.classList.add('is-dragging'); });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(e){ vp.addEventListener(e, function(){ dragging=false; vp.classList.remove('is-dragging'); }); });
+  var st=null;
+  vp.addEventListener('scroll', function(){ clearTimeout(st); st=setTimeout(function(){ idx=nearest(); }, 120); }, {passive:true});
+  setInterval(function(){
+    if(userPaused||hoverPaused||dragging||document.hidden) return;
+    if(slides().length<2) return;
+    go(idx+1);
+  }, interval);
+  paint();
+})();</script>
