@@ -7702,3 +7702,8 @@ html[data-theme="dark"] body main .section.ijazah{ background:#04211D !important
   .ijazah__badge-t{ font-size:12.5px; }
   .ijazah__badge-s{ font-size:10.5px; }
 }
+
+/* 31: no approved quotes yet - the testimonials section stays out of the page entirely
+   (display:none on the section itself) until real texts arrive and data-quotes becomes "full" */
+#testimonials[data-quotes="empty"],
+html body main .section#testimonials[data-quotes="empty"]{ display:none !important; }
