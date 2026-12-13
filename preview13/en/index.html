@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=c9fad970">
+<link rel="stylesheet" href="../assets/css/v2.css?v=35861e05">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','Review '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -90,6 +90,7 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
           <a class="btn btn--gold" href="register.html">Book a free trial</a>
           <a class="btn btn--ghost-light" href="programs.html">See the programs</a>
         </div>
+        <p class="hero-t__note">The trial lesson is free with no commitment, and we arrange it with you on WhatsApp.</p>
       </div>
       <ul class="hero-t__feats">
         <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>One-to-one online</b><span>One student and one teacher</span></li>
@@ -379,10 +380,10 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
       <h2>From enrolling to your <span class="gold">first recitation</span></h2>
       <p>Four steps, and the first lesson is free before any commitment.</p>
     </div>
-    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">1</div><h3 class="step__title">Create an account</h3><p class="step__text">Your details and your child's in one minute.</p></div><div class="step"><div class="step__num">2</div><h3 class="step__title">Choose the teacher</h3><p class="step__text">We suggest a teacher that fits the level and the time.</p></div><div class="step"><div class="step__num">3</div><h3 class="step__title">Book a lesson</h3><p class="step__text">You pick a time from the available slots.</p></div><div class="step"><div class="step__num">4</div><h3 class="step__title">Start memorising</h3><p class="step__text">A free trial lesson, then a clear plan.</p></div></div>
+    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">1</div><h3 class="step__title">Send a trial lesson request</h3><p class="step__text">From the form or WhatsApp, with no commitment.</p></div><div class="step"><div class="step__num">2</div><h3 class="step__title">We message you on WhatsApp</h3><p class="step__text">We settle a time that suits you.</p></div><div class="step"><div class="step__num">3</div><h3 class="step__title">The trial lesson</h3><p class="step__text">With the teacher: we see your level and set the starting point.</p></div><div class="step"><div class="step__num">4</div><h3 class="step__title">Choose the program and the package</h3><p class="step__text">After the lesson, knowing where you stand.</p></div></div>
   </div>
     <div class="how-cta">
-      <a class="btn btn--primary" href="register.html">Create your account</a>
+      <a class="btn btn--primary" href="register.html">Send a trial lesson request</a>
       <span class="how-cta__alt">Already have an account? <a href="https://fatema-alzahraa.onrender.com/login">Log in</a></span>
     </div>
 </section>

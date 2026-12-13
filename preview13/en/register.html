@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=c9fad970">
+<link rel="stylesheet" href="../assets/css/v2.css?v=35861e05">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 </head>
 <body>
@@ -64,6 +64,13 @@
           <a class="btn btn--primary btn--block" href="https://wa.me/201122920352" target="_blank" rel="noopener">Message us on WhatsApp</a>
         </div>
         <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field field--full" data-field="who">
+          <label id="fWhoLbl">Who is the lesson for? <span class="req">*</span></label>
+          <div class="seg" role="radiogroup" aria-labelledby="fWhoLbl">
+            <label class="seg__opt"><input type="radio" name="lesson_for" value="child" checked><span>A child</span></label>
+            <label class="seg__opt"><input type="radio" name="lesson_for" value="self"><span>Myself</span></label>
+          </div>
+        </div>
         <div class="field"><label for="fName">Guardian name <span class="req">*</span></label>
           <input id="fName" name="name" type="text" autocomplete="name" placeholder="Full name" required><span class="field__err" data-err="fName"></span></div>
         <div class="field"><label for="fPhone">Mobile (WhatsApp) <span class="req">*</span></label>
@@ -217,6 +224,22 @@
   var cs=document.getElementById('fCountry'), cw=document.getElementById('fCountryOtherWrap');
   if(cs&&cw){cs.addEventListener('change',function(){cw.hidden=cs.value!=='__other';});}
 
+  /* who the lesson is for: a child, or the visitor themselves. In "self" the name field is the
+     student's own name, the separate student-name field goes away, and the payload sends the
+     same name for name and child_name so the platform record stays complete. */
+  var nameLbl=form.querySelector('label[for="fName"]'), nameLblOrig=nameLbl?nameLbl.innerHTML:'';
+  var childInput=document.getElementById('fChild');
+  var childField=childInput?childInput.closest('.field'):null;
+  function lessonFor(){ var r=form.querySelector('input[name="lesson_for"]:checked'); return r?r.value:'child'; }
+  function paintWho(){
+    var self=lessonFor()==='self';
+    if(nameLbl) nameLbl.innerHTML=self?'Your name <span class="req">*</span>':nameLblOrig;
+    if(childField) childField.hidden=self;
+    if(self&&childInput) childInput.value='';
+  }
+  [].forEach.call(form.querySelectorAll('input[name="lesson_for"]'),function(r){ r.addEventListener('change',paintWho); });
+  paintWho();
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!API){ if(unavailable) unavailable.hidden=false; return; }
@@ -237,7 +260,7 @@
     if(bad){var f=form.querySelector('.has-error input,.has-error select'); if(f) f.focus(); return;}
 
     var raw={
-      name:cut(name,80), phone:phone, child_name:cut(v('child_name'),80)||null, child_age:null,
+      name:cut(name,80), phone:phone, child_name:(lessonFor()==='self'?(cut(name,80)||null):(cut(v('child_name'),80)||null)), child_age:null,
       student_age:age, country:cut(country==='__other'?other:country,80), teacher_preference:teacher,
       program:cut(v('program'),120)||null, notes:cut(v('notes'),1500)||null, locale:'en', source:'site-register-en'
     };
