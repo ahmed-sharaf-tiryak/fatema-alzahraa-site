@@ -7318,8 +7318,7 @@ footer .i, footer .i--20{ display:grid !important; place-items:center !important
 @media (max-width:400px){ .section--form .form .seg{ gap:6px; } }
 
 /* ===== round 25: dark theme (dark green + charcoal, gold accents) ===== */
-html[data-theme="dark"] .section--form .form .seg__opt span{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] .section--form .form input, .section--form .form select, .section--form .form textarea{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
+html[data-theme="dark"] .section--form .form .seg__opt span{ background-color:#0A1F1B !important; color:#E7EFEB !important; }html[data-theme="dark"] .section--form .form input, html[data-theme="dark"] .section--form .form select, html[data-theme="dark"] .section--form .form textarea{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] .section--form .reg-aside{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] .section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] body{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
@@ -7329,20 +7328,16 @@ html[data-theme="dark"] body.home #faq .faq details{ background-color:#0A1F1B !i
 html[data-theme="dark"] body.home #trial .form-card{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] body.home .prog-t .pcard-t{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] body.home .step{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] body.home .step__num{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark .plan:not(.plan--featured), .plan:not(.plan--featured){ background-color:#0A1F1B !important; color:#E7EFEB !important; }
+html[data-theme="dark"] body.home .step__num{ background-color:#0A1F1B !important; color:#E7EFEB !important; }html[data-theme="dark"] body.page-dark .plan:not(.plan--featured), html[data-theme="dark"] .plan:not(.plan--featured){ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] body.page-dark main.bands > .section--plain{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] body.page-dark main.bands > .section--plain .note{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark main.bands > .section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] html body main .section, html body main .section.section--plain, html body main .section.tutor, html body #audience{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
+html[data-theme="dark"] body.page-dark main.bands > .section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }html[data-theme="dark"] html body main .section, html[data-theme="dark"] html body main .section.section--plain, html[data-theme="dark"] html body main .section.tutor, html[data-theme="dark"] html body #audience{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] html body main .section.section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] html body main .section.section--tint, body.page-dark main.bands > .section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] html, body{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
+html[data-theme="dark"] html body main .section.section--tint, body.page-dark main.bands > .section--tint{ background-color:#0A1F1B !important; color:#E7EFEB !important; }html[data-theme="dark"] html, html[data-theme="dark"] body{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] main > .section{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] main > .section--form{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] main > .section:nth-of-type(even){ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] main > .section:nth-of-type(odd){ background-color:#0A1F1B !important; color:#E7EFEB !important; }
-html[data-theme="dark"] main, .section, .section--plain, .section--tint, .section:has(.card), #audience{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
+html[data-theme="dark"] main > .section:nth-of-type(odd){ background-color:#0A1F1B !important; color:#E7EFEB !important; }html[data-theme="dark"] main, html[data-theme="dark"] .section, html[data-theme="dark"] .section--plain, html[data-theme="dark"] .section--tint, html[data-theme="dark"] .section:has(.card), html[data-theme="dark"] #audience{ background-color:#0A1F1B !important; color:#E7EFEB !important; }
 html[data-theme="dark"] #audience .card__medal{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] #builder .field input{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] #statsGrid .card--soon{ background-color:#0F2A24 !important; }
@@ -7350,15 +7345,12 @@ html[data-theme="dark"] .btn--secondary:hover{ background-color:#0F2A24 !importa
 html[data-theme="dark"] .builder{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .builder__opt{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .burger{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .card{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .card, .quote, .plan{ background-color:#0F2A24 !important; }
+html[data-theme="dark"] .card{ background-color:#0F2A24 !important; }html[data-theme="dark"] .card, html[data-theme="dark"] .quote, html[data-theme="dark"] .plan{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .card__medal{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .chcard__ic{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .faq details[open]{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .fieldgroup{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .form .field input, .form .field select, .form .field textarea{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .form .field select option{ background-color:#0F2A24 !important; }
-html[data-theme="dark"] .form input, .form select, .form textarea{ background-color:#0F2A24 !important; }
+html[data-theme="dark"] .fieldgroup{ background-color:#0F2A24 !important; }html[data-theme="dark"] .form .field input, html[data-theme="dark"] .form .field select, html[data-theme="dark"] .form .field textarea{ background-color:#0F2A24 !important; }
+html[data-theme="dark"] .form .field select option{ background-color:#0F2A24 !important; }html[data-theme="dark"] .form input, html[data-theme="dark"] .form select, html[data-theme="dark"] .form textarea{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .form-card{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .form__unavailable{ background-color:#0F2A24 !important; }
 html[data-theme="dark"] .form__wait{ background-color:#0F2A24 !important; }
@@ -7392,19 +7384,14 @@ html[data-theme="dark"] .trust__item{ color:#A9D3BC !important; }
 html[data-theme="dark"] body.page-dark main.bands > .section--tint .section__head h2, body.page-dark main.bands > .section--plain h2:not(.card__title), body.page-dark main.bands > .section--plain h3:not(.card__title):not(.plan__name){ color:#E7EFEB !important; }
 html[data-theme="dark"] body.page-dark main.bands > .section--plain .social a{ color:#A9D3BC !important; }
 html[data-theme="dark"] body.page-dark main.bands > .section--plain .social a:hover{ color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark main.bands > .section--plain > .wrap > p > .link-gold{ color:#A9D3BC !important; }
-html[data-theme="dark"] .form .field label, .form .field legend{ color:#E7EFEB !important; }
-html[data-theme="dark"] .form .field input, .form .field select, .form .field textarea{ color:#E7EFEB !important; }
-html[data-theme="dark"] .form .field input::placeholder, .form .field textarea::placeholder{ color:rgba(231,239,235,.42) !important; }
+html[data-theme="dark"] body.page-dark main.bands > .section--plain > .wrap > p > .link-gold{ color:#A9D3BC !important; }html[data-theme="dark"] .form .field label, html[data-theme="dark"] .form .field legend{ color:#E7EFEB !important; }html[data-theme="dark"] .form .field input, html[data-theme="dark"] .form .field select, html[data-theme="dark"] .form .field textarea{ color:#E7EFEB !important; }html[data-theme="dark"] .form .field input::placeholder, html[data-theme="dark"] .form .field textarea::placeholder{ color:rgba(231,239,235,.42) !important; }
 html[data-theme="dark"] .form .field select option{ color:#E7EFEB !important; }
-html[data-theme="dark"] .fieldgroup__t{ color:#A9D3BC !important; }
-html[data-theme="dark"] .section--form .form .field label, .section--form .form .field legend{ color:#E7EFEB !important; }
+html[data-theme="dark"] .fieldgroup__t{ color:#A9D3BC !important; }html[data-theme="dark"] .section--form .form .field label, html[data-theme="dark"] .section--form .form .field legend{ color:#E7EFEB !important; }
 html[data-theme="dark"] .section--form .form .seg__opt span{ color:#E7EFEB !important; }
 html[data-theme="dark"] .trust-row .trust__item{ color:#E7EFEB !important; }
 html[data-theme="dark"] .prose h2{ color:#E7EFEB !important; }
 html[data-theme="dark"] .pcard__ico{ color:#A9D3BC !important; }
-html[data-theme="dark"] .pcard__title{ color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark main.bands > .section--plain .pcard__title, body.page-dark main.bands > .section--tint .pcard__title, .pcard__title{ color:#E7EFEB !important; }
+html[data-theme="dark"] .pcard__title{ color:#E7EFEB !important; }html[data-theme="dark"] body.page-dark main.bands > .section--plain .pcard__title, body.page-dark main.bands > .section--tint .pcard__title, html[data-theme="dark"] .pcard__title{ color:#E7EFEB !important; }
 html[data-theme="dark"] .plan--featured .plan__badge{ color:#E7EFEB !important; }
 html[data-theme="dark"] .plan--featured .btn{ color:#E7EFEB !important; }
 html[data-theme="dark"] .plan--featured .btn:hover{ color:#E7EFEB !important; }
@@ -7414,20 +7401,15 @@ html[data-theme="dark"] .acard__badge{ color:#04211D !important; }
 html[data-theme="dark"] .pcard__cta--ghost{ color:#A9D3BC !important; }
 html[data-theme="dark"] .pcard__cta--ghost span{ color:#A9D3BC !important; }
 html[data-theme="dark"] .btn--ghost{ color:#E7EFEB !important; }
-html[data-theme="dark"] .btn--ghost:hover{ color:#E7EFEB !important; }
-html[data-theme="dark"] .band .btn--primary, .band .btn--gold{ color:#04211D !important; }
+html[data-theme="dark"] .btn--ghost:hover{ color:#E7EFEB !important; }html[data-theme="dark"] .band .btn--primary, html[data-theme="dark"] .band .btn--gold{ color:#04211D !important; }
 html[data-theme="dark"] .band .btn--primary:hover{ color:#04211D !important; }
 html[data-theme="dark"] body.page-dark .nav a{ color:#E7EFEB !important; }
 html[data-theme="dark"] body.page-dark .nav a:hover, body.page-dark .nav a[aria-current="page"]{ color:#A9D3BC !important; }
 html[data-theme="dark"] body.page-dark .header .lang{ color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark .burger{ color:#E7EFEB !important; }
-html[data-theme="dark"] body.page-dark .brand__name, .header .brand__name{ color:#E7EFEB !important; }
+html[data-theme="dark"] body.page-dark .burger{ color:#E7EFEB !important; }html[data-theme="dark"] body.page-dark .brand__name, html[data-theme="dark"] .header .brand__name{ color:#E7EFEB !important; }
 html[data-theme="dark"] .section__head h2{ color:#E7EFEB !important; }
-html[data-theme="dark"] .section__head h2 .h2b{ color:#A9D3BC !important; }
-html[data-theme="dark"] .plan--featured .plan__badge, .plan--featured .plan__badge *{ color:#04211D !important; }
-html[data-theme="dark"] .plan--featured .btn, .plan--featured .btn *{ color:#04211D !important; }
-html[data-theme="dark"] .plan__trial{ color:#A9D3BC !important; }
-html[data-theme="dark"] .idx__link:hover, .idx__link:focus-visible{ color:#E7EFEB !important; }
+html[data-theme="dark"] .section__head h2 .h2b{ color:#A9D3BC !important; }html[data-theme="dark"] .plan--featured .plan__badge, html[data-theme="dark"] .plan--featured .plan__badge *{ color:#04211D !important; }html[data-theme="dark"] .plan--featured .btn, html[data-theme="dark"] .plan--featured .btn *{ color:#04211D !important; }
+html[data-theme="dark"] .plan__trial{ color:#A9D3BC !important; }html[data-theme="dark"] .idx__link:hover, html[data-theme="dark"] .idx__link:focus-visible{ color:#E7EFEB !important; }
 html[data-theme="dark"] .form__unavailable-t{ color:#E7EFEB !important; }
 html[data-theme="dark"] .sec-t__head h2{ color:#E7EFEB !important; }
 html[data-theme="dark"] .pcard-t__title{ color:#E7EFEB !important; }
@@ -7438,8 +7420,7 @@ html[data-theme="dark"] .pkg-t__price b{ color:#E7EFEB !important; }
 html[data-theme="dark"] .pkg-t__feats svg{ color:#A9D3BC !important; }
 html[data-theme="dark"] #pricing .pkg-t__card.is-featured .btn{ color:#04211D !important; }
 html[data-theme="dark"] .quote-t__card blockquote{ color:#E7EFEB !important; }
-html[data-theme="dark"] .btn--gold{ color:#04211D !important; }
-html[data-theme="dark"] .header .header__end .btn--primary, .header .header__end .btn--primary:hover{ color:#04211D !important; }
+html[data-theme="dark"] .btn--gold{ color:#04211D !important; }html[data-theme="dark"] .header .header__end .btn--primary, html[data-theme="dark"] .header .header__end .btn--primary:hover{ color:#04211D !important; }
 html[data-theme="dark"] html body.page-dark .header .header__end .btn--primary{ color:#04211D !important; }
 html[data-theme="dark"] .hero-t__hadith{ color:#E7EFEB !important; }
 html[data-theme="dark"] .hero-t__src{ color:rgba(231,239,235,.55) !important; }
@@ -7454,8 +7435,7 @@ html[data-theme="dark"] .tsplit__link{ color:#A9D3BC !important; }
 html[data-theme="dark"] body.home .prog-t .pcard-t__title{ color:#E7EFEB !important; }
 html[data-theme="dark"] body.home .prog-t .pcard-t__text{ color:rgba(231,239,235,.72) !important; }
 html[data-theme="dark"] .how-cta__alt{ color:rgba(231,239,235,.7) !important; }
-html[data-theme="dark"] .how-cta__alt a{ color:#A9D3BC !important; }
-html[data-theme="dark"] body.home #how .sec-t__head h2, body.home #faq .sec-t__head h2, body.home #articles .sec-t__head h2{ color:#E7EFEB !important; }
+html[data-theme="dark"] .how-cta__alt a{ color:#A9D3BC !important; }html[data-theme="dark"] body.home #how .sec-t__head h2, html[data-theme="dark"] body.home #faq .sec-t__head h2, html[data-theme="dark"] body.home #articles .sec-t__head h2{ color:#E7EFEB !important; }
 html[data-theme="dark"] body.home .pkg-t__card.is-featured .btn{ color:#E7EFEB !important; }
 html[data-theme="dark"] .quote-t__empty p{ color:#E7EFEB !important; }
 html[data-theme="dark"] .quote-t__empty span.quote-t__note{ color:rgba(231,239,235,.55) !important; }
@@ -7591,18 +7571,8 @@ html[data-theme="dark"] .header .header__login{ color:#F7F3E8 !important; border
   .header .brand__name--short{ font-size:10px !important; }
   .header .theme-t{ width:28px !important; height:28px !important; }
   .header .theme-t svg{ width:14px !important; height:14px !important; }
-}
-
-/* 26: dark-mode contrast pass - gold fills take dark ink, muted copy lifts, cream panels go dark */
-html[data-theme="dark"] :is(.btn--primary,.btn--gold,.header__pill,.plan__badge,.pkg-t__badge,.acard__badge,.skip){ color:#04211D !important; }
-html[data-theme="dark"] .skip{ background:#D39F40 !important; }
-html[data-theme="dark"] :is(.faq__all,.art__all,.btn--ghost){ color:#E7EFEB !important; }
-html[data-theme="dark"] :is(p,li,dd,.answer,.hint,.form__note,em,.plan__dur,.plan__cur,.step__text,.card__text,.pcard__text,.pkg-t__desc,.idx__lead,.idx__desc,.lead,.sheet__row span){ color:#B7CCC3 !important; }
-html[data-theme="dark"] :is(.idx__meta,.muted,.form__hint){ color:#A9D3BC !important; }
-html[data-theme="dark"] :is(h1,h2,h3,h4,h5,summary,.card__title,.step__title,.sheet__top span,.record__text h2){ color:#E7EFEB !important; }
-html[data-theme="dark"] :is(b,strong){ color:#E7EFEB !important; }
-html[data-theme="dark"] :is(.sec-t__kicker,.form__alt-link,.tcard__chip,.idx__link,.link-gold,.pkg-t__lessons,.pkg-t__price span,.kicker){ color:#D9B25E !important; }
-html[data-theme="dark"] :is(.stat__num,.sheet__badge){ color:#D39F40 !important; }
+}html[data-theme="dark"] :is(.btn--primary, html[data-theme="dark"] .btn--gold, html[data-theme="dark"] .header__pill, html[data-theme="dark"] .plan__badge, html[data-theme="dark"] .pkg-t__badge, html[data-theme="dark"] .acard__badge, html[data-theme="dark"] .skip){ color:#04211D !important; }
+html[data-theme="dark"] .skip{ background:#D39F40 !important; }html[data-theme="dark"] :is(.faq__all, html[data-theme="dark"] .art__all, html[data-theme="dark"] .btn--ghost){ color:#E7EFEB !important; }html[data-theme="dark"] :is(p, html[data-theme="dark"] li, html[data-theme="dark"] dd, html[data-theme="dark"] .answer, html[data-theme="dark"] .hint, html[data-theme="dark"] .form__note, html[data-theme="dark"] em, html[data-theme="dark"] .plan__dur, html[data-theme="dark"] .plan__cur, html[data-theme="dark"] .step__text, html[data-theme="dark"] .card__text, html[data-theme="dark"] .pcard__text, html[data-theme="dark"] .pkg-t__desc, html[data-theme="dark"] .idx__lead, html[data-theme="dark"] .idx__desc, html[data-theme="dark"] .lead, html[data-theme="dark"] .sheet__row span){ color:#B7CCC3 !important; }html[data-theme="dark"] :is(.idx__meta, html[data-theme="dark"] .muted, html[data-theme="dark"] .form__hint){ color:#A9D3BC !important; }html[data-theme="dark"] :is(h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4, html[data-theme="dark"] h5, html[data-theme="dark"] summary, html[data-theme="dark"] .card__title, html[data-theme="dark"] .step__title, html[data-theme="dark"] .sheet__top span, html[data-theme="dark"] .record__text h2){ color:#E7EFEB !important; }html[data-theme="dark"] :is(b, html[data-theme="dark"] strong){ color:#E7EFEB !important; }html[data-theme="dark"] :is(.sec-t__kicker, html[data-theme="dark"] .form__alt-link, html[data-theme="dark"] .tcard__chip, html[data-theme="dark"] .idx__link, html[data-theme="dark"] .link-gold, html[data-theme="dark"] .pkg-t__lessons, html[data-theme="dark"] .pkg-t__price span, html[data-theme="dark"] .kicker){ color:#D9B25E !important; }html[data-theme="dark"] :is(.stat__num, html[data-theme="dark"] .sheet__badge){ color:#D39F40 !important; }
 html[data-theme="dark"] details{ background:#0F2A24 !important; border-color:rgba(211,159,64,.18) !important; }
 html[data-theme="dark"] details[open]{ background:#12332B !important; }
 
@@ -7619,12 +7589,7 @@ html[data-theme="dark"] details[open]{ background:#12332B !important; }
   .header .burger{ display:inline-flex !important; flex:0 0 auto !important; }
   .header .header__end{ gap:7px !important; }
   .header .header__in{ justify-content:space-between !important; }
-}
-
-/* 28: header logo - height only, width follows the artwork, nothing boxed or cropped */
-.header .brand__logo,
-html[data-theme="dark"] .header .brand__logo,
-html body.page-dark .header .brand__logo{
+}html[data-theme="dark"] .header .brand__logo, html[data-theme="dark"] .header .brand__logo, html body.page-dark .header .brand__logo{
   height:44px !important;
   width:auto !important;
   max-width:none !important;
@@ -7637,8 +7602,8 @@ html body.page-dark .header .brand__logo{
   box-sizing:content-box !important;
   object-fit:contain !important;
 }
-@media (max-width:900px){ .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:36px !important; } }
-@media (max-width:420px){ .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:30px !important; } }
+@media (max-width:900px){html[data-theme="dark"] .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:36px !important; } }
+@media (max-width:420px){html[data-theme="dark"] .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:30px !important; } }
 
 
 /* 29: testimonials carousel - card, section skin and motion measured from Tiryak */
@@ -7731,9 +7696,7 @@ html:not([data-theme="dark"]) body main{ background:#ffffff !important; }
 /* r27: the numbers band is a dark band in the light theme too - the white ground rule above
    was flattening it, which is what made its captions unreadable. Restore it, then darken the
    small gold labels that sit on white so they clear 4.5:1. Large gold headings are untouched. */
-html:not([data-theme="dark"]) body.home .section.nums-t{ background:#04211D !important; }
-html:not([data-theme="dark"]) :is(.sec-t__kicker,.eyebrow,.link-gold,.idx__link,.form__alt-link,.chcard__go,.pkg-t__lessons,.tcard__chip,.req,.pcard__cta--ghost,.quote-t__note,.pcard-t__chip,.mnav__login){ color:#8F6416 !important; }
-html:not([data-theme="dark"]) :is(.nums-t,.band,.ijazah,.hero-t__arch,.footer,.pkg-t__card.is-featured,.plan--featured,.pcard-t__media) :is(.sec-t__kicker,.eyebrow,.link-gold,.req,.chcard__go){ color:#D39F40 !important; }
+html:not([data-theme="dark"]) body.home .section.nums-t{ background:#04211D !important; }html:not([data-theme="dark"]) :is(.sec-t__kicker, html[data-theme="dark"] .eyebrow, html[data-theme="dark"] .link-gold, html[data-theme="dark"] .idx__link, html[data-theme="dark"] .form__alt-link, html[data-theme="dark"] .chcard__go, html[data-theme="dark"] .pkg-t__lessons, html[data-theme="dark"] .tcard__chip, html[data-theme="dark"] .req, html[data-theme="dark"] .pcard__cta--ghost, html[data-theme="dark"] .quote-t__note, html[data-theme="dark"] .pcard-t__chip, html[data-theme="dark"] .mnav__login){ color:#8F6416 !important; }html:not([data-theme="dark"]) :is(.nums-t, html[data-theme="dark"] .band, html[data-theme="dark"] .ijazah, html[data-theme="dark"] .hero-t__arch, html[data-theme="dark"] .footer, html[data-theme="dark"] .pkg-t__card.is-featured, html[data-theme="dark"] .plan--featured, html[data-theme="dark"] .pcard-t__media) :is(.sec-t__kicker, html[data-theme="dark"] .eyebrow, html[data-theme="dark"] .link-gold, html[data-theme="dark"] .req, html[data-theme="dark"] .chcard__go){ color:#D39F40 !important; }
 
 /* r27b: the mobile nav panel is a dark surface in both themes, so its login link keeps the
    gold it had - darkening it there would have dropped it to 3.2:1 on #04211D. */
@@ -7760,15 +7723,7 @@ html:not([data-theme="dark"]) .tcard--empty .tcard__name{ color:#04211D !importa
    untouched), with the gold outline drawn on top as before. The arabesque field and the glow are
    clipped to the same silhouette so they read on the green, not as a haze on the cream. */
 html:not([data-theme="dark"]) body main .section.ijazah{ background:#F7F3E8 !important; }
-html:not([data-theme="dark"]) .ijazah__badge{ background:#04211D; border-color:rgba(211,159,64,.9); -webkit-backdrop-filter:none; backdrop-filter:none; }
-
-/* r29b: header mark. The previous 143x97 file was a crop of the lockup: it cut the arch's legs at
-   the name band and touched its own canvas on three sides, which is what read as a cropped logo.
-   The mark now comes from the same lockup artwork, closed at the feet with the band's own base
-   line (same stroke weight), with clear margin around it. Sizing stays height-only, width follows
-   the artwork, nothing is clipped, and the wordmark keeps its gap. */
-html body .header .brand__logo,
-html[data-theme="dark"] body .header .brand__logo{
+html:not([data-theme="dark"]) .ijazah__badge{ background:#04211D; border-color:rgba(211,159,64,.9); -webkit-backdrop-filter:none; backdrop-filter:none; }html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{
   height:44px !important;
   width:auto !important;
   max-width:none !important;
@@ -7784,8 +7739,8 @@ html[data-theme="dark"] body .header .brand__logo{
   box-shadow:none !important;
   box-sizing:content-box !important;
 }
-@media (max-width:900px){ html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:36px !important; } }
-@media (max-width:420px){ html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:30px !important; } }
+@media (max-width:900px){html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:36px !important; } }
+@media (max-width:420px){html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:30px !important; } }
 html body .header .brand{ gap:0 12px !important; }
 @media (max-width:900px){ html body .header .brand{ gap:0 10px !important; } }
 html body .header{ overflow:visible !important; }
@@ -7803,17 +7758,7 @@ html[data-theme="dark"] body.page-dark .header .brand__logo{
   padding:0 !important; box-shadow:none !important; box-sizing:content-box !important;
 }
 @media (max-width:900px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:36px !important; } }
-@media (max-width:420px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:30px !important; } }
-
-/* r30: the header and the ijazah band now carry the centre's own logo file, exactly as it is in the
-   Drive folder (arch, «مركز» inside, «فاطمة الزهراء» in the base bar) - one asset, logo-white.png,
-   for both, so the two can never disagree. Height only, width follows the art (1.1959). On phones
-   the name text is hidden, so the logo gets 40px inside the 60px bar instead of 30 - small enough
-   to fit, big enough not to read as a smudge. */
-html body .header .brand__logo,
-html[data-theme="dark"] body .header .brand__logo,
-html body.page-dark .header .brand__logo,
-html[data-theme="dark"] body.page-dark .header .brand__logo{
+@media (max-width:420px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:30px !important; } }html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo, html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{
   height:44px !important;
   width:auto !important;
   max-width:none !important;
@@ -7829,17 +7774,9 @@ html[data-theme="dark"] body.page-dark .header .brand__logo{
   box-shadow:none !important;
   box-sizing:content-box !important;
 }
-@media (max-width:900px){
-  html body .header .brand__logo,
-  html[data-theme="dark"] body .header .brand__logo,
-  html body.page-dark .header .brand__logo,
-  html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
+@media (max-width:900px){html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo, html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
 }
-@media (max-width:420px){
-  html body .header .brand__logo,
-  html[data-theme="dark"] body .header .brand__logo,
-  html body.page-dark .header .brand__logo,
-  html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
+@media (max-width:420px){html[data-theme="dark"] html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo, html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
 }
 
 /* r31: the mobile "lane" that kept content clear of the floating buttons was applied to the
@@ -7856,3 +7793,178 @@ html[data-theme="dark"] body.page-dark .header .brand__logo{
 @media (max-width:900px){
   html body .footer .footer__bottom{ padding-block-end:60px !important; }
 }
+
+/* r32: the ijazah band on phones. The arch was a 720x860 mihrab with the logo pinned at 26% from the
+   top and the badge parked in a corner, so a big empty green field sat under the logo and the badge
+   hung off the arch's edge. The frame is redrawn shorter (720x620: same mihrab silhouette, same
+   stepped feet, shallower body), the logo is centred in the arch, and the badge sits centred under
+   it. Cream band, green arch and the real logo file are untouched. */
+.ijazah__stage{ aspect-ratio:720/620 !important; }
+.ijazah__logo{
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:38% !important;
+  max-width:260px !important;
+  inset-inline:0 !important;
+  margin-inline:auto !important;
+}
+.ijazah__badge{
+  top:auto !important;
+  bottom:16% !important;
+  right:auto !important;
+  left:auto !important;
+  inset-inline:0 !important;
+  margin-inline:auto !important;
+  width:max-content !important;
+  max-width:78% !important;
+}
+@media (min-width:901px){
+  .ijazah__logo{ width:34% !important; max-width:250px !important; }
+  .ijazah__badge{ bottom:15% !important; }
+}
+@media (max-width:900px){
+  html body main .section.ijazah{ padding-block:24px 28px !important; }
+  .ijazah__logo{ width:40% !important; max-width:180px !important; }
+  .ijazah__badge{ bottom:15% !important; }
+}
+/* r32b: keep a clear gap between the logo and the badge in both breakpoints. */
+.ijazah__logo{ top:46% !important; }
+@media (min-width:901px){ .ijazah__badge{ bottom:20% !important; } }
+@media (max-width:900px){ .ijazah__badge{ bottom:10% !important; } }
+
+/* r32: one palette, one role per shade. Dark green #04211D = ink, headings and dark sections;
+   cream #F7F3E8 = the ijazah band ground; gold #D39F40 = borders, rules and details (and text only
+   on dark surfaces); white = page and cards. Gold text on a light surface uses a deeper shade of the
+   same gold so it still clears 7:1. */
+html:not([data-theme="dark"]){
+  --ink:#04211D;
+  --ink-soft:#2B3A35;
+  --gold-text:#6B4A0D;
+}
+/* the two light plan cards carry light-theme ink again (the dark-theme rule that painted them dark
+   was leaking into the light theme until this round) */
+html:not([data-theme="dark"]) .plan:not(.plan--featured) :is(.plan__name,.plan__amt){ color:#04211D !important; }
+html:not([data-theme="dark"]) .plan:not([class*="featured"]) :is(.plan__dur,.plan__cur,.plan__features li){ color:#2B3A35 !important; }
+/* the chapter cards keep white text, but over a green scrim so the photo can never decide it */
+.chcard::after{ content:""; position:absolute; inset:auto 0 0 0; height:64%;
+  background:linear-gradient(to top, rgba(4,33,29,.92) 12%, rgba(4,33,29,.55) 55%, rgba(4,33,29,0) 100%);
+  z-index:1; pointer-events:none; }
+.chcard__ic,.chcard__t,.chcard__go{ z-index:2; }
+/* prices and step numbers never get letter-spacing - it splits the Arabic zero */
+.plan__amt,.idx__num,.stat__num,.numt b,.plan__cur{ letter-spacing:0 !important; }
+/* the step number sits inside its card, never on the edge */
+.idx__num{ inset-inline-end:14px !important; }
+/* form: one light surface, one border, one 16px chevron, one height */
+.form :is(input,select,textarea){
+  background-color:#FFFFFF !important;
+  border:1px solid #9AA8A4 !important;
+  border-radius:12px !important;
+  color:#04211D !important;
+  min-height:52px;
+}
+.form select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2304211D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:left 16px center !important;
+  padding-inline-start:44px !important;
+  padding-inline-end:16px !important;
+}
+.form textarea{ min-height:120px; }
+.form .field__req{ display:block; font-size:12.5px; color:#6B4A0D; margin-top:2px; }
+
+/* r32c: the last invisible headings (program rows), gold text on light, muted inks that were
+   see-through, and the hero chips. */
+html:not([data-theme="dark"]) :is(.idx__head h2,.idx__name,.idx__lead,.idx__desc){ color:#04211D !important; }
+html:not([data-theme="dark"]) :is(.idx__desc,.idx__lead){ color:#2B3A35 !important; }
+html:not([data-theme="dark"]) .h2b{ color:#1E5631 !important; -webkit-text-fill-color:#1E5631 !important; }
+html:not([data-theme="dark"]) :is(.sec-t__kicker,.eyebrow,.eyebrow--pill,.link-gold,.idx__link,
+  .chcard__go,.tcard__chip,.req,.pcard__cta--ghost,.pcard-t__chip,.field__opt,.hero-t__src,
+  .tcard__tile span){ color:#6B4A0D !important; }
+html:not([data-theme="dark"]) .gold{ color:#8F6416 !important; -webkit-text-fill-color:#8F6416 !important; }
+html:not([data-theme="dark"]) :is(.hero-t__src,.tcard__tile span,.field__opt){ color:#2B3A35 !important; }
+/* hero chips: solid enough behind the text that the photo never decides the ratio */
+.hero-t__feats li{ background:rgba(4,33,29,.78) !important; }
+.hero-t__feats li{ color:#FDFFFF !important; }
+.hero-t__feats b{ color:#FDFFFF !important; }
+/* steps: columns on desktop instead of one card under another */
+@media (min-width:901px){
+  .steps{ display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:20px !important; align-items:stretch; }
+  .steps .step{ width:auto !important; }
+  .steps .steps__line{ display:none !important; }
+}
+
+/* r32d: page-dark pages are dark by design only in the dark theme; in the light theme their sections
+   are white, so their headings and titles must be the light-theme ink. These selectors outrank the
+   page-dark rules that paint them cream. */
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain h2:not(.card__title),
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--tint .section__head h2,
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain h3:not(.card__title):not(.plan__name),
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain .pcard__title,
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--tint .pcard__title,
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain > .wrap > p{ color:#04211D !important; }
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain .h2b,
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--tint .h2b{ color:#1E5631 !important; -webkit-text-fill-color:#1E5631 !important; }
+/* the surfaces that really are dark keep the light text and the gold */
+html:not([data-theme="dark"]) :is(.banner,.band,.ijazah,.footer,.plan--featured,.custom-cta,.pcard-t__media,.nums-t,.mnav,.header)
+  :is(h1,h2,h3,.gold,.lead,.eyebrow,.card__title,.link-gold,.idx__name,.brand__name,.brand__tag){ color:#E7EFEB !important; -webkit-text-fill-color:currentColor !important; }
+html:not([data-theme="dark"]) :is(.banner,.band,.ijazah,.footer,.plan--featured,.custom-cta,.pcard-t__media,.nums-t,.mnav,.header) .gold,
+html:not([data-theme="dark"]) :is(.banner,.band,.ijazah,.footer,.custom-cta) .link-gold{ color:#D39F40 !important; -webkit-text-fill-color:#D39F40 !important; }
+html:not([data-theme="dark"]) .banner .eyebrow,
+html:not([data-theme="dark"]) .banner .eyebrow--pill{ color:#E7C87A !important; }
+/* hero chips: opaque enough that the photo never decides the ratio */
+body.home .hero-t__feats li{ background:rgba(4,33,29,.88) !important; color:#FDFFFF !important; }
+body.home .hero-t__feats li b{ color:#FDFFFF !important; }
+/* r32e: last palette stragglers */
+html:not([data-theme="dark"]) body :is(.sec-t__head,h2,.section__head) .gold{ color:#8F6416 !important; -webkit-text-fill-color:#8F6416 !important; }
+html:not([data-theme="dark"]) .eyebrow--pill{ color:#6B4A0D !important; -webkit-text-fill-color:#6B4A0D !important; }
+html:not([data-theme="dark"]) .form .field__opt{ color:#2B3A35 !important; }
+html:not([data-theme="dark"]) .card .link-gold{ color:#D39F40 !important; }
+/* r32f: gold text settles here - deep gold on light surfaces (clears 7:1), real gold on dark ones. */
+html:not([data-theme="dark"]) .gold{ color:#6B4A0D !important; -webkit-text-fill-color:#6B4A0D !important; }
+html:not([data-theme="dark"]) :is(.banner,.band,.ijazah,.footer,.custom-cta,.pcard-t__media,.nums-t,.plan--featured,.hero-t) .gold{ color:#D39F40 !important; -webkit-text-fill-color:#D39F40 !important; }
+html:not([data-theme="dark"]) .field__opt{ color:#2B3A35 !important; }
+html:not([data-theme="dark"]) .eyebrow--pill{ color:#6B4A0D !important; -webkit-text-fill-color:#6B4A0D !important; }
+
+/* r32g: the register form's required note and the picked-package line */
+.form__req{ display:block; margin:0 0 10px; font-size:12.5px; color:#6B4A0D; }
+.form__picked{ margin:0 0 14px; padding:10px 14px; border:1px solid rgba(211,159,64,.55); border-radius:12px;
+  background:rgba(211,159,64,.10); font-size:14px; color:#04211D; }
+/* r32h: text over the chapter photos stays light (the scrim carries the contrast), and the program
+   intro line can use the row width instead of a narrow column. */
+html:not([data-theme="dark"]) .chcard .chcard__t{ color:#FDFFFF !important; -webkit-text-fill-color:#FDFFFF !important; }
+html:not([data-theme="dark"]) .chcard .chcard__go{ color:#F0D9A4 !important; -webkit-text-fill-color:#F0D9A4 !important; }
+.idx__lead{ max-width:64ch !important; }
+.idx__head{ max-width:100% !important; }
+
+/* r33a: the ijazah badge sits fully inside the arch with real air above the gold base line.
+   Measured before this pass: badge bottom was 11-15px above the base at 320-414, which reads
+   as a chip standing on the line. The badge is lifted (and trimmed a little on phones so it
+   still clears the logo) and now sits ~15-25px above the base at every phone width. */
+@media (max-width:900px){ .ijazah__badge{ bottom:14% !important; } }
+@media (max-width:420px){
+  .ijazah__badge{ padding:5px 10px 6px !important; gap:0 !important; bottom:13% !important; }
+}
+/* r33b: the (اختياري) hint in the packages builder measured 3.86:1 (rgba(4,33,29,.55) on white).
+   Same muted ink as the rest of the small text: 11.8:1. */
+#builder .field__lbl .field__opt{ color:#2B3A35 !important; }
+/* r33c: the form's waiting state - a spinner and a plain line, shown the moment the request
+   starts instead of six seconds in, while the button is disabled. */
+.form__wait{ display:flex !important; align-items:center; justify-content:center; gap:9px; }
+.form__wait[hidden]{ display:none !important; }
+.form__spin{ width:15px; height:15px; flex:0 0 auto; border-radius:50%;
+  border:2px solid rgba(107,74,13,.28); border-top-color:#6B4A0D; animation:fz-spin .8s linear infinite; }
+@keyframes fz-spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .form__spin{ animation:none; } }
+.btn[disabled]{ cursor:not-allowed; }
+.builder__status.is-wait{ color:#6B4A0D !important; }
+
+/* r33d: gold text follows the surface it sits on. Two older rules pulled it the wrong way:
+   body.home's #how/#faq/#articles heads kept real gold on what is now a white surface (2.39:1),
+   and the r32e heading rule pushed deep gold onto the dark bands (2.93:1). */
+html:not([data-theme="dark"]) body.home #how .sec-t__head h2 .gold,
+html:not([data-theme="dark"]) body.home #faq .sec-t__head h2 .gold,
+html:not([data-theme="dark"]) body.home #articles .sec-t__head h2 .gold{
+  color:#8F6416 !important; -webkit-text-fill-color:#8F6416 !important; }
+html:not([data-theme="dark"]) body :is(.band,.banner,.nums-t,.footer,.custom-cta,.pcard-t__media,.plan--featured,.ijazah,.hero-t) :is(h1,h2,h3,h4,.sec-t__head,.section__head) .gold,
+html:not([data-theme="dark"]) body :is(.band,.banner,.nums-t,.footer,.custom-cta,.pcard-t__media,.plan--featured,.ijazah,.hero-t) .gold{
+  color:#D39F40 !important; -webkit-text-fill-color:#D39F40 !important; }
