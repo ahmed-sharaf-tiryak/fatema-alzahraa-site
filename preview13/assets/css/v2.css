@@ -7980,3 +7980,6 @@ html:not([data-theme="dark"]) body :is(.band,.banner,.nums-t,.footer,.custom-cta
   body.home .steps{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:20px !important; align-items:stretch; }
   body.home .steps .step{ width:auto !important; }
 }
+
+/* r37: the counting figures keep a steady width while they tick. */
+.numt b{ font-variant-numeric:tabular-nums; }
