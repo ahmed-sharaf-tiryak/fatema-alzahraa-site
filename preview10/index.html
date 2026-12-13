@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/Amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/type.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=0df82881">
+<link rel="stylesheet" href="assets/css/v2.css?v=17c4c58e">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','رأي '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -281,9 +281,9 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
 
 <section class="section section--tint" id="how">
   <div class="wrap">
-    <div class="section__head section__head--center">
-      <span class="eyebrow">كيف تبدأ</span>
-      <h2>من التسجيل إلى <span class="h2b">أول تسميع</span></h2>
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>كيف تبدأ<i></i></span>
+      <h2>من التسجيل إلى <span class="gold">أول تسميع</span></h2>
       <p>أربع خطوات، وأول جلسة مجانية قبل أي التزام.</p>
     </div>
     <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">١</div><h3 class="step__title">إنشاء حساب</h3><p class="step__text">بياناتك وبيانات ابنك في دقيقة واحدة.</p></div><div class="step"><div class="step__num">٢</div><h3 class="step__title">اختيار المحفظ</h3><p class="step__text">نرشّح لك معلمًا يناسب المستوى والموعد.</p></div><div class="step"><div class="step__num">٣</div><h3 class="step__title">حجز جلسة</h3><p class="step__text">تختار الوقت المناسب من المواعيد المتاحة.</p></div><div class="step"><div class="step__num">٤</div><h3 class="step__title">ابدأ الحفظ</h3><p class="step__text">جلسة تجريبية مجانية، ثم خطة واضحة.</p></div></div>
@@ -350,9 +350,9 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
 
 <section class="section section--tint" id="faq">
   <div class="wrap">
-    <div class="section__head section__head--row">
-      <span class="eyebrow">الأسئلة الشائعة</span>
-      <h2>أسئلة <span class="h2b">قبل ما تبدأ</span></h2>
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>الأسئلة الشائعة<i></i></span>
+      <h2>أسئلة <span class="gold">قبل ما تبدأ</span></h2>
       <a class="btn btn--ghost btn--sm faq__all" href="faq.html">كل الأسئلة</a>
     </div>
     <div class="faq"><details><summary>الحصة أونلاين ولا في مكان؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">كل الحصص فردية أونلاين، بلا مجموعات ولا قاعات. الحصة بين الطالب والمعلم فقط.</p></details><details><summary>التسجيل للأطفال والكبار؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، التسجيل متاح للأطفال والكبار، ويبدأ كل طالب من المستوى الذي هو فيه.</p></details><details><summary>إيه اللي بيوصل ولي الأمر بعد الحصة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">سجل مكتوب فيه الموضع، والغلط باسمه، والمراجعة القادمة، ومهمة الحصة التي بعدها.</p></details><details><summary>هل فيه جلسة تجريبية؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، جلسة تجريبية مجانية قبل أي التزام. احجزها من الصفحة الرئيسية.</p></details><details><summary>إزاي أبدأ؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">احجز جلسة تجريبية مجانية، وبنكلمك على واتساب لتحديد الموعد، وبعدها تختار البرنامج.</p></details><details><summary>السند في الإجازة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">الإجازة بسند متصل، لمن أكمل المسار.</p></details></div>
@@ -361,10 +361,11 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
 
 <section class="section" id="articles">
   <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow">المقالات</span>
-      <h2>مقالات <span class="h2b">للأهل</span></h2>
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>المقالات<i></i></span>
+      <h2>مقالات <span class="gold">للأهل</span></h2>
       <p>مقالات قصيرة وعملية، مكتوبة من داخل العمل مع الطلاب.</p>
+      <a class="btn btn--ghost btn--sm art__all" href="articles.html">كل المقالات <span aria-hidden="true">←</span></a>
     </div>
     <div class="grid3"><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">اختيار الحلقة</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <linearGradient id="bg879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
@@ -433,7 +434,6 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
 <g stroke="#D39F40" stroke-width="1" opacity=".7"><path d="M46 78h14"/><path d="M46 100h14"/><path d="M76 70h10"/><path d="M76 92h10"/><path d="M222 82h12"/></g>
 <g filter="url(#sh1079)"><rect x="28" y="142" width="268" height="12" rx="3" fill="url(#wd1079)"/></g>
 <path d="M0 154h320v26H0z" fill="#02110E" opacity=".45"/><rect width="320" height="180" filter="url(#nz1079)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg1079)"/></svg></div><h3 class="pcard__title">أخطاء شائعة في التحفيظ بتضيّع الوقت</h3><p class="pcard__text">أخطاء بسيطة في الطريقة بتخلي الحفظ يتبخر بعد أسبوع.</p><a class="pcard__cta pcard__cta--ghost" href="article-memorization-mistakes.html">اقرأ <span aria-hidden="true">←</span></a></article></div>
-    <p style="margin-top:28px"><a class="link-gold" href="articles.html">كل المقالات <span aria-hidden="true">←</span></a></p>
   </div>
 </section>
 
