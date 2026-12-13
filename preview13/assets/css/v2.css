@@ -7675,8 +7675,10 @@ html[data-theme="dark"] .quote-t__toggle{ background:#0F2A24; color:#E7EFEB; }
 @media (prefers-reduced-motion: reduce){ .quote-t__viewport{ scroll-snap-type:none; } }
 
 /* 30: ijazah arch panel above the numbers - gold mihrab frame, white lockup, arabesque field */
+/* r26: the ijazah band is exactly as in r24 - full width, dark green, gold hairline on top */
 html body main .section.ijazah{ background:#04211D !important; padding-block:44px 52px !important; border-block-start:1px solid rgba(211,159,64,.28); border-block-end:0; }
 html[data-theme="dark"] body main .section.ijazah{ background:#04211D !important; }
+html body main .section.ijazah .ijazah__stage{ background:transparent; }
 .ijazah .wrap{ display:block; }
 .ijazah__stage{ position:relative; width:100%; max-width:660px; margin-inline:auto; aspect-ratio:720/860; }
 .ijazah__frame{ position:absolute; inset:0; width:100%; height:100%; display:block; color:#D39F40; overflow:visible; }
@@ -7707,3 +7709,21 @@ html[data-theme="dark"] body main .section.ijazah{ background:#04211D !important
    (display:none on the section itself) until real texts arrive and data-quotes becomes "full" */
 #testimonials[data-quotes="empty"],
 html body main .section#testimonials[data-quotes="empty"]{ display:none !important; }
+
+
+/* r26: the light page surface is white instead of cream - green, gold, cards and every
+   component keep their exact colour. Scoped to the light theme so dark mode is untouched. */
+html:not([data-theme="dark"]) body.home{ background:#ffffff !important; }
+html:not([data-theme="dark"]) body main .section,
+html:not([data-theme="dark"]) body main .section.section--plain,
+html:not([data-theme="dark"]) body main .section.tutor,
+html:not([data-theme="dark"]) body #audience{ background:#ffffff !important; }
+html:not([data-theme="dark"]) body main .section.section--tint{ background:#ffffff !important; }
+html:not([data-theme="dark"]) body main.bands > .section--plain,
+html:not([data-theme="dark"]) body main.bands > .section--tint{ background:#ffffff !important; }
+html:not([data-theme="dark"]) body .hero-t{ background-color:#ffffff !important; }
+html:not([data-theme="dark"]) body [data-quotes="full"]{ background-color:#ffffff !important; }
+/* the dark ijazah band keeps its own colour in both themes */
+html:not([data-theme="dark"]) body main .section.ijazah{ background:#04211D !important; }
+/* the gaps between sections are margins, so the main column surface must be white too */
+html:not([data-theme="dark"]) body main{ background:#ffffff !important; }
