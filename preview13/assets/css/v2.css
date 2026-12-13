@@ -7804,3 +7804,40 @@ html[data-theme="dark"] body.page-dark .header .brand__logo{
 }
 @media (max-width:900px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:36px !important; } }
 @media (max-width:420px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:30px !important; } }
+
+/* r30: the header and the ijazah band now carry the centre's own logo file, exactly as it is in the
+   Drive folder (arch, «مركز» inside, «فاطمة الزهراء» in the base bar) - one asset, logo-white.png,
+   for both, so the two can never disagree. Height only, width follows the art (1.1959). On phones
+   the name text is hidden, so the logo gets 40px inside the 60px bar instead of 30 - small enough
+   to fit, big enough not to read as a smudge. */
+html body .header .brand__logo,
+html[data-theme="dark"] body .header .brand__logo,
+html body.page-dark .header .brand__logo,
+html[data-theme="dark"] body.page-dark .header .brand__logo{
+  height:44px !important;
+  width:auto !important;
+  max-width:none !important;
+  min-width:0 !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  flex:0 0 auto !important;
+  display:block !important;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  box-shadow:none !important;
+  box-sizing:content-box !important;
+}
+@media (max-width:900px){
+  html body .header .brand__logo,
+  html[data-theme="dark"] body .header .brand__logo,
+  html body.page-dark .header .brand__logo,
+  html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
+}
+@media (max-width:420px){
+  html body .header .brand__logo,
+  html[data-theme="dark"] body .header .brand__logo,
+  html body.page-dark .header .brand__logo,
+  html[data-theme="dark"] body.page-dark .header .brand__logo{ height:40px !important; }
+}
