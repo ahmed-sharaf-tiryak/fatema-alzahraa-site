@@ -6909,3 +6909,90 @@ body.home .footer h3{ color:#D39F40 !important; font-size:14px; }
 .sec-t__kicker, .eyebrow{ display:inline-flex !important; align-items:center; gap:8px; }
 body.home .nums-t__kicker{ display:flex !important; align-items:center; justify-content:center; }
 body.home #faq .section__head--row .eyebrow{ display:inline-flex !important; }
+/* ===== round 11: one head rhythm across the page + one card language ===== */
+/* 11a: how / faq / articles take the same centred head as the mirrored sections */
+body.home #how .sec-t__head,
+body.home #faq .sec-t__head,
+body.home #articles .sec-t__head{ text-align:center !important; max-width:760px !important; margin:0 auto 44px !important; }
+body.home #how .sec-t__head h2,
+body.home #faq .sec-t__head h2,
+body.home #articles .sec-t__head h2{
+  font-family:"Amiri",serif !important;
+  font-size:clamp(28px,3.4vw,44px) !important;
+  line-height:1.35 !important;
+  margin:12px 0 12px !important;
+  color:#04211D !important;
+  text-align:center !important;
+}
+body.home #how .sec-t__head p,
+body.home #faq .sec-t__head p,
+body.home #articles .sec-t__head p{ text-align:center !important; }
+body.home #how .sec-t__head h2 .gold,
+body.home #faq .sec-t__head h2 .gold,
+body.home #articles .sec-t__head h2 .gold{ color:#D39F40 !important; -webkit-text-fill-color:#D39F40 !important; }
+/* the head's own 44px margin is the only gap to the first card */
+body.home #how .steps,
+body.home #faq .faq,
+body.home #articles .grid3{ margin-top:0 !important; }
+/* the "all ..." pills live inside the centred head, like the FAQ always did */
+body.home #faq .faq__all,
+body.home #articles .art__all{ display:inline-flex !important; align-items:center; gap:6px; margin:20px 0 0 !important; }
+body.home #articles .art__all span{ color:#B98A2E; }
+
+/* 11b: articles cards join the shared card language (22px, #FDFFFF, dark pill) */
+body.home #articles .pcard{
+  background:#FDFFFF !important;
+  border:1px solid #E7EFEB !important;
+  border-radius:22px !important;
+  padding:0 !important;
+  overflow:hidden;
+}
+body.home #articles .pcard__media{ border-radius:0 !important; aspect-ratio:16/8; }
+body.home #articles .pcard__title{ margin:20px 22px 0 !important; padding:0 !important; }
+body.home #articles .pcard__text{ margin:8px 22px 0 !important; padding:0 !important; }
+body.home #articles .pcard__cta{
+  margin:auto 22px 22px !important;
+  background:#04211D !important;
+  border:0 !important;
+  border-radius:999px !important;
+  color:#FDFFFF !important;
+  padding:12px 18px !important;
+  font-weight:700;
+}
+body.home #articles .pcard__cta:hover{ background:#1E5631 !important; color:#FDFFFF !important; }
+body.home #articles .pcard__cta span{ color:#D39F40 !important; }
+body.home #articles .acard__badge{ inset-block-start:12px; inset-inline-start:12px; }
+
+/* 11c: closing band wears the numbers band's material, and its head is centred */
+body.home .band{
+  background-image:none !important;
+  background-color:#04211D !important;
+  border-block:1px solid rgba(211,159,64,.45);
+}
+body.home .band__inner{
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  gap:26px !important;
+}
+body.home .band h2{
+  font-family:"Amiri",serif !important;
+  font-size:clamp(28px,3.4vw,44px) !important;
+  line-height:1.35 !important;
+  color:#FDFFFF !important;
+  margin:0 0 12px !important;
+  text-align:center !important;
+}
+body.home .band h2 .gold{ color:#D39F40 !important; }
+body.home .band p{ margin:0 auto !important; text-align:center !important; color:rgba(231,239,235,.85) !important; }
+body.home .band .hero__actions{ justify-content:center !important; margin:0 !important; }
+
+@media (max-width:900px){
+  body.home #articles .pcard__media{ aspect-ratio:16/9; }
+  body.home .band__inner{ padding:48px 24px !important; }
+}
+
+/* round 11d: the band's ::before star tile was the last texture on it; and air above the article button */
+body.home .band::before{ display:none !important; }
+body.home #articles .pcard__text{ margin-bottom:18px !important; }
