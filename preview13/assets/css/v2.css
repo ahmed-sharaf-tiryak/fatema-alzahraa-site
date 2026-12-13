@@ -7620,3 +7620,85 @@ html[data-theme="dark"] details[open]{ background:#12332B !important; }
   .header .header__end{ gap:7px !important; }
   .header .header__in{ justify-content:space-between !important; }
 }
+
+/* 28: header logo - height only, width follows the artwork, nothing boxed or cropped */
+.header .brand__logo,
+html[data-theme="dark"] .header .brand__logo,
+html body.page-dark .header .brand__logo{
+  height:44px !important;
+  width:auto !important;
+  max-width:none !important;
+  min-width:0 !important;
+  background:none !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  box-sizing:content-box !important;
+  object-fit:contain !important;
+}
+@media (max-width:900px){ .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:36px !important; } }
+@media (max-width:420px){ .header .brand__logo, html[data-theme="dark"] .header .brand__logo{ height:30px !important; } }
+
+
+/* 29: testimonials carousel - card, section skin and motion measured from Tiryak */
+.quote-t__title--full{ display:none !important; }
+[data-quotes="full"] .quote-t__title--empty{ display:none !important; }
+[data-quotes="full"] .quote-t__title--full{ display:block !important; }
+[data-quotes="full"]{ background-color:#F7F3E8; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MicgaGVpZ2h0PSc3Micgdmlld0JveD0nMCAwIDcyIDcyJz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyNDMDhBMkUnIHN0cm9rZS1vcGFjaXR5PScwLjIwJyBzdHJva2Utd2lkdGg9JzEnPjxyZWN0IHg9JzE4LjUnIHk9JzE4LjUnIHdpZHRoPSczNScgaGVpZ2h0PSczNScvPjxyZWN0IHg9JzE4LjUnIHk9JzE4LjUnIHdpZHRoPSczNScgaGVpZ2h0PSczNScgdHJhbnNmb3JtPSdyb3RhdGUoNDUgMzYgMzYpJy8+PGNpcmNsZSBjeD0nMzYnIGN5PSczNicgcj0nMy4yJy8+PGNpcmNsZSBjeD0nMzYnIGN5PSc2JyByPScxLjYnLz48Y2lyY2xlIGN4PSczNicgY3k9JzY2JyByPScxLjYnLz48Y2lyY2xlIGN4PSc2JyBjeT0nMzYnIHI9JzEuNicvPjxjaXJjbGUgY3g9JzY2JyBjeT0nMzYnIHI9JzEuNicvPjwvZz48L3N2Zz4="); background-size:72px 72px; }
+html[data-theme="dark"] [data-quotes="full"]{ background-color:#0A1F1B; background-image:none; }
+.quote-t__grad{ background:linear-gradient(90deg,#1E5631 0%,#2C7A4B 55%,#1E5631 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+html[data-theme="dark"] .quote-t__grad{ background:linear-gradient(90deg,#A9D3BC 0%,#D9B65C 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.quote-t__carousel{ display:none; }
+[data-quotes="full"] .quote-t__carousel{ display:block; }
+[data-quotes="full"] .quote-t__empty{ display:none; }
+.quote-t__viewport{ overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none; overscroll-behavior-x:contain; cursor:grab; }
+.quote-t__viewport::-webkit-scrollbar{ display:none; }
+.quote-t__viewport.is-dragging{ cursor:grabbing; }
+.quote-t__track{ display:flex; align-items:stretch; }
+.quote-t__slide{ flex:0 0 100%; width:100%; display:grid; place-items:center; padding:4px 2px 8px; scroll-snap-align:center; }
+.quote-t__card{ position:relative; width:100%; max-width:760px; margin:0; padding:30px 28px 26px; background:rgba(14,59,54,.96); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); border:1px solid rgba(255,255,255,.10); border-radius:16px; box-shadow:0 10px 30px -18px rgba(14,59,54,.75); }
+html[data-theme="dark"] .quote-t__card{ background:rgba(14,59,54,.96) !important; border-color:rgba(255,255,255,.10) !important; }
+.quote-t__card blockquote{ margin:0; font-family:"IBM Plex Sans Arabic",sans-serif; font-size:17.5px; line-height:2.0; color:rgb(247,243,232) !important; }
+.quote-t__card figcaption{ margin-top:16px; display:grid; gap:3px; }
+.quote-t__name{ font-family:"IBM Plex Sans Arabic",sans-serif; font-size:14px; font-weight:700; color:rgb(217,182,92) !important; }
+.quote-t__role{ font-family:"IBM Plex Sans Arabic",sans-serif; font-size:12.5px; line-height:1.65; color:rgb(185,204,199) !important; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.quote-t__mark{ position:absolute; inset-block-start:8px; inset-inline-start:22px; font-family:"Amiri",serif; font-size:46px; line-height:1; color:#D9B65C; pointer-events:none; }
+.quote-t__toggle{ display:grid; place-items:center; width:38px; height:38px; margin:18px auto 0; padding:0; border-radius:999px; border:1px solid rgba(211,159,64,.45); background:#FDFFFF; color:#1E5631; cursor:pointer; }
+.quote-t__toggle:hover{ border-color:#D39F40; color:#04211D; }
+.quote-t__toggle:focus-visible{ outline:2px solid #D39F40; outline-offset:2px; }
+.quote-t__toggle-ic{ display:none; }
+.quote-t__toggle[aria-pressed="false"] .quote-t__toggle-ic--pause{ display:block; }
+.quote-t__toggle[aria-pressed="true"] .quote-t__toggle-ic--play{ display:block; }
+html[data-theme="dark"] .quote-t__toggle{ background:#0F2A24; color:#E7EFEB; }
+@media (max-width:600px){ .quote-t__card{ padding:26px 20px 22px; } .quote-t__card blockquote{ font-size:16px; line-height:1.95; } .quote-t__mark{ font-size:38px; inset-inline-start:16px; } }
+@media (prefers-reduced-motion: reduce){ .quote-t__viewport{ scroll-snap-type:none; } }
+
+/* 30: ijazah arch panel above the numbers - gold mihrab frame, white lockup, arabesque field */
+html body main .section.ijazah{ background:#04211D !important; padding-block:44px 52px !important; border-block-start:1px solid rgba(211,159,64,.28); border-block-end:0; }
+html[data-theme="dark"] body main .section.ijazah{ background:#04211D !important; }
+.ijazah .wrap{ display:block; }
+.ijazah__stage{ position:relative; width:100%; max-width:660px; margin-inline:auto; aspect-ratio:720/860; }
+.ijazah__frame{ position:absolute; inset:0; width:100%; height:100%; display:block; color:#D39F40; overflow:visible; }
+.ijazah__arch{ stroke:#D39F40; stroke-width:2.1; stroke-linejoin:round; }
+.ijazah__arch-in{ stroke:#D39F40; stroke-opacity:.34; stroke-width:1.1; }
+.ijazah__logo{ position:absolute; top:26%; inset-inline:0; margin-inline:auto; width:46%; max-width:300px; height:auto; display:block; }
+.ijazah__badge{ position:absolute; right:7.5%; bottom:6.5%; display:grid; gap:2px; text-align:center;
+  padding:10px 18px 11px; border:1px solid rgba(211,159,64,.85); border-radius:16px; background:rgba(4,33,29,.55);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
+.ijazah__badge-t{ font-family:"IBM Plex Sans Arabic",sans-serif; font-size:15px; font-weight:700; line-height:1.4; color:#D39F40; }
+.ijazah__badge-s{ font-family:"IBM Plex Sans Arabic",sans-serif; font-size:12.5px; font-weight:600; line-height:1.4; color:#E7C87A; }
+@media (min-width:901px){
+  .ijazah{ padding-block:64px 72px !important; }
+  .ijazah__stage{ max-width:720px; }
+  .ijazah__logo{ width:42%; max-width:310px; top:25%; }
+  .ijazah__badge{ padding:12px 22px 13px; }
+  .ijazah__badge-t{ font-size:17px; }
+  .ijazah__badge-s{ font-size:13.5px; }
+}
+@media (max-width:420px){
+  html body main .section.ijazah{ padding-block:32px 40px !important; }
+  .ijazah__badge{ padding:8px 12px 9px; border-radius:13px; right:6%; bottom:6%; }
+  .ijazah__badge-t{ font-size:12.5px; }
+  .ijazah__badge-s{ font-size:10.5px; }
+}
