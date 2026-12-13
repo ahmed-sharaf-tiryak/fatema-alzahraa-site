@@ -7968,3 +7968,15 @@ html:not([data-theme="dark"]) body.home #articles .sec-t__head h2 .gold{
 html:not([data-theme="dark"]) body :is(.band,.banner,.nums-t,.footer,.custom-cta,.pcard-t__media,.plan--featured,.ijazah,.hero-t) :is(h1,h2,h3,h4,.sec-t__head,.section__head) .gold,
 html:not([data-theme="dark"]) body :is(.band,.banner,.nums-t,.footer,.custom-cta,.pcard-t__media,.plan--featured,.ijazah,.hero-t) .gold{
   color:#D39F40 !important; -webkit-text-fill-color:#D39F40 !important; }
+
+/* r35: the trial line under the hero's booking button. Free, no commitment, arranged on WhatsApp;
+   no duration and no price, because neither is confirmed yet. */
+.hero-t__note{ margin:14px 0 0; font-size:14px; line-height:1.75; color:rgba(255,255,255,.92); max-width:54ch; }
+@media (max-width:520px){ .hero-t__note{ font-size:13.5px; } }
+/* r35b: the four step cards really are four columns on the desktop now. The r32 rule in the
+   901px block never applied on the home page: body.home .steps (an older one-column rule) is more
+   specific than .steps, so it won on specificity even though it comes earlier in the file. */
+@media (min-width:901px){
+  body.home .steps{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:20px !important; align-items:stretch; }
+  body.home .steps .step{ width:auto !important; }
+}
