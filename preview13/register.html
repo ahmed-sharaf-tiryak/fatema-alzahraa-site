@@ -266,12 +266,14 @@
      student's own name, the separate student-name field goes away, and the payload sends the
      same name for name and child_name so the platform record stays complete. */
   var nameLbl=form.querySelector('label[for="fName"]'), nameLblOrig=nameLbl?nameLbl.innerHTML:'';
+  var ageLbl=form.querySelector('label[for="fAge"]'), ageLblOrig=ageLbl?ageLbl.innerHTML:'';
   var childInput=document.getElementById('fChild');
   var childField=childInput?childInput.closest('.field'):null;
   function lessonFor(){ var r=form.querySelector('input[name="lesson_for"]:checked'); return r?r.value:'child'; }
   function paintWho(){
     var self=lessonFor()==='self';
     if(nameLbl) nameLbl.innerHTML=self?'اسمك <span class="req">*</span>':nameLblOrig;
+    if(ageLbl) ageLbl.innerHTML=self?'سنّك <span class="req">*</span>':ageLblOrig;
     if(childField) childField.hidden=self;
     if(self&&childInput) childInput.value='';
   }
