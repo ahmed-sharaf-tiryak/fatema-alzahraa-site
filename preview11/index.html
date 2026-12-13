@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز فاطمة الزهراء التعليمي | تحفيظ القرآن الكريم وعلومه أونلاين</title>
+<meta name="description" content="مركز فاطمة الزهراء التعليمي: حصص فردية أونلاين في القرآن الكريم والتجويد والحفظ والدراسات الإسلامية، للأطفال والكبار، مع سجل لكل حصة.">
+<meta name="theme-color" content="#1E5631">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/type.css">
+<link rel="stylesheet" href="assets/css/v2.css?v=31993009">
+<script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','رأي '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+var bar=document.querySelector('.statsbar');if(!bar)return;
+var cells=[].slice.call(bar.querySelectorAll('[data-stat]'));
+var isEn=(document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0;
+var LOC=isEn?'en-US':'ar-EG';
+var nf0=new Intl.NumberFormat(LOC);
+var nf1=new Intl.NumberFormat(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
+var MAP={'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u066b':'.'};
+function parseNum(t){var s=String(t).replace(/[\u0660-\u0669\u066b]/g,function(c){return MAP[c]||c;}).replace(/[^0-9.]/g,'');var v=parseFloat(s);return isFinite(v)?v:null;}
+function isDec(el){return el.getAttribute('data-dec')==='1';}
+function render(el,v){el.textContent=isDec(el)?nf1.format(v):nf0.format(Math.round(v));}
+var targets=cells.map(function(el){return parseNum(el.textContent);});
+cells.forEach(function(el,i){var v=targets[i];if(v!==null&&Math.abs(v-Math.round(v))>0.001)el.setAttribute('data-dec','1');});
+var started=false;
+function final(){cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]);});}
+function setData(d){if(!d)return;cells.forEach(function(el,i){var v=d[el.getAttribute('data-stat')];if(typeof v==='number'&&v>0){targets[i]=v;if(!started)render(el,v);}});}
+function run(){
+  if(started)return;started=true;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){final();return;}
+  cells.forEach(function(el){var w=el.getBoundingClientRect().width;if(w)el.style.minWidth=Math.ceil(w)+'px';});
+  var dur=1400,t0=null;
+  function tick(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/dur);var e=1-Math.pow(1-p,3);
+    cells.forEach(function(el,i){if(targets[i]!==null)render(el,targets[i]*e);});
+    if(p<1){requestAnimationFrame(tick);}else{final();}}
+  cells.forEach(function(el,i){if(targets[i]!==null)render(el,0);});
+  requestAnimationFrame(tick);
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.disconnect();run();}});},{threshold:0.35});
+  io.observe(bar);
+}else{run();}
+fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(setData).catch(function(){});
+});</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
+      <img class="brand__logo" src="assets/img/logo-full-green.png" alt="مركز فاطمة الزهراء التعليمي" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">مركز فاطمة الزهراء التعليمي</span><span class="brand__name brand__name--short">مركز فاطمة الزهراء</span><span class="brand__tag">تعليم يُثمر نورًا، وتربية تُزهر إيمانًا</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي"><a href="about.html">عن المركز</a><a href="programs.html">البرامج</a><a href="packages.html">الباقات</a><a href="articles.html">المقالات</a><a href="faq.html">الأسئلة</a><a href="contact.html">تواصل معنا</a></nav>
+    <div class="header__end">
+      <a class="lang" href="en/index.html" hreflang="en" lang="en">EN</a>
+      <a class="btn btn--ghost btn--sm header__pill" href="contact.html">تواصل معنا</a><a class="btn btn--ghost btn--sm header__pill header__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a><a class="btn btn--primary btn--sm header__pill" href="register.html">احجز حصة تجريبية</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileNav" aria-label="القائمة"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></span></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل">
+    <ul><li><a href="about.html">عن المركز</a></li><li><a href="programs.html">البرامج</a></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li><a class="mnav__cta" href="register.html">احجز حصة تجريبية</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul>
+    <div class="mnav__extra">
+      <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a>
+      <a href="https://t.me/fatema1777" target="_blank" rel="noopener">تليجرام</a>
+      <a href="register.html">سجّل الآن</a></div>
+      <div class="mnav__extra-social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero-t">
+  <div class="wrap">
+    <div class="hero-t__arch">
+      <img class="hero-t__img" src="assets/img/hero-mihrab.jpg" srcset="assets/img/hero-mihrab-480.webp 480w, assets/img/hero-mihrab-800.webp 800w, assets/img/hero-mihrab-1200.webp 1200w" sizes="100vw" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+      <div class="hero-t__in">
+        <span class="hero-t__eyebrow"><i></i>أكاديمية قرآنية أونلاين<i></i></span>
+        <h1>حرفٌ يُتقن، وآيةٌ تُحفظ،<br><span class="gold">وسندٌ يتصل</span></h1>
+        <p class="hero-t__lead">تعليم القرآن الكريم والتجويد والحفظ بجلسات فردية مباشرة، مع سجل مكتوب لكل حصة وتقرير يصلك بعدها.</p>
+        <div class="hero-t__actions">
+          <a class="btn btn--gold" href="register.html">احجز جلسة تجريبية</a>
+          <a class="btn btn--ghost-light" href="programs.html">تعرّف على البرامج</a>
+        </div>
+      </div>
+      <ul class="hero-t__feats">
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>حصص فردية أونلاين</b><span>طالب واحد ومعلم واحد</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>سجل بعد كل حصة</b><span>الموضع والغلط والمراجعة</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>حصة تجريبية مجانية</b><span>من غير التزام</span></li>
+        <li><span class="hero-t__fic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>الإجازة بالسند المتصل</b><span>بعد إتمام المسار</span></li>
+      </ul>
+    </div>
+  </div>
+    <div class="hero-t__verse">
+      <div class="wrap">
+        <p class="hero-t__hadith">&laquo;خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ&raquo;</p>
+        <span class="hero-t__src">رواه البخاري</span>
+        <ul class="hero-t__ticks">
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>تحفيظ القرآن الكريم</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>تلاوة وتجويد</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الدراسات الإسلامية</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>الأخلاق الإسلامية</li>
+        </ul>
+      </div>
+    </div>
+</section>
+
+<section class="section ch-t" id="start">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>من أين نبدأ؟<i></i></span>
+      <h2>اختر البرنامج <span class="gold">الذي يناسبك</span></h2>
+    </div>
+    <div class="ch-t__grid">
+        <a class="chcard" href="programs.html#tajweed">
+          <img src="assets/img/article-3.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+          <b class="chcard__t">تلاوة وتجويد</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#hifz">
+          <img src="assets/img/article-4.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+          <b class="chcard__t">تحفيظ القرآن الكريم</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#islamic">
+          <img src="assets/img/hero-mihrab.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+          <b class="chcard__t">الدراسات الإسلامية</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#akhlaq">
+          <img src="assets/img/circle-wide.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">الأخلاق الإسلامية</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#kids">
+          <img src="assets/img/hero-kids-v5.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <b class="chcard__t">تأسيس الأطفال</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#ijaza">
+          <img src="assets/img/hero-teacher.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">إجازة بالسند المتصل</b>
+          <span class="chcard__go">ابدأ من هنا <span aria-hidden="true">&larr;</span></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="section tsplit" id="trial">
+  <div class="wrap">
+    <div class="tsplit__grid">
+      <div class="tsplit__text">
+        <span class="sec-t__kicker"><i></i>حصة تجريبية<i></i></span>
+        <h2>جرّب حصة <span class="gold">قبل أن تقرر</span></h2>
+        <p>اسبق وشوف بنفسك: احجز حصة تجريبية مجانية، نشوف مستواك، ونحدد خطة البداية المناسبة لك أو لابنك، والطلب من غير أي التزام.</p>
+      </div>
+      <div class="form-card">
+            <form class="form" id="trialForm" novalidate>
+              <div class="form__unavailable" id="formUnavailable" hidden>
+                <p class="form__unavailable-t">التسجيل من الصفحة مش متاح دلوقتي.</p>
+                <p class="form__unavailable-s">لو حابب تحجز حصة تجريبية، كلّمنا على واتساب المركز وهنرد عليك ونحدد الموعد معاك.</p>
+                <a class="btn btn--primary btn--block" href="https://wa.me/201122920352" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="field">
+                <label for="fName">اسم ولي الأمر <span class="req">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="الاسم الكامل" required>
+                <span class="field__err" data-err="fName"></span>
+              </div>
+              <div class="field">
+                <label for="fPhone">رقم الموبايل (واتساب) <span class="req">*</span></label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+                <span class="field__err" data-err="fPhone"></span>
+              </div>
+              <div class="field">
+                <label for="fChild">اسم الطالب <span class="hint">(اختياري)</span></label>
+                <input id="fChild" name="child_name" type="text" placeholder="اسم الطالب">
+              </div>
+              <div class="field">
+                <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
+                <select id="fProgram" name="program"><option value="">اختر البرنامج</option><option>تلاوة القرآن الكريم والتجويد</option><option>تحفيظ القرآن الكريم</option><option>الدراسات الإسلامية</option><option>تعليم الأخلاق الإسلامية</option><option>برنامج تأسيس الأطفال</option><option>الحصول على إجازة في القرآن الكريم</option><option>غير متأكد، أرغب في الاستشارة</option></select>
+              </div>
+              
+              <div class="field" data-field="country">
+                <label for="fCountry">الدولة <span class="req">*</span></label>
+                <select id="fCountry" name="country" aria-describedby="fCountryErr"><option value="مصر" selected>مصر</option><option value="السعودية">السعودية</option><option value="الإمارات">الإمارات</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عمان">عمان</option><option value="الأردن">الأردن</option><option value="فلسطين">فلسطين</option><option value="لبنان">لبنان</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="اليمن">اليمن</option><option value="السودان">السودان</option><option value="ليبيا">ليبيا</option><option value="تونس">تونس</option><option value="الجزائر">الجزائر</option><option value="المغرب">المغرب</option><option value="موريتانيا">موريتانيا</option><option value="تركيا">تركيا</option><option value="__other">أخرى</option></select>
+                <span class="field__err" id="fCountryErr" data-err="fCountry"></span>
+              </div>
+              <div class="field field--full" id="fCountryOtherWrap" hidden>
+                <label for="fCountryOther">اسم الدولة <span class="req">*</span></label>
+                <input id="fCountryOther" name="country_other" type="text">
+                <span class="field__err" id="fCountryOtherErr" data-err="fCountryOther"></span>
+              </div>
+              <div class="field" data-field="age">
+                <label for="fAge">سن الطالب <span class="req">*</span></label>
+                <select id="fAge" name="student_age" aria-describedby="fAgeErr">
+                  <option value="">اختر…</option>
+                  <option value="lt6">أقل من ٦</option><option value="6-9">٦-٩</option><option value="10-13">١٠-١٣</option>
+                  <option value="14-17">١٤-١٧</option><option value="18-25">١٨-٢٥</option><option value="gt25">أكبر من ٢٥</option>
+                </select>
+                <span class="field__err" id="fAgeErr" data-err="fAge"></span>
+              </div>
+              <div class="field field--full" data-field="teacher">
+                <label id="fTeacherLbl">تفضيل المعلم <span class="req">*</span></label>
+                <div class="seg" role="radiogroup" aria-labelledby="fTeacherLbl">
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="male"><span>معلم</span></label>
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="female"><span>معلمة</span></label>
+                  <label class="seg__opt"><input type="radio" name="teacher_preference" value="any" checked><span>لا يهم</span></label>
+                </div>
+                <span class="field__err" id="fTeacherErr" data-err="fTeacher"></span>
+              </div>
+              
+              
+              <div class="field field--full">
+                <label for="fNote">ملاحظات <span class="hint">(اختياري)</span></label>
+                <textarea id="fNote" name="notes" rows="3" placeholder="الوقت المناسب للتواصل، مستوى الطالب، أي تفاصيل تحب إضافتها"></textarea>
+              </div>
+              <div class="form__foot">
+                <button class="btn btn--primary btn--block" type="submit" id="trialSubmit"><span class="btn__label">إرسال طلب التسجيل</span></button>
+                <p class="form__note">بياناتك بتوصل للمركز مباشرة، وهنتواصل معاك على واتساب.</p>
+                <p class="form__ok" id="formOk" role="status" hidden>وصلنا طلبك. هنتواصل معاك على واتساب في أقرب وقت.</p>
+                <div class="form__fail" id="formFail" hidden>
+                  <p class="form__fail-text">مقدرناش نرسل الطلب دلوقتي. جرّب تاني بعد لحظات.</p>
+                  <a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">اطلب الحصة على واتساب</a>
+                </div>
+                <p class="form__alt"><a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">أو اطلب الحصة على واتساب مباشرة</a></p>
+              </div>
+            </form>
+          </div>
+    </div>
+  </div>
+</section>
+
+<section class="section prog-t" id="programmes">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>البرامج<i></i></span>
+      <h2>ستة برامج، <span class="gold">أونلاين وفردية</span></h2>
+      <p>كل برنامج بمسار واضح ومستويات، وتختار ما يناسب مستواك أو مستوى ابنك.</p>
+    </div>
+    <div class="prog-t__grid">
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/article-1.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">01</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">تلاوة القرآن الكريم والتجويد</h3>
+          <p class="pcard-t__text">تصحيح النطق والأحكام من مستواك الحالي، مع تقرير مكتوب بعد كل حصة.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/hero-mihrab.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">02</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">تحفيظ القرآن الكريم</h3>
+          <p class="pcard-t__text">حفظ متدرج مع مراجعة مستمرة تثبّت المحفوظ، والمعلم يحدد معك القدر المناسب.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/hero-banner.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">03</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">الدراسات الإسلامية</h3>
+          <p class="pcard-t__text">العقيدة والفقه والسيرة والتفسير بأسلوب مبسط يناسب عمر الطالب، أونلاين وفردي.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/hero-teacher.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">04</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">الأخلاق الإسلامية</h3>
+          <p class="pcard-t__text">قيم الصدق والأمانة والاحترام من مواقف الحياة اليومية، تُدرَّس مع المسار لا بعده.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/article-3.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">05</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">التأسيس في الطفولة المبكرة</h3>
+          <p class="pcard-t__text">أساسيات الدين واللغة للأطفال قبل المدرسة، باللعب والوسائل التفاعلية، مع تقرير لولي الأمر.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+      <article class="pcard-t">
+        <div class="pcard-t__media">
+          <img src="assets/img/article-4.jpg" alt="" loading="lazy" decoding="async">
+          <span class="pcard-t__num">06</span>
+          <span class="pcard-t__chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        </div>
+        <div class="pcard-t__body">
+          <h3 class="pcard-t__title">برنامج الإجازة</h3>
+          <p class="pcard-t__text">إجازة بسند متصل تحت إشراف معلمين مجازين، تُمنح بعد إتمام المسار.</p>
+          <div class="pcard-t__pills"><span>حصص فردية</span><span>أونلاين</span></div>
+          <a class="pcard-t__cta" href="programs.html">اعرف أكثر <span aria-hidden="true">&larr;</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section nums-t" id="numbers">
+  <div class="wrap">
+    <span class="sec-t__kicker nums-t__kicker"><i></i>المركز في أرقام<i></i></span>
+    <div class="nums-t__grid">
+      <div class="numt"><b>٢٠</b><span>محفظين ومحفظات</span></div>
+      <div class="numt"><b>١٥٠</b><span>طلاب وطالبات</span></div>
+      <div class="numt"><b>٦</b><span>برامج تعليمية</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="how">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>كيف تبدأ<i></i></span>
+      <h2>من التسجيل إلى <span class="gold">أول تسميع</span></h2>
+      <p>أربع خطوات، وأول جلسة مجانية قبل أي التزام.</p>
+    </div>
+    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">١</div><h3 class="step__title">إنشاء حساب</h3><p class="step__text">بياناتك وبيانات ابنك في دقيقة واحدة.</p></div><div class="step"><div class="step__num">٢</div><h3 class="step__title">اختيار المحفظ</h3><p class="step__text">نرشّح لك معلمًا يناسب المستوى والموعد.</p></div><div class="step"><div class="step__num">٣</div><h3 class="step__title">حجز جلسة</h3><p class="step__text">تختار الوقت المناسب من المواعيد المتاحة.</p></div><div class="step"><div class="step__num">٤</div><h3 class="step__title">ابدأ الحفظ</h3><p class="step__text">جلسة تجريبية مجانية، ثم خطة واضحة.</p></div></div>
+    <div class="how-cta">
+      <a class="btn btn--primary" href="register.html">أنشئ حسابك الآن</a>
+      <span class="how-cta__alt">عندك حساب؟ <a href="https://fatema-alzahraa.onrender.com/login">سجّل الدخول</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="section pkg-t" id="pricing">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>الباقات<i></i></span>
+      <h2>اختر <span class="gold">الباقة</span></h2>
+      <p>الأسعار شهرية بالجنيه المصري، والحصص فردية مدتها ثلاثون دقيقة.</p>
+    </div>
+    <div class="pkg-t__grid">
+      <article class="pkg-t__card is-featured">
+        <span class="pkg-t__badge">موصى بها</span>
+        <h3 class="pkg-t__name">الباقة المتوازنة</h3>
+        <p class="pkg-t__lessons">٨ حصص / شهر</p>
+        <p class="pkg-t__desc">إيقاع أسرع لمن يريد تقدمًا أوضح: حصتان أسبوعيًا مع خطة حفظ ومراجعة وتقرير أسبوعي.</p>
+        <p class="pkg-t__price"><b>٦٥٠</b> <span>جنيه</span> <em>شهريًا</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة تجريبية مجانية</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة فردية ٣٠ دقيقة</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>خطة حفظ ومراجعة</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تقرير أسبوعي لولي الأمر</li>
+        </ul>
+        <a class="btn btn--block btn--gold" href="register.html">اشترك الآن</a>
+      </article>
+      <article class="pkg-t__card">
+        
+        <h3 class="pkg-t__name">الباقة الأساسية</h3>
+        <p class="pkg-t__lessons">٤ حصص / شهر</p>
+        <p class="pkg-t__desc">بداية مناسبة لمن يلتزم بحصة كل أسبوع، مع تقرير شهري لولي الأمر.</p>
+        <p class="pkg-t__price"><b>٣٥٠</b> <span>جنيه</span> <em>شهريًا</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة تجريبية مجانية</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة فردية ٣٠ دقيقة مع معلم مجاز</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تقرير شهري لولي الأمر</li>
+        </ul>
+        <a class="btn btn--block btn--primary" href="register.html">اشترك الآن</a>
+      </article>
+      <article class="pkg-t__card">
+        
+        <h3 class="pkg-t__name">الباقة المكثفة</h3>
+        <p class="pkg-t__lessons">١٢ حصة / شهر</p>
+        <p class="pkg-t__desc">أقصى إيقاع: ثلاث حصص أسبوعيًا مع متابعة يومية وأولوية في المواعيد.</p>
+        <p class="pkg-t__price"><b>٩٠٠</b> <span>جنيه</span> <em>شهريًا</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة تجريبية مجانية</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة فردية ٣٠ دقيقة</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>خطة حفظ ومراجعة</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>متابعة يومية</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>أولوية في المواعيد</li>
+        </ul>
+        <a class="btn btn--block btn--primary" href="register.html">اشترك الآن</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="faq">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>الأسئلة الشائعة<i></i></span>
+      <h2>أسئلة <span class="gold">قبل ما تبدأ</span></h2>
+      <a class="btn btn--ghost btn--sm faq__all" href="faq.html">كل الأسئلة</a>
+    </div>
+    <div class="faq"><details><summary>الحصة أونلاين ولا في مكان؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">كل الحصص فردية أونلاين، بلا مجموعات ولا قاعات. الحصة بين الطالب والمعلم فقط.</p></details><details><summary>التسجيل للأطفال والكبار؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، التسجيل متاح للأطفال والكبار، ويبدأ كل طالب من المستوى الذي هو فيه.</p></details><details><summary>إيه اللي بيوصل ولي الأمر بعد الحصة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">سجل مكتوب فيه الموضع، والغلط باسمه، والمراجعة القادمة، ومهمة الحصة التي بعدها.</p></details><details><summary>هل فيه جلسة تجريبية؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">نعم، جلسة تجريبية مجانية قبل أي التزام. احجزها من الصفحة الرئيسية.</p></details><details><summary>إزاي أبدأ؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">احجز جلسة تجريبية مجانية، وبنكلمك على واتساب لتحديد الموعد، وبعدها تختار البرنامج.</p></details><details><summary>السند في الإجازة؟<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">الإجازة بسند متصل، لمن أكمل المسار.</p></details></div>
+  </div>
+</section>
+
+<section class="section" id="articles">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>المقالات<i></i></span>
+      <h2>مقالات <span class="gold">للأهل</span></h2>
+      <p>مقالات قصيرة وعملية، مكتوبة من داخل العمل مع الطلاب.</p>
+      <a class="btn btn--ghost btn--sm art__all" href="articles.html">كل المقالات <span aria-hidden="true">←</span></a>
+    </div>
+    <div class="grid3"><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">اختيار الحلقة</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl879" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp879" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au879" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr879" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg879" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh879" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz879"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf879" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg879)"/>
+<ellipse cx="60" cy="20" rx="150" ry="120" fill="url(#gl879)"/>
+<path d="M0 150h320v30H0z" fill="#02110E" opacity=".45"/>
+<g filter="url(#sh879)"><rect x="58" y="60" width="150" height="96" rx="6" fill="url(#pp879)" transform="rotate(-4 133 108)"/></g>
+<g transform="rotate(-4 133 108)" stroke="#8FA79B" stroke-width="1.3" opacity=".85"><path d="M76 100h104"/><path d="M76 118h96"/><path d="M76 136h64"/></g><text x="196" y="94" font-family="Amiri Sub, Amiri, serif" font-size="34" text-anchor="middle" fill="#1E5631" transform="rotate(-4 133 108)" opacity=".85">ق</text>
+<g filter="url(#sh879)" transform="rotate(-18 250 108)"><rect x="244" y="40" width="11" height="96" rx="2" fill="url(#au879)"/><path d="M244 136h11l-5.5 18z" fill="#F2E3C0"/></g>
+<g filter="url(#sh879)"><path d="M232 128h44l-6 24h-32z" fill="#0F3B33"/><ellipse cx="254" cy="128" rx="22" ry="6" fill="#D39F40" opacity=".55"/><ellipse cx="254" cy="129" rx="15" ry="4" fill="#04211D"/></g>
+<ellipse cx="254" cy="126" rx="16" ry="5" fill="#D39F40" opacity=".25" filter="url(#sf879)"/><rect width="320" height="180" filter="url(#nz879)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg879)"/></svg></div><h3 class="pcard__title">إزاي تختار حلقة مناسبة لسن طفلك</h3><p class="pcard__text">الحلقة المناسبة مش الأقرب جغرافيًا ولا الأرخص. قرار صغير بيحدد علاقة طفلك بالقرآن لسنين.</p><a class="pcard__cta pcard__cta--ghost" href="article-choose-halaqa.html">اقرأ <span aria-hidden="true">←</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">المسار</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl979" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp979" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au979" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr979" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg979" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh979" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz979"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf979" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg979)"/>
+<ellipse cx="160" cy="120" rx="140" ry="120" fill="url(#gl979)"/>
+<path d="M120 180V96a40 40 0 0 1 80 0v84z" fill="#04211D" opacity=".55"/>
+<path d="M60 0h200" stroke="#D39F40" stroke-width="1" opacity=".3"/>
+<g filter="url(#sh979)">
+ <path d="M160 8v34" stroke="#8A6420" stroke-width="2"/>
+ <path d="M138 42h44l-6 10h-32z" fill="url(#au979)"/>
+ <path d="M134 52h52v52a26 26 0 0 1-52 0z" fill="url(#au979)" opacity=".9"/>
+ <path d="M140 58h40v46a20 20 0 0 1-40 0z" fill="#F6E7C4"/>
+ <path d="M160 58v46" stroke="#C9A063" stroke-width="1.2"/>
+ <path d="M138 110h44l-8 12h-28z" fill="url(#au979)"/>
+</g>
+<ellipse cx="160" cy="86" rx="60" ry="50" fill="#F6E7C4" opacity=".28" filter="url(#sf979)"/>
+<ellipse cx="160" cy="120" rx="40" ry="14" fill="#F6E7C4" opacity=".18" filter="url(#sf979)"/><rect width="320" height="180" filter="url(#nz979)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg979)"/></svg></div><h3 class="pcard__title">التأسيس ولا التجويد ولا التحفيظ؟</h3><p class="pcard__text">الترتيب بيفرق في النتيجة. إيه اللي يبدأ بيه الطفل، وإمتى ينتقل للتالي.</p><a class="pcard__cta pcard__cta--ghost" href="article-foundation-tajweed-hifz.html">اقرأ <span aria-hidden="true">←</span></a></article><article class="pcard acard reveal"><div class="pcard__media" aria-hidden="true"><span class="acard__badge">التحفيظ</span><span class="pcard__ico"><span class="i i--22" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span></span><svg class="pcard__scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="bg1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2E28"/><stop offset=".55" stop-color="#14483A"/><stop offset="1" stop-color="#04211D"/></linearGradient>
+<radialGradient id="gl1079" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6E7C4" stop-opacity=".55"/><stop offset=".55" stop-color="#D39F40" stop-opacity=".16"/><stop offset="1" stop-color="#D39F40" stop-opacity="0"/></radialGradient>
+<linearGradient id="pp1079" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FDFFFF"/><stop offset=".55" stop-color="#F2F6F3"/><stop offset="1" stop-color="#D9E4DD"/></linearGradient>
+<linearGradient id="wd1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6A3A"/><stop offset=".5" stop-color="#6B4F27"/><stop offset="1" stop-color="#3E2C15"/></linearGradient>
+<linearGradient id="au1079" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D28E"/><stop offset=".5" stop-color="#D39F40"/><stop offset="1" stop-color="#A87A25"/></linearGradient>
+<linearGradient id="gr1079" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7A4B"/><stop offset="1" stop-color="#123A2E"/></linearGradient>
+<radialGradient id="vg1079" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#02110E" stop-opacity="0"/><stop offset="1" stop-color="#02110E" stop-opacity=".55"/></radialGradient>
+<filter id="sh1079" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#02110E" flood-opacity=".55"/></filter>
+<filter id="nz1079"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="sf1079" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="320" height="180" fill="url(#bg1079)"/>
+<ellipse cx="240" cy="20" rx="140" ry="110" fill="url(#gl1079)"/>
+<g filter="url(#sh1079)">
+ <rect x="40" y="60" width="26" height="82" rx="2" fill="#1E5631"/>
+ <rect x="70" y="52" width="22" height="90" rx="2" fill="url(#au1079)"/>
+ <rect x="96" y="66" width="28" height="76" rx="2" fill="#0A2E28"/>
+ <g transform="rotate(12 150 142)"><rect x="130" y="60" width="24" height="82" rx="2" fill="#2C7A4B"/></g>
+ <g transform="rotate(-9 190 142)"><rect x="176" y="56" width="22" height="86" rx="2" fill="#F2F6F3"/></g>
+ <rect x="212" y="64" width="30" height="78" rx="2" fill="url(#wd1079)"/>
+ <rect x="252" y="58" width="24" height="84" rx="2" fill="#123A2E"/>
+</g>
+<g stroke="#D39F40" stroke-width="1" opacity=".7"><path d="M46 78h14"/><path d="M46 100h14"/><path d="M76 70h10"/><path d="M76 92h10"/><path d="M222 82h12"/></g>
+<g filter="url(#sh1079)"><rect x="28" y="142" width="268" height="12" rx="3" fill="url(#wd1079)"/></g>
+<path d="M0 154h320v26H0z" fill="#02110E" opacity=".45"/><rect width="320" height="180" filter="url(#nz1079)" opacity=".09" style="mix-blend-mode:overlay"/><rect width="320" height="180" fill="url(#vg1079)"/></svg></div><h3 class="pcard__title">أخطاء شائعة في التحفيظ بتضيّع الوقت</h3><p class="pcard__text">أخطاء بسيطة في الطريقة بتخلي الحفظ يتبخر بعد أسبوع.</p><a class="pcard__cta pcard__cta--ghost" href="article-memorization-mistakes.html">اقرأ <span aria-hidden="true">←</span></a></article></div>
+  </div>
+</section>
+
+<!-- TODO: sample testimonial cards. Replace with real quotes or remove before the site goes live on his domain. -->
+<section class="section quote-t" id="testimonials">
+  <div class="wrap">
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>الآراء<i></i></span>
+      <h2>آراء <span class="gold">أولياء الأمور والطلاب</span></h2>
+    </div>
+    <div class="quote-t__empty">
+      <svg class="quote-t__star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.6 6.1 6.6.5-5 4.3 1.5 6.5L12 16.5 6.3 20l1.5-6.5-5-4.3 6.6-.5z"/></svg>
+      <p>لسه مفيش آراء منشورة. أول ما توصل آراء حقيقية من أولياء الأمور والطلاب، تتنشر هنا بنصّها من غير تعديل.</p>
+      <span class="quote-t__note">آراء حقيقية فقط، ومن غير أسماء ولا صور.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div><h2>ابدأ بجلسة <span class="gold">تجريبية</span></h2><p>احجز موعدك وبنكلمك على واتساب لتأكيد الموعد.</p></div>
+    <div class="hero__actions" style="margin:0">
+      <a class="btn btn--primary" href="register.html">سجّل الآن</a>
+      <a class="btn btn--ghost-light" href="https://wa.me/201122920352" target="_blank" rel="noopener">كلمنا على واتساب</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="مركز فاطمة الزهراء التعليمي">
+          <img class="brand__logo" src="assets/img/logo-full-white.png" alt="مركز فاطمة الزهراء التعليمي" width="239" height="200" decoding="async">
+        </a>
+        <p style="margin-top:16px">تعليم القرآن الكريم واللغة العربية والدراسات الإسلامية، حصص فردية أونلاين.</p>
+        <div class="social"><a href="https://t.me/fatema1777" target="_blank" rel="noopener" aria-label="تليجرام" title="تليجرام"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-send" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></svg></span></a><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-facebook" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></span></a><a href="https://www.instagram.com/mrkzftmlzhr?igsh=MTRheWJscXF5OGxwbg==" target="_blank" rel="noopener" aria-label="إنستجرام" title="إنستجرام"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-instagram" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></span></a><a href="https://www.youtube.com/@fatemaalzahraa-m9b" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-youtube" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></svg></span></a></div>
+      </div>
+      <div>
+        <h3>الموقع</h3>
+        <ul>
+          <li><a href="about.html">عن المركز</a></li>
+          <li><a href="programs.html">البرامج</a></li>
+          <li><a href="packages.html">الباقات</a></li>
+          <li><a href="articles.html">المقالات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>المساعدة</h3>
+        <ul>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="register.html">سجّل الآن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>تواصل</h3>
+        <ul>
+          <li><a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a></li>
+          <li><a href="https://t.me/fatema1777" target="_blank" rel="noopener">قناة تليجرام</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61556978948907" target="_blank" rel="noopener">فيسبوك</a></li>
+          <li><a href="contact.html">القاهرة، مصر</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="yr"></span> مركز فاطمة الزهراء التعليمي. جميع الحقوق محفوظة.</span>
+      <span>حصص فردية أونلاين · إجازة بالسند المتصل</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floaters" id="floaters">
+  <a class="floater floater--gold" href="https://wa.me/201122920352" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></span><span class="sr-only">واتساب</span></a>
+  <a class="floater" href="tel:+201122920352" aria-label="اتصل" title="اتصل"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg></span><span class="sr-only">اتصل</span></a>
+</div>
+
+
+<script>
+(function(){
+  var d=document;
+  var yr=d.getElementById('yr'); if(yr){yr.textContent=new Date().getFullYear();}
+  var b=d.getElementById('burger'), m=d.getElementById('mobileNav');
+  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});}
+  function run(){
+    var C=2*Math.PI*30;
+    d.querySelectorAll('.ring__svg .val').forEach(function(c){
+      var p=+c.getAttribute('data-pct')||0;
+      c.style.strokeDasharray=C; c.style.strokeDashoffset=C;
+      requestAnimationFrame(function(){c.style.strokeDashoffset=C*(1-p/100);});
+    });
+    d.querySelectorAll('.bar__fill').forEach(function(f){
+      var p=+f.getAttribute('data-pct')||0;
+      requestAnimationFrame(function(){f.style.width=p+'%';});
+    });
+  }
+  if(d.readyState==='complete'){run();}else{window.addEventListener('load',run);}
+  var els=d.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e);});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('is-in');});},1500);
+  } else { els.forEach(function(e){e.classList.add('is-in');}); }
+  var f=d.getElementById('floaters');
+  if(f){
+    var lastY=0, tucked=false;
+    var upd=function(){
+      var y=window.pageYOffset||d.documentElement.scrollTop;
+      var hide=(y<420)||(y>lastY+6&&y>520);
+      if(hide!==tucked){f.classList.toggle('is-tucked',hide);tucked=hide;}
+      lastY=y;
+    };
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+})();
+</script>
