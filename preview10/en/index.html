@@ -11,7 +11,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=016b413a">
+<link rel="stylesheet" href="../assets/css/v2.css?v=0df82881">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','Review '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -48,7 +48,7 @@ if('IntersectionObserver' in window){
 fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(setData).catch(function(){});
 });</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="header">
@@ -59,12 +59,12 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
     <nav class="nav" aria-label="Main navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a></nav>
     <div class="header__end">
       <a class="lang" href="../index.html" hreflang="ar" lang="ar">ع</a>
-      <a class="btn btn--primary btn--sm header__pill" href="register.html">Book a trial</a>
+      <a class="btn btn--ghost btn--sm header__pill header__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a><a class="btn btn--primary btn--sm header__pill" href="register.html">Book a trial</a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu"><span class="i i--22" aria-hidden="true"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></span></button>
     </div>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
-    <ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../index.html" hreflang="ar" lang="ar">العربية</a></li></ul>
+    <ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../index.html" hreflang="ar" lang="ar">العربية</a></li></ul>
     <div class="mnav__extra">
       <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">Telegram</a>
@@ -74,6 +74,7 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
   </nav>
 </header>
 <main id="main">
+
 <section class="hero-t">
   <div class="wrap">
     <div class="hero-t__arch">
@@ -95,49 +96,86 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
       </ul>
     </div>
   </div>
+
+    <div class="hero-t__verse">
+      <div class="wrap">
+        <p class="hero-t__hadith">&laquo;The best of you are those who learn the Qur&rsquo;an and teach it.&raquo;</p>
+        <span class="hero-t__src">Narrated by al-Bukhari</span>
+        <ul class="hero-t__ticks">
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Qur&rsquo;an memorisation</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Recitation and tajweed</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Islamic studies</li>
+          <li><span class="hero-t__tk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Islamic character</li>
+        </ul>
+      </div>
+    </div>
 </section>
 
-
-<section class="section tutor" id="tutor">
+<section class="section ch-t" id="programmes">
   <div class="wrap">
-    <div class="tutor-panel">
-      <div class="tutor-panel__grid">
-        <div class="tutor-panel__body">
-          <h2 class="tutor-panel__title">Every lesson is one-to-one online</h2>
-          <p class="tutor-panel__lead">The lesson is between the student and the teacher only.</p>
-          <div class="trust-row"><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-badge-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m9 12 2 2 4-4" /></svg></span></span><span>Certified ijazah</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span></span><span>One-to-one online</span></div><div class="trust__item"><span class="iconbox"><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span></span><span>A record for every lesson</span></div></div>
-        </div>
-        <figure class="tutor-panel__media">
-          <img src="../assets/img/quran-open.jpg" alt="An open Quran on a stand — illustrative photo" width="900" height="675" loading="lazy" decoding="async">
-        </figure>
-      </div>
-      <div class="statsbar">
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="teachers">20</span><span class="statsbar__lbl">Teachers</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="students">150</span><span class="statsbar__lbl">Students</span></div>
-      <div class="statsbar__cell"><span class="statsbar__num" data-stat="programs">6</span><span class="statsbar__lbl">Learning programs</span></div>
+    <div class="sec-t__head">
+      <span class="sec-t__kicker"><i></i>Where to start?<i></i></span>
+      <h2>Choose the program <span class="gold">that suits you</span></h2>
+    </div>
+    <div class="ch-t__grid">
+        <a class="chcard" href="programs.html#tajweed">
+          <img src="../assets/img/article-3.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+          <b class="chcard__t">Recitation and tajweed</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#hifz">
+          <img src="../assets/img/article-4.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+          <b class="chcard__t">Qur&rsquo;an memorisation</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#islamic">
+          <img src="../assets/img/hero-mihrab.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+          <b class="chcard__t">Islamic studies</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#akhlaq">
+          <img src="../assets/img/circle-wide.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">Islamic character</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#kids">
+          <img src="../assets/img/hero-kids-v5.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <b class="chcard__t">Foundation for children</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
+        <a class="chcard" href="programs.html#ijaza">
+          <img src="../assets/img/hero-teacher.jpg" alt="" loading="lazy" decoding="async">
+          <span class="chcard__ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="m8.2 13.3-1.7 8 5.5-3 5.5 3-1.7-8"/></svg></span>
+          <b class="chcard__t">Ijazah with a connected chain</b>
+          <span class="chcard__go">Start here <span aria-hidden="true">&larr;</span></span>
+        </a>
     </div>
   </div>
 </section>
 
-
-
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
-
-<section class="section" id="audience">
+<section class="section tsplit" id="trial">
   <div class="wrap">
-    <div class="section__head section__head--split section__head--media"><div class="section__text"><span class="eyebrow eyebrow--pill"><span class="dot"></span>Who it&#39;s for?</span><h2>Everyone starts from <span class="h2b">where they are</span></h2><p>A child at the first letter, an adult who wants their recitation corrected, or a guardian following their child: everyone starts from their own level.</p></div><div class="crest crest--lg crest--section" aria-hidden="true"><svg class="crest__frame" viewBox="0 0 100 132" preserveAspectRatio="none" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg><img class="crest__logo" src="../assets/img/logo-full-green.png" alt="" width="287" height="240"><span class="crest__badge"><span class="crest__badge-t">Ijazah</span><span class="crest__badge-s">Connected chain</span></span></div>
-      <figure class="audience__photo">
-        <picture>
-          <source type="image/webp" sizes="(max-width: 900px) 124px, 240px" srcset="../assets/img/student-arch-124.webp 124w, ../assets/img/student-arch-240.webp 240w, ../assets/img/student-arch-248.webp 248w, ../assets/img/student-arch-480.webp 480w">
-          <img src="../assets/img/student-arch-240.jpg" sizes="(max-width: 900px) 124px, 240px" srcset="../assets/img/student-arch-124.jpg 124w, ../assets/img/student-arch-240.jpg 240w, ../assets/img/student-arch-248.jpg 248w, ../assets/img/student-arch-480.jpg 480w" width="240" height="317" loading="lazy" decoding="async" alt="A student learning online with headphones and a laptop">
-        </picture>
-        <svg class="audience__photo-frame" viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 132 L2 78 Q2 22 50 2 Q98 22 98 78 L98 132 Z"/></svg>
-      </figure></div>
-    <div class="grid4"><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span></span><h3 class="card__title">Children</h3></div><p class="card__text">Foundation from the basics: letters and recitation with tools that fit their age.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span></span><h3 class="card__title">Adults</h3></div><p class="card__text">Start from your level: correcting recitation or new memorisation, with no embarrassment.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span></span><h3 class="card__title">Guardians</h3></div><p class="card__text">A regular report showing the passage, the mistake and the next plan.</p></article><article class="card reveal card--ico"><div class="card__head"><span class="card__medal"><span class="i i--24" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span></span><h3 class="card__title">Beginners</h3></div><p class="card__text">From the first letter: correct reading before memorisation.</p></article></div>
+    <div class="tsplit__grid">
+      <div class="tsplit__text">
+        <span class="sec-t__kicker"><i></i>Trial lesson<i></i></span>
+        <h2>Try a lesson <span class="gold">before you decide</span></h2>
+        <p>See it for yourself first: book a free trial lesson, we look at your level, and we agree the right starting plan for you or your child, with no obligation.</p>
+      </div>
+      <div class="tsplit__card">
+        <h3>Book your trial lesson</h3>
+        <p class="tsplit__note">Online registration is not available at the moment.</p>
+        <p class="tsplit__note2">If you would like a trial lesson, message the centre on WhatsApp and we will reply and agree a time with you.</p>
+        <a class="btn btn--gold tsplit__btn" href="https://wa.me/201122920352" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="tsplit__link" href="register.html">Registration page &larr;</a>
+      </div>
+    </div>
   </div>
 </section>
-
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
 
 <section class="section prog-t" id="programmes">
   <div class="wrap">
@@ -228,6 +266,33 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
     </div>
   </div>
 </section>
+
+<section class="section nums-t" id="numbers">
+  <div class="wrap">
+    <span class="sec-t__kicker nums-t__kicker"><i></i>The centre in numbers<i></i></span>
+    <div class="nums-t__grid">
+      <div class="numt"><b>20</b><span>Qur&rsquo;an teachers</span></div>
+      <div class="numt"><b>150</b><span>Students</span></div>
+      <div class="numt"><b>6</b><span>Programs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="how">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <span class="eyebrow">How to start</span>
+      <h2>From enrolling to your <span class="h2b">first recitation</span></h2>
+      <p>Four steps, and the first lesson is free before any commitment.</p>
+    </div>
+    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">1</div><h3 class="step__title">Create an account</h3><p class="step__text">Your details and your child's in one minute.</p></div><div class="step"><div class="step__num">2</div><h3 class="step__title">Choose the teacher</h3><p class="step__text">We suggest a teacher that fits the level and the time.</p></div><div class="step"><div class="step__num">3</div><h3 class="step__title">Book a lesson</h3><p class="step__text">You pick a time from the available slots.</p></div><div class="step"><div class="step__num">4</div><h3 class="step__title">Start memorising</h3><p class="step__text">A free trial lesson, then a clear plan.</p></div></div>
+  </div>
+    <div class="how-cta">
+      <a class="btn btn--primary" href="register.html">Create your account</a>
+      <span class="how-cta__alt">Already have an account? <a href="https://fatema-alzahraa.onrender.com/login">Log in</a></span>
+    </div>
+</section>
+
 <section class="section pkg-t" id="pricing">
   <div class="wrap">
     <div class="sec-t__head">
@@ -282,47 +347,12 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
   </div>
 </section>
 
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
-
-<section class="section" id="record">
-  <div class="wrap record">
-    <div class="record__text">
-      <span class="eyebrow">What sets us apart</span>
-      <h2>A lesson record <span class="gold">for every lesson</span></h2>
-      <p class="lead">A written record after every lesson: what was done, and what comes next.</p>
-      <ul class="points">
-        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>The passage the student reached in recitation and memorisation.</span></li>
-        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>The recurring mistakes by name: elongation, nasalisation, a wrong stop.</span></li>
-        <li><span class="i i--20" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span>The revision plan and the homework for the next lesson, written down.</span></li>
-      </ul>
-      <a class="link-gold" href="about.html">Learn more <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <div class="record__frame">
-      <div class="sheet">
-        <div class="sheet__top"><span>Lesson record</span><span class="sheet__badge">Sample</span></div>
-        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>Recitation:</b> Surah Al-Mulk, from its start to the stopping point.</span></div>
-        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>New memorisation:</b> a passage of Surah Al-Mulk with what came before it consolidated.</span></div>
-        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>Recurring mistakes:</b> natural elongation, and nasalisation in noon and meem.</span></div>
-        <div class="sheet__row"><span class="i i--16" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></svg></span><span><b>Next plan:</b> consolidate the passage and revise the previous material before the lesson.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
-
-<section class="section section--tint" id="how">
+<section class="section section--tint" id="faq">
   <div class="wrap">
-    <div class="section__head section__head--center">
-      <span class="eyebrow">How to start</span>
-      <h2>From enrolling to your <span class="h2b">first recitation</span></h2>
-      <p>Four steps, and the first lesson is free before any commitment.</p>
-    </div>
-    <div class="steps"><span class="steps__line" aria-hidden="true"></span><div class="step"><div class="step__num">1</div><h3 class="step__title">Create an account</h3><p class="step__text">Your details and your child's in one minute.</p></div><div class="step"><div class="step__num">2</div><h3 class="step__title">Choose the teacher</h3><p class="step__text">We suggest a teacher that fits the level and the time.</p></div><div class="step"><div class="step__num">3</div><h3 class="step__title">Book a lesson</h3><p class="step__text">You pick a time from the available slots.</p></div><div class="step"><div class="step__num">4</div><h3 class="step__title">Start memorising</h3><p class="step__text">A free trial lesson, then a clear plan.</p></div></div>
+    <div class="section__head section__head--row"><span class="eyebrow">FAQ</span><h2>Questions <span class="h2b">before you start</span></h2><a class="btn btn--ghost btn--sm faq__all" href="faq.html">All questions</a><p>Short answers to the recurring questions.</p></div>
+    <div class="faq"><details><summary>Are lessons online or in person?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Every lesson is one-to-one online, with no groups and no classrooms. The lesson is between the student and the teacher only.</p></details><details><summary>Do you teach children and adults?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes. Both are enrolled, and every student starts from the level they are actually at.</p></details><details><summary>What does the guardian receive after a lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">A written record with the passage, the mistake by name, the next revision and the homework for the following lesson.</p></details><details><summary>Is there a trial lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes, a free trial lesson before any commitment. Book it from the home page.</p></details><details><summary>How do I start?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Book a free trial lesson, we confirm the time on WhatsApp, and then you choose the program.</p></details><details><summary>Is the chain connected?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">The ijazah is with a connected chain for those who finish the path.</p></details></div>
   </div>
 </section>
-
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
 
 <section class="section" id="articles">
   <div class="wrap">
@@ -398,8 +428,7 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
   </div>
 </section>
 
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
-
+<!-- TODO: sample testimonial cards. Replace with real quotes or remove before the site goes live on his domain. -->
 <section class="section quote-t" id="testimonials">
   <div class="wrap">
     <div class="sec-t__head">
@@ -424,25 +453,6 @@ fetch('../data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.js
       </figure>
     </div>
     <p class="quote-t__note">These are samples for illustration until real reviews arrive from the centre, and they carry no names or photos.</p>
-  </div>
-</section>
-<section class="section trial-sec" id="trial">
-  <div class="wrap">
-    <div class="trial-sec__box">
-      <h2>Is there a trial lesson?</h2>
-      <p>Yes, a free trial lesson before any commitment. Book it from the home page.</p>
-      <a class="btn btn--primary" href="register.html">Book a free trial</a>
-    </div>
-  </div>
-</section>
-
-
-<div class="wrap"><div class="orn" aria-hidden="true"><svg viewBox="0 0 132 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 7h48M84 7h48"/><path d="M66 1l6 6-6 6-6-6z" fill="currentColor" stroke="none"/><circle cx="56" cy="7" r="1.6" fill="currentColor" stroke="none"/><circle cx="76" cy="7" r="1.6" fill="currentColor" stroke="none"/></svg></div></div>
-
-<section class="section section--tint" id="faq">
-  <div class="wrap">
-    <div class="section__head"><span class="eyebrow">FAQ</span><h2>Questions <span class="h2b">before you start</span></h2><p>Short answers to the recurring questions.</p></div>
-    <div class="faq"><details><summary>Are lessons online or in person?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Every lesson is one-to-one online, with no groups and no classrooms. The lesson is between the student and the teacher only.</p></details><details><summary>Do you teach children and adults?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes. Both are enrolled, and every student starts from the level they are actually at.</p></details><details><summary>What does the guardian receive after a lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">A written record with the passage, the mistake by name, the next revision and the homework for the following lesson.</p></details><details><summary>Is there a trial lesson?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Yes, a free trial lesson before any commitment. Book it from the home page.</p></details><details><summary>How do I start?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">Book a free trial lesson, we confirm the time on WhatsApp, and then you choose the program.</p></details><details><summary>Is the chain connected?<span class="i i--20" aria-hidden="true"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /></svg></span></summary><p class="answer">The ijazah is with a connected chain for those who finish the path.</p></details></div>
   </div>
 </section>
 
