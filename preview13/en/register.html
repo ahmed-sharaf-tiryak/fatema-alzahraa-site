@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=81533db6">
+<link rel="stylesheet" href="../assets/css/v2.css?v=c9fad970">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
     <ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li>
-          <li><a href="teachers.html">Teachers</a></li><li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../register.html" hreflang="ar" lang="ar">العربية</a></li></ul>
+          <li></li><li><a href="packages.html">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../register.html" hreflang="ar" lang="ar">العربية</a></li></ul>
     <div class="mnav__extra">
       <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">Telegram</a>
@@ -108,7 +108,7 @@
         <div class="form__foot">
           <button class="btn btn--primary btn--block" type="submit" id="trialSubmit"><span class="btn__label">Send enrollment request</span></button>
           <p class="form__note">Your details go straight to the center and we will contact you on WhatsApp.</p>
-          <p class="form__wait" id="formWait" hidden>The server is waking up. The first request can take up to a minute, please wait.</p>
+          <p class="form__wait" id="formWait" role="status" aria-live="polite" hidden><span class="form__spin" aria-hidden="true"></span><span>Sending your request… the first request can take up to a minute, please wait.</span></p>
           <p class="form__ok" id="formOk" role="status" hidden>We have your request. We will contact you on WhatsApp shortly.</p>
           <div class="form__fail" id="formFail" hidden><p class="form__fail-text">We could not send the request. Please try again in a moment.</p><a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">Request the lesson on WhatsApp</a></div>
           <p class="form__alt"><a class="form__alt-link" href="https://wa.me/201122920352" target="_blank" rel="noopener">Or request the lesson directly on WhatsApp</a></p>
@@ -203,9 +203,10 @@
   function v(n){var e=form.elements[n]; return e&&typeof e.value==='string'?e.value.trim():'';}
   function cut(s,n){return s.length>n?s.slice(0,n):s;}
   function showFail(kind){ if(okBox) okBox.hidden=true; if(failBox){failBox.hidden=false; if(failTxt) failTxt.textContent=MSG[kind]||MSG.generic;} }
-  var waitEl=document.getElementById('formWait'), waitT=null;
-  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'Sending...':baseLabel;
-    if(waitEl){ if(waitT){clearTimeout(waitT); waitT=null;} if(on){ waitEl.hidden=true; waitT=setTimeout(function(){waitEl.hidden=false;},6000);} else { waitEl.hidden=true; } } }
+  var waitEl=document.getElementById('formWait'), sending=false, sentBody='';
+  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'Sending…':baseLabel;
+    form.setAttribute('aria-busy',on?'true':'false');
+    if(waitEl) waitEl.hidden=!on; }
 
   if(!API){
     form.classList.add('is-closed');
@@ -219,6 +220,7 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!API){ if(unavailable) unavailable.hidden=false; return; }
+    if(sending) return;
     clearErrs();
     var name=v('name'), phone=v('phone'), digits=phone.replace(/[^\d]/g,''), bad=false;
     if(name.length<2){setErr('fName','Please write your name'); bad=true;}
@@ -244,28 +246,54 @@
     if(BOT_FIELD){ var trap=document.getElementById('fCompany'); payload[BOT_FIELD]=trap?trap.value:''; }
     if(JSON.stringify(payload).length>7800){ payload[FIELDS.notes||'notes']=cut(raw.notes||'',800); }
 
+    var body=JSON.stringify(payload);
+    /* dedupe: the same registration is never posted twice. A second click while the request
+       is in flight is ignored, and resubmitting data we already delivered just shows the
+       success box again. */
+    if(sentBody && body===sentBody){ if(failBox) failBox.hidden=true; if(okBox) okBox.hidden=false; return; }
     if(okBox) okBox.hidden=true; if(failBox) failBox.hidden=true;
-    busy(true);
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){
-        return r.text().then(function(txt){
-          var data={}; try{data=txt?JSON.parse(txt):{};}catch(err){data={};}
-          if(r.status===201 || r.status===200){ okBox.hidden=false; form.reset(); return; }
-          if(r.status===400){
-            if(data && data.errors && typeof data.errors==='object'){
-              var shown=false;
-              for(var f in data.errors){ var id=ERR_MAP[f]; if(id){ setErr(id,String(data.errors[f])); shown=true; } }
-              if(shown){ var first=form.querySelector('.has-error input,.has-error select'); if(first) first.focus(); return; }
-            }
-            showFail(data && data.code==='invalid_json'?'invalid_json':'generic'); return;
+    sending=true; busy(true);
+    /* the platform sleeps when idle and its first request after that can take 50-100s, so the
+       request gets a long timeout and one automatic retry before the visitor hears a failure. */
+    var tries=0, TIMEOUT=130000;
+    function postOnce(){
+      var opts={method:'POST',headers:{'Content-Type':'application/json'},body:body};
+      var ctrl=null, timer=null;
+      if(window.AbortController){ ctrl=new AbortController(); opts.signal=ctrl.signal;
+        timer=setTimeout(function(){ try{ctrl.abort();}catch(err){} },TIMEOUT); }
+      return fetch(API,opts).then(function(r){ if(timer) clearTimeout(timer); return r; },
+        function(err){ if(timer) clearTimeout(timer); throw err; });
+    }
+    function read(r){
+      return r.text().then(function(txt){
+        var data={}; try{data=txt?JSON.parse(txt):{};}catch(err){data={};}
+        if(r.status===201 || r.status===200){ return {ok:true}; }
+        if(r.status===400){
+          if(data && data.errors && typeof data.errors==='object'){
+            var shown=false;
+            for(var f in data.errors){ var id=ERR_MAP[f]; if(id){ setErr(id,String(data.errors[f])); shown=true; } }
+            if(shown){ var first=form.querySelector('.has-error input,.has-error select'); if(first) first.focus(); return {ok:false,stop:true}; }
           }
-          if(r.status===413){ showFail('too_large'); return; }
-          if(r.status===429){ showFail('rate'); return; }
-          showFail('server');
-        });
-      })
-      .catch(function(){ showFail('network'); })
-      .then(function(){ busy(false); });
+          return {ok:false,stop:true,kind:(data && data.code==='invalid_json')?'invalid_json':'generic'};
+        }
+        if(r.status===413){ return {ok:false,stop:true,kind:'too_large'}; }
+        if(r.status===429){ return {ok:false,stop:true,kind:'rate'}; }
+        return {ok:false,kind:'server'};
+      });
+    }
+    function go(){
+      tries++;
+      return postOnce().then(read).then(function(res){
+        if(res.ok){ sentBody=body; if(okBox) okBox.hidden=false; form.reset(); return; }
+        if(res.stop){ showFail(res.kind); return; }
+        if(tries<2){ if(lab) lab.textContent='Retrying…'; return go(); }
+        showFail(res.kind||'server');
+      }, function(){
+        if(tries<2){ if(lab) lab.textContent='Retrying…'; return go(); }
+        showFail('network');
+      });
+    }
+    go().then(function(){ sending=false; busy(false); }, function(){ sending=false; busy(false); });
   });
 })();
 </script>

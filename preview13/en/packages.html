@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/Amiri-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/PlexA-400-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/type.css">
-<link rel="stylesheet" href="../assets/css/v2.css?v=81533db6">
+<link rel="stylesheet" href="../assets/css/v2.css?v=c9fad970">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <meta name="trial-endpoint" content="https://fatema-alzahraa.onrender.com">
 </head>
@@ -33,7 +33,7 @@
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
     <ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li>
-          <li><a href="teachers.html">Teachers</a></li><li><a href="packages.html" aria-current="page">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../packages.html" hreflang="ar" lang="ar">العربية</a></li></ul>
+          <li></li><li><a href="packages.html" aria-current="page">Packages</a></li><li><a href="articles.html">Articles</a></li><li><a class="mnav__cta" href="register.html">Book a trial</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">Log in</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="../packages.html" hreflang="ar" lang="ar">العربية</a></li></ul>
     <div class="mnav__extra">
       <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">Telegram</a>
@@ -124,6 +124,8 @@
   var em=document.querySelector('meta[name="trial-endpoint"]');
   var base=(em&&em.content||'').trim().replace(/\/+$/,'');
   var API=base?base+'/api/registrations':'';
+  var sending=false, sentBody='';
+  function show(kind,txt){ status.hidden=false; status.className='builder__status '+kind; status.textContent=txt; }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.elements.name.value.trim(), phone=form.elements.phone.value.trim();
@@ -131,17 +133,51 @@
     if(name.length<2){status.hidden=false;status.className='builder__status is-err';status.textContent='Please write your name';form.elements.name.focus();return;}
     if(phone.replace(/[^\d]/g,'').length<8){status.hidden=false;status.className='builder__status is-err';status.textContent='Please write a valid mobile number';form.elements.phone.focus();return;}
     if(!API){status.hidden=false;status.className='builder__status is-err';status.textContent='Requests are unavailable right now. Message us on WhatsApp.';return;}
-    btn.disabled=true;
-    var body={name:name,phone:phone,program:cur.dataset.label,
-      notes:'Chosen plan: '+cur.dataset.label+' — '+cur.dataset.price+' EGP'+(days?' | Preferred days: '+days:'')+(notes?' | '+notes:''),
+    if(sending) return;
+    var chosen=cur.dataset.label, chosenPrice=cur.dataset.price;
+    var body={name:name,phone:phone,program:chosen,
+      notes:'Selected package: '+chosen+' — '+chosenPrice+' EGP'+(days?' | Preferred days: '+days:'')+(notes?' | '+notes:''),
       locale:'en',source:'package-builder',company:''};
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){if(!r.ok)throw new Error('bad');return r.json().catch(function(){return {};});})
-      .then(function(){form.reset();status.hidden=false;status.className='builder__status is-ok';
-        status.textContent='We have your request for '+cur.dataset.label+'. We will call you to confirm the times.';})
-      .catch(function(){status.hidden=false;status.className='builder__status is-err';
-        status.textContent='We could not send the request. Try again, or message us on WhatsApp: ';})
-      .then(function(){btn.disabled=false;});
+    var bodyStr=JSON.stringify(body);
+    /* dedupe: the same request is never posted twice. */
+    if(sentBody && bodyStr===sentBody){ show('is-ok','We got your request for '+chosen+'. We will call you to confirm the times.'); return; }
+    sending=true; btn.disabled=true;
+    show('is-wait','Sending your request… the first request can take up to a minute.');
+    var tries=0, TIMEOUT=130000;
+    function postOnce(){
+      var opts={method:'POST',headers:{'Content-Type':'application/json'},body:bodyStr};
+      var ctrl=null, timer=null;
+      if(window.AbortController){ ctrl=new AbortController(); opts.signal=ctrl.signal;
+        timer=setTimeout(function(){ try{ctrl.abort();}catch(err){} },TIMEOUT); }
+      return fetch(API,opts).then(function(r){ if(timer) clearTimeout(timer); return r; },
+        function(err){ if(timer) clearTimeout(timer); throw err; });
+    }
+    function read(r){
+      return r.text().then(function(txt){
+        var data={}; try{data=txt?JSON.parse(txt):{};}catch(err){data={};}
+        if(r.status===200 || r.status===201){ return {ok:true}; }
+        if(r.status===400){
+          var msg=(data && data.errors && (data.errors.phone||data.errors.name))||'';
+          return {ok:false,stop:true,msg:String(msg||'')};
+        }
+        if(r.status===413){ return {ok:false,stop:true,msg:'That request is too long. Shorten the notes and try again.'}; }
+        if(r.status===429){ return {ok:false,stop:true,msg:'Too many attempts in a short time. Wait a moment and try again.'}; }
+        return {ok:false,kind:'server'};
+      });
+    }
+    function go(){
+      tries++;
+      return postOnce().then(read).then(function(res){
+        if(res.ok){ sentBody=bodyStr; form.reset(); show('is-ok','We got your request for '+chosen+'. We will call you to confirm the times.'); return; }
+        if(res.stop){ show('is-err',res.msg||'We could not send the request. Try again, or message us on WhatsApp.'); return; }
+        if(tries<2){ show('is-wait','Retrying… the first request can take up to a minute.'); return go(); }
+        show('is-err','We could not send the request. Try again, or message us on WhatsApp.');
+      }, function(){
+        if(tries<2){ show('is-wait','Retrying… the first request can take up to a minute.'); return go(); }
+        show('is-err','We could not send the request. Try again, or message us on WhatsApp.');
+      });
+    }
+    go().then(function(){ sending=false; btn.disabled=false; }, function(){ sending=false; btn.disabled=false; });
   });
 })();
 </script>
