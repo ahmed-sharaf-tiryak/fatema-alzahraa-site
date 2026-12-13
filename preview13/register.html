@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/Amiri-700-ar.ttf" as="font" type="font/truetype" crossorigin>
 <link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/type.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=81533db6">
+<link rel="stylesheet" href="assets/css/v2.css?v=c9fad970">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل">
     <ul><li><a href="about.html">عن المركز</a></li><li><a href="programs.html">البرامج</a></li>
-          <li><a href="teachers.html">المعلمون</a></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li><a class="mnav__cta" href="register.html">احجز حصة تجريبية</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/register.html" hreflang="en" lang="en">English</a></li></ul>
+          <li></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li><a class="mnav__cta" href="register.html">احجز حصة تجريبية</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/register.html" hreflang="en" lang="en">English</a></li></ul>
     <div class="mnav__extra">
       <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">تليجرام</a>
@@ -63,6 +63,7 @@
           <p class="form__unavailable-s">لو حابب تحجز حصة تجريبية، كلّمنا على واتساب المركز وهنرد عليك ونحدد الموعد معاك.</p>
           <a class="btn btn--primary btn--block" href="https://wa.me/201122920352" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
         </div>
+        <p class="form__req">* مطلوب</p>
         <div class="hp" aria-hidden="true"><label for="fCompany">Company</label><input id="fCompany" name="company" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field">
           <label for="fName">اسم ولي الأمر <span class="req">*</span></label>
@@ -81,6 +82,7 @@
         <div class="field">
           <label for="fProgram">البرنامج <span class="hint">(اختياري)</span></label>
           <select id="fProgram" name="program"><option value="">اختر البرنامج</option><option>تلاوة القرآن الكريم والتجويد</option><option>تحفيظ القرآن الكريم</option><option>الدراسات الإسلامية</option><option>تعليم الأخلاق الإسلامية</option><option>برنامج تأسيس الأطفال</option><option>الحصول على إجازة في القرآن الكريم</option><option>غير متأكد، أرغب في الاستشارة</option></select>
+          <input type="hidden" id="fPackage" name="package" value="">
         </div>
         
         <div class="field" data-field="country">
@@ -120,7 +122,7 @@
         <div class="form__foot">
           <button class="btn btn--primary btn--block" type="submit" id="trialSubmit"><span class="btn__label">إرسال طلب التسجيل</span></button>
           <p class="form__note">بياناتك بتوصل للمركز مباشرة، وهنتواصل معاك على واتساب.</p>
-          <p class="form__wait" id="formWait" hidden>الخادم بيجهّز الطلب، وأول مرة ممكن ياخد لحد دقيقة. استنى شوية من فضلك.</p>
+          <p class="form__wait" id="formWait" role="status" aria-live="polite" hidden><span class="form__spin" aria-hidden="true"></span><span>جاري إرسال الطلب… أول مرة ممكن ياخد لحد دقيقة، استنى من فضلك.</span></p>
           <p class="form__ok" id="formOk" role="status" hidden>وصلنا طلبك. هنتواصل معاك على واتساب في أقرب وقت.</p>
           <div class="form__fail" id="formFail" hidden>
             <p class="form__fail-text">مقدرناش نرسل الطلب دلوقتي. جرّب تاني بعد لحظات.</p>
@@ -217,7 +219,7 @@
      platform names it differently. */
   var BOT_FIELD='company';
   /* field map: page field -> platform field. Set a value to null to drop it. */
-  var FIELDS={name:'name',phone:'phone',child_name:'child_name',child_age:'child_age',student_age:'student_age',country:'country',teacher_preference:'teacher_preference',program:'program',notes:'notes',locale:'locale',source:'source'};
+  var FIELDS={name:'name',phone:'phone',child_name:'child_name',child_age:'child_age',student_age:'student_age',country:'country',teacher_preference:'teacher_preference',program:'program',package:'package',notes:'notes',locale:'locale',source:'source'};
   var ERR_MAP={name:'fName',phone:'fPhone',child_name:'fChild',child_age:'fChild',student_age:'fAge',country:'fCountry',teacher_preference:'fTeacher',program:'fProgram',notes:'fNote'};
   var okBox=document.getElementById('formOk'), failBox=document.getElementById('formFail'), failTxt=failBox?failBox.querySelector('.form__fail-text'):null;
   var unavailable=document.getElementById('formUnavailable');
@@ -239,9 +241,10 @@
   function v(n){var e=form.elements[n]; return e&&typeof e.value==='string'?e.value.trim():'';}
   function cut(s,n){return s.length>n?s.slice(0,n):s;}
   function showFail(kind){ if(okBox) okBox.hidden=true; if(failBox){failBox.hidden=false; if(failTxt) failTxt.textContent=MSG[kind]||MSG.generic;} }
-  var waitEl=document.getElementById('formWait'), waitT=null;
-  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'بنرسل...':baseLabel;
-    if(waitEl){ if(waitT){clearTimeout(waitT); waitT=null;} if(on){ waitEl.hidden=true; waitT=setTimeout(function(){waitEl.hidden=false;},6000);} else { waitEl.hidden=true; } } }
+  var waitEl=document.getElementById('formWait'), sending=false, sentBody='';
+  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'جاري الإرسال…':baseLabel;
+    form.setAttribute('aria-busy',on?'true':'false');
+    if(waitEl) waitEl.hidden=!on; }
 
   if(!API){
     form.classList.add('is-closed');
@@ -255,6 +258,7 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!API){ if(unavailable) unavailable.hidden=false; return; }
+    if(sending) return;
     clearErrs();
     var name=v('name'), phone=v('phone'), digits=phone.replace(/[^\d]/g,''), bad=false;
     if(name.length<2){setErr('fName','اكتب الاسم من فضلك'); bad=true;}
@@ -280,28 +284,54 @@
     if(BOT_FIELD){ var trap=document.getElementById('fCompany'); payload[BOT_FIELD]=trap?trap.value:''; }
     if(JSON.stringify(payload).length>7800){ payload[FIELDS.notes||'notes']=cut(raw.notes||'',800); }
 
+    var body=JSON.stringify(payload);
+    /* dedupe: the same registration is never posted twice. A second click while the request
+       is in flight is ignored (the button is disabled too), and resubmitting data we already
+       delivered just shows the success box again. */
+    if(sentBody && body===sentBody){ if(failBox) failBox.hidden=true; if(okBox) okBox.hidden=false; return; }
     if(okBox) okBox.hidden=true; if(failBox) failBox.hidden=true;
-    busy(true);
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){
-        return r.text().then(function(txt){
-          var data={}; try{data=txt?JSON.parse(txt):{};}catch(err){data={};}
-          if(r.status===201 || r.status===200){ okBox.hidden=false; form.reset(); return; }
-          if(r.status===400){
-            if(data && data.errors && typeof data.errors==='object'){
-              var shown=false;
-              for(var f in data.errors){ var id=ERR_MAP[f]; if(id){ setErr(id,String(data.errors[f])); shown=true; } }
-              if(shown){ var first=form.querySelector('.has-error input,.has-error select'); if(first) first.focus(); return; }
-            }
-            showFail(data && data.code==='invalid_json'?'invalid_json':'generic'); return;
+    sending=true; busy(true);
+    /* the platform sleeps when idle and its first request after that can take 50-100s, so the
+       request gets a long timeout and one automatic retry before the visitor hears a failure. */
+    var tries=0, TIMEOUT=130000;
+    function postOnce(){
+      var opts={method:'POST',headers:{'Content-Type':'application/json'},body:body};
+      var ctrl=null, timer=null;
+      if(window.AbortController){ ctrl=new AbortController(); opts.signal=ctrl.signal;
+        timer=setTimeout(function(){ try{ctrl.abort();}catch(err){} },TIMEOUT); }
+      return fetch(API,opts).then(function(r){ if(timer) clearTimeout(timer); return r; },
+        function(err){ if(timer) clearTimeout(timer); throw err; });
+    }
+    function read(r){
+      return r.text().then(function(txt){
+        var data={}; try{data=txt?JSON.parse(txt):{};}catch(err){data={};}
+        if(r.status===201 || r.status===200){ return {ok:true}; }
+        if(r.status===400){
+          if(data && data.errors && typeof data.errors==='object'){
+            var shown=false;
+            for(var f in data.errors){ var id=ERR_MAP[f]; if(id){ setErr(id,String(data.errors[f])); shown=true; } }
+            if(shown){ var first=form.querySelector('.has-error input,.has-error select'); if(first) first.focus(); return {ok:false,stop:true}; }
           }
-          if(r.status===413){ showFail('too_large'); return; }
-          if(r.status===429){ showFail('rate'); return; }
-          showFail('server');
-        });
-      })
-      .catch(function(){ showFail('network'); })
-      .then(function(){ busy(false); });
+          return {ok:false,stop:true,kind:(data && data.code==='invalid_json')?'invalid_json':'generic'};
+        }
+        if(r.status===413){ return {ok:false,stop:true,kind:'too_large'}; }
+        if(r.status===429){ return {ok:false,stop:true,kind:'rate'}; }
+        return {ok:false,kind:'server'};
+      });
+    }
+    function go(){
+      tries++;
+      return postOnce().then(read).then(function(res){
+        if(res.ok){ sentBody=body; if(okBox) okBox.hidden=false; form.reset(); return; }
+        if(res.stop){ showFail(res.kind); return; }
+        if(tries<2){ if(lab) lab.textContent='بنعيد المحاولة…'; return go(); }
+        showFail(res.kind||'server');
+      }, function(){
+        if(tries<2){ if(lab) lab.textContent='بنعيد المحاولة…'; return go(); }
+        showFail('network');
+      });
+    }
+    go().then(function(){ sending=false; busy(false); }, function(){ sending=false; busy(false); });
   });
 })();
 </script>
@@ -332,3 +362,22 @@
 })();
 </script>
 <script>(function(){var b=document.querySelector(".theme-t");if(!b)return;function dark(){return document.documentElement.getAttribute("data-theme")==="dark";}var en=b.getAttribute("aria-label")==="Dark mode";function paint(){var d=dark();b.setAttribute("aria-pressed",d?"true":"false");var l=d?(en?"Light mode":"الوضع النهاري"):(en?"Dark mode":"الوضع الليلي");b.setAttribute("aria-label",l);b.setAttribute("title",l);}b.addEventListener("click",function(){var d=dark();if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("fz-theme",d?"light":"dark");}catch(e){}paint();});paint();})();</script>
+
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var prog=q.get('program'), pack=q.get('package');
+    if(prog){var sel=document.getElementById('fProgram');
+      if(sel){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text.trim()===prog.trim()){sel.selectedIndex=i;break;}}}}
+    if(pack){var hid=document.getElementById('fPackage'); if(hid) hid.value=pack;
+      var box=document.getElementById('pickedPackage');
+      if(!box){var form=document.getElementById('trialForm');
+        if(form){box=document.createElement('p'); box.id='pickedPackage'; box.className='form__picked';
+          var head=form.querySelector('.form__head')||form.firstElementChild;
+          if(head&&head.parentNode===form){head.insertAdjacentElement('afterend',box);}else{form.insertBefore(box,form.firstChild);}}}
+      if(box){box.textContent='الباقة المختارة: '+pack;}
+    }
+  }catch(e){}
+})();
+</script>

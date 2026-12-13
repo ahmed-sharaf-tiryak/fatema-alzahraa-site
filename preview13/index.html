@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/Amiri-700-ar.ttf" as="font" type="font/truetype" crossorigin>
 <link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/type.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=81533db6">
+<link rel="stylesheet" href="assets/css/v2.css?v=c9fad970">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','رأي '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -68,7 +68,7 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل">
     <ul><li><a href="about.html">عن المركز</a></li><li><a href="programs.html">البرامج</a></li>
-          <li><a href="teachers.html">المعلمون</a></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li><a class="mnav__cta" href="register.html">احجز حصة تجريبية</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul>
+          <li></li><li><a href="packages.html">الباقات</a></li><li><a href="articles.html">المقالات</a></li><li><a class="mnav__cta" href="register.html">احجز حصة تجريبية</a></li><li><a class="mnav__login" href="https://fatema-alzahraa.onrender.com/login">تسجيل الدخول</a></li><li><a href="faq.html">الأسئلة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul>
     <div class="mnav__extra">
       <div class="mnav__extra-links"><a href="https://wa.me/201122920352" target="_blank" rel="noopener">واتساب مباشر</a>
       <a href="https://t.me/fatema1777" target="_blank" rel="noopener">تليجرام</a>
@@ -342,7 +342,7 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
   <div class="wrap">
     <h2 class="sr-only" id="ijazah-title">إجازة قرآنية بسند متصل</h2>
     <div class="ijazah__stage">
-      <svg class="ijazah__frame" viewBox="0 0 720 860" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <svg class="ijazah__frame" viewBox="0 0 720 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
         <defs>
           <pattern id="ijazah-orn" width="120" height="120" patternUnits="userSpaceOnUse">
             <g fill="none" stroke="#D39F40" stroke-opacity="0.06" stroke-width="1.25">
@@ -358,15 +358,15 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
             <stop offset="0" stop-color="#1E5631" stop-opacity="0.30"/>
             <stop offset="1" stop-color="#04211D" stop-opacity="0"/>
           </radialGradient>
-          <clipPath id="ijazah-clip"><path d="M56 806 L56 690 L116 690 L116 372 C116 268 190 176 360 62 C530 176 604 268 604 372 L604 690 L664 690 L664 806 Z"/></clipPath>
+          <clipPath id="ijazah-clip"><path d="M56 588 L56 500 L116 500 L116 300 C116 205 200 120 360 40 C520 120 604 205 604 300 L604 500 L664 500 L664 588 Z"/></clipPath>
         </defs>
         <g clip-path="url(#ijazah-clip)">
-        <rect width="720" height="860" fill="#04211D"/>
-        <rect width="720" height="860" fill="url(#ijazah-orn)"/>
-        <rect width="720" height="860" fill="url(#ijazah-glow)"/>
+        <rect width="720" height="620" fill="#04211D"/>
+        <rect width="720" height="620" fill="url(#ijazah-orn)"/>
+        <rect width="720" height="620" fill="url(#ijazah-glow)"/>
         </g>
-        <path class="ijazah__arch" d="M56 806 L56 690 L116 690 L116 372 C116 268 190 176 360 62 C530 176 604 268 604 372 L604 690 L664 690 L664 806 Z" fill="none"/>
-        <path class="ijazah__arch-in" d="M142 690 L142 372 C142 288 206 202 360 96 C514 202 578 288 578 372 L578 690" fill="none"/>
+        <path class="ijazah__arch" d="M56 588 L56 500 L116 500 L116 300 C116 205 200 120 360 40 C520 120 604 205 604 300 L604 500 L664 500 L664 588 Z" fill="none"/>
+        <path class="ijazah__arch-in" d="M142 500 L142 300 C142 215 210 135 360 62 C510 135 578 215 578 300 L578 500" fill="none"/>
       </svg>
       <img class="ijazah__logo" src="assets/img/logo-white.png" alt="مركز فاطمة الزهراء التعليمي" width="900" height="753" decoding="async">
       <div class="ijazah__badge">
@@ -411,6 +411,19 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
       <p>الأسعار شهرية بالجنيه المصري، والحصص فردية مدتها ثلاثون دقيقة.</p>
     </div>
     <div class="pkg-t__grid">
+      <article class="pkg-t__card">
+        
+        <h3 class="pkg-t__name">الباقة الأساسية</h3>
+        <p class="pkg-t__lessons">٤ حصص / شهر</p>
+        <p class="pkg-t__desc">بداية مناسبة لمن يلتزم بحصة كل أسبوع، مع تقرير شهري لولي الأمر.</p>
+        <p class="pkg-t__price"><b>٣٥٠</b> <span>جنيه</span> <em>شهريًا</em></p>
+        <ul class="pkg-t__feats">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة تجريبية مجانية</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة فردية ٣٠ دقيقة مع معلم مجاز</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تقرير شهري لولي الأمر</li>
+        </ul>
+        <a class="btn btn--block btn--primary" href="register.html">اشترك الآن</a>
+      </article>
       <article class="pkg-t__card is-featured">
         <span class="pkg-t__badge">موصى بها</span>
         <h3 class="pkg-t__name">الباقة المتوازنة</h3>
@@ -424,19 +437,6 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
           <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تقرير أسبوعي لولي الأمر</li>
         </ul>
         <a class="btn btn--block btn--gold" href="register.html">اشترك الآن</a>
-      </article>
-      <article class="pkg-t__card">
-        
-        <h3 class="pkg-t__name">الباقة الأساسية</h3>
-        <p class="pkg-t__lessons">٤ حصص / شهر</p>
-        <p class="pkg-t__desc">بداية مناسبة لمن يلتزم بحصة كل أسبوع، مع تقرير شهري لولي الأمر.</p>
-        <p class="pkg-t__price"><b>٣٥٠</b> <span>جنيه</span> <em>شهريًا</em></p>
-        <ul class="pkg-t__feats">
-          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة تجريبية مجانية</li>
-          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>حصة فردية ٣٠ دقيقة مع معلم مجاز</li>
-          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>تقرير شهري لولي الأمر</li>
-        </ul>
-        <a class="btn btn--block btn--primary" href="register.html">اشترك الآن</a>
       </article>
       <article class="pkg-t__card">
         
