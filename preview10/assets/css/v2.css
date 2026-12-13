@@ -3551,6 +3551,10 @@ body:not(.page-dark) .crest__badge-s {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.statsbar:has(> .statsbar__cell:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .statsbar__lbl {
   min-height: 2.6em;
 }
