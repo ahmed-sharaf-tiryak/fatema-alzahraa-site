@@ -7727,3 +7727,30 @@ html:not([data-theme="dark"]) body [data-quotes="full"]{ background-color:#fffff
 html:not([data-theme="dark"]) body main .section.ijazah{ background:#04211D !important; }
 /* the gaps between sections are margins, so the main column surface must be white too */
 html:not([data-theme="dark"]) body main{ background:#ffffff !important; }
+
+/* r27: the numbers band is a dark band in the light theme too - the white ground rule above
+   was flattening it, which is what made its captions unreadable. Restore it, then darken the
+   small gold labels that sit on white so they clear 4.5:1. Large gold headings are untouched. */
+html:not([data-theme="dark"]) body.home .section.nums-t{ background:#04211D !important; }
+html:not([data-theme="dark"]) :is(.sec-t__kicker,.eyebrow,.link-gold,.idx__link,.form__alt-link,.chcard__go,.pkg-t__lessons,.tcard__chip,.req,.pcard__cta--ghost,.quote-t__note,.pcard-t__chip,.mnav__login){ color:#8F6416 !important; }
+html:not([data-theme="dark"]) :is(.nums-t,.band,.ijazah,.hero-t__arch,.footer,.pkg-t__card.is-featured,.plan--featured,.pcard-t__media) :is(.sec-t__kicker,.eyebrow,.link-gold,.req,.chcard__go){ color:#D39F40 !important; }
+
+/* r27b: the mobile nav panel is a dark surface in both themes, so its login link keeps the
+   gold it had - darkening it there would have dropped it to 3.2:1 on #04211D. */
+html:not([data-theme="dark"]) .mnav__login{ color:#D39F40 !important; }
+
+/* r28: two card-level contrast defects that predate r26 (identical on r24 and r27, both in the
+   light theme only). The non-featured plan cards are dark cards in both themes, but in the light
+   theme their text kept the light-theme ink (#04211D / #3F4643) and vanished into the card. The
+   colours below are exactly the ones the dark theme already renders on the same dark card.
+   The empty teacher card is white in the light theme, so its heading needs the light-theme ink. */
+html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__name,
+html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__amt{ color:#E7EFEB !important; }
+html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__dur,
+html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__cur,
+html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__features li{ color:#B7CCC3 !important; }
+/* the empty teacher card heading is also caught by an earlier !important rule whose selector list
+   carries the dark-theme prefix on its first selector only, so it leaks into the light theme at a
+   higher specificity than the line above. Match that specificity, light theme only. */
+html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain .tcard--empty h2.tcard__name,
+html:not([data-theme="dark"]) .tcard--empty .tcard__name{ color:#04211D !important; }
