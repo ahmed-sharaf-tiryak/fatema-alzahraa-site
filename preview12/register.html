@@ -6,13 +6,13 @@
 <title>التسجيل والاشتراك | مركز فاطمة الزهراء التعليمي</title>
 <meta name="description" content="سجّل في جلسة تجريبية مجانية: حصص فردية أونلاين للأطفال والكبار، ومتابعة لأولياء الأمور.">
 <meta name="theme-color" content="#1E5631">
-<meta name="trial-endpoint" content="">
+<meta name="trial-endpoint" content="https://fatema-alzahraa.onrender.com">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Amiri-700-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/type.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=31993009">
+<link rel="stylesheet" href="assets/css/v2.css?v=5bf06003">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 </head>
 <body>
@@ -118,6 +118,7 @@
         <div class="form__foot">
           <button class="btn btn--primary btn--block" type="submit" id="trialSubmit"><span class="btn__label">إرسال طلب التسجيل</span></button>
           <p class="form__note">بياناتك بتوصل للمركز مباشرة، وهنتواصل معاك على واتساب.</p>
+          <p class="form__wait" id="formWait" hidden>الخادم بيجهّز الطلب، وأول مرة ممكن ياخد لحد دقيقة. استنى شوية من فضلك.</p>
           <p class="form__ok" id="formOk" role="status" hidden>وصلنا طلبك. هنتواصل معاك على واتساب في أقرب وقت.</p>
           <div class="form__fail" id="formFail" hidden>
             <p class="form__fail-text">مقدرناش نرسل الطلب دلوقتي. جرّب تاني بعد لحظات.</p>
@@ -236,7 +237,9 @@
   function v(n){var e=form.elements[n]; return e&&typeof e.value==='string'?e.value.trim():'';}
   function cut(s,n){return s.length>n?s.slice(0,n):s;}
   function showFail(kind){ if(okBox) okBox.hidden=true; if(failBox){failBox.hidden=false; if(failTxt) failTxt.textContent=MSG[kind]||MSG.generic;} }
-  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'بنرسل...':baseLabel; }
+  var waitEl=document.getElementById('formWait'), waitT=null;
+  function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'بنرسل...':baseLabel;
+    if(waitEl){ if(waitT){clearTimeout(waitT); waitT=null;} if(on){ waitEl.hidden=true; waitT=setTimeout(function(){waitEl.hidden=false;},6000);} else { waitEl.hidden=true; } } }
 
   if(!API){
     form.classList.add('is-closed');
