@@ -7754,3 +7754,53 @@ html:not([data-theme="dark"]) .plan:not(.plan--featured) .plan__features li{ col
    higher specificity than the line above. Match that specificity, light theme only. */
 html:not([data-theme="dark"]) body.page-dark main.bands > .section--plain .tcard--empty h2.tcard__name,
 html:not([data-theme="dark"]) .tcard--empty .tcard__name{ color:#04211D !important; }
+
+/* r29: the ijazah band's ground is cream and the arch is the green portal on it. The arch shape
+   now carries its own dark-green fill, clipped to its own silhouette (same path, geometry
+   untouched), with the gold outline drawn on top as before. The arabesque field and the glow are
+   clipped to the same silhouette so they read on the green, not as a haze on the cream. */
+html:not([data-theme="dark"]) body main .section.ijazah{ background:#F7F3E8 !important; }
+html:not([data-theme="dark"]) .ijazah__badge{ background:#04211D; border-color:rgba(211,159,64,.9); -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+/* r29b: header mark. The previous 143x97 file was a crop of the lockup: it cut the arch's legs at
+   the name band and touched its own canvas on three sides, which is what read as a cropped logo.
+   The mark now comes from the same lockup artwork, closed at the feet with the band's own base
+   line (same stroke weight), with clear margin around it. Sizing stays height-only, width follows
+   the artwork, nothing is clipped, and the wordmark keeps its gap. */
+html body .header .brand__logo,
+html[data-theme="dark"] body .header .brand__logo{
+  height:44px !important;
+  width:auto !important;
+  max-width:none !important;
+  min-width:0 !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  flex:0 0 auto !important;
+  display:block !important;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  box-shadow:none !important;
+  box-sizing:content-box !important;
+}
+@media (max-width:900px){ html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:36px !important; } }
+@media (max-width:420px){ html body .header .brand__logo, html[data-theme="dark"] body .header .brand__logo{ height:30px !important; } }
+html body .header .brand{ gap:0 12px !important; }
+@media (max-width:900px){ html body .header .brand{ gap:0 10px !important; } }
+html body .header{ overflow:visible !important; }
+/* r29c: with the band's ground now cream, its inherited ink must be the light-theme ink, so any
+   text placed in the band later is readable by default (the arch interior keeps its own colours). */
+html:not([data-theme="dark"]) body main .section.ijazah{ color:#04211D !important; }
+/* r29d: pages that carry body.page-dark had their own 44px header logo at every width, so their
+   mark was bigger than the rest of the site on phones. Same height scale as every other page. */
+html body.page-dark .header .brand__logo,
+html[data-theme="dark"] body.page-dark .header .brand__logo{
+  height:44px !important; width:auto !important; max-width:none !important;
+  object-fit:contain !important; object-position:center !important;
+  flex:0 0 auto !important; display:block !important;
+  background:none !important; border:0 !important; border-radius:0 !important;
+  padding:0 !important; box-shadow:none !important; box-sizing:content-box !important;
+}
+@media (max-width:900px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:36px !important; } }
+@media (max-width:420px){ html body.page-dark .header .brand__logo, html[data-theme="dark"] body.page-dark .header .brand__logo{ height:30px !important; } }
