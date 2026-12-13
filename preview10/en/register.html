@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="../assets/fonts/type.css">
 <link rel="stylesheet" href="../assets/css/v2.css">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
-<style>.form--off{display:block !important}.form--off > :not(.form__unavailable){display:none !important}.form--off > .form__unavailable{margin:0}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +32,7 @@
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="Fatima Al-Zahraa Educational Centre">
-      <img class="brand__logo" src="../assets/img/logo-full-green.png" alt="Fatima Al-Zahraa Educational Centre" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span>
+      <img class="brand__logo" src="../assets/img/logo-full-green.png" alt="Fatima Al-Zahraa Educational Centre" width="287" height="240" decoding="async"><span class="brand__name brand__name--full">Fatima Al-Zahraa Educational Centre</span><span class="brand__name brand__name--short">Fatima Al-Zahraa Centre</span><span class="brand__tag">Teaching that bears light, and upbringing that blossoms faith</span>
     </a>
     <nav class="nav" aria-label="Main navigation"><a href="about.html">About</a><a href="programs.html">Programs</a><a href="packages.html">Packages</a><a href="articles.html">Articles</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
     <div class="header__end">
@@ -59,7 +58,7 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Enrollment</span></nav>
       <span class="eyebrow eyebrow--pill"><span class="dot"></span>Enrollment</span>
       <h1>Start with a <span class="gold">trial lesson</span> before any commitment</h1>
-      <p class="lead">Message us on WhatsApp and we will agree a time for a free trial lesson. Children and adults are both welcome.</p>
+      <p class="lead">Write your details and pick the program you are interested in, and we will contact you on WhatsApp to set a time. Children and adults are both welcome.</p>
     </div>
   </div>
 </section>
@@ -215,7 +214,6 @@
   function busy(on){ if(btn){btn.disabled=on; btn.classList.toggle('is-busy',on);} if(lab) lab.textContent=on?'Sending...':baseLabel; }
 
   if(!API){
-    form.classList.add('form--off');
     if(unavailable) unavailable.hidden=false;
     if(btn){ btn.disabled=true; btn.setAttribute('aria-disabled','true'); }
   }
