@@ -7300,3 +7300,10 @@ footer .i, footer .i--20{ display:grid !important; place-items:center !important
 #builder .builder__note{ color:rgba(4,33,29,.72) !important; }
 
 #builder .builder__note{ color:rgba(4,33,29,.9) !important; font-size:13px !important; }
+
+/* ===== round 23: form columns can shrink below their content (EN labels overflowed 320) ===== */
+.form{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.form .field{ min-width:0; }
+.form input, .form select, .form textarea{ width:100%; max-width:100%; box-sizing:border-box; }
+.form .field label, .form .field legend{ overflow-wrap:anywhere; }
+@media (max-width:760px){ .form{ grid-template-columns:minmax(0,1fr); } }
