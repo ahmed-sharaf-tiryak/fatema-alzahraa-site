@@ -13,7 +13,7 @@
 <link rel="preload" href="assets/fonts/Amiri-700-ar.ttf" as="font" type="font/truetype" crossorigin>
 <link rel="preload" href="assets/fonts/PlexA-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/type.css">
-<link rel="stylesheet" href="assets/css/v2.css?v=35861e05">
+<link rel="stylesheet" href="assets/css/v2.css?v=070f4203">
 <script>(function(){document.documentElement.className=document.documentElement.className.replace("no-js","js");})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var roots=document.querySelectorAll('[data-revcar]');Array.prototype.forEach.call(roots,function(root){var track=root.querySelector('.revcar__track');if(!track)return;var items=[].slice.call(track.children);if(items.length<2)return;var dotsWrap=root.parentNode.querySelector('[data-revcar-dots]');var i=0,timer=null;function per(){return window.matchMedia('(max-width:900px)').matches?1:(window.matchMedia('(max-width:1200px)').matches?2:3);}function maxI(){return Math.max(0,items.length-per());}function step(){var r=items[0].getBoundingClientRect();var g=parseFloat(getComputedStyle(track).gap)||18;return r.width+g;}function dir(){return getComputedStyle(track).direction==='rtl'?1:-1;}function paint(){Array.prototype.forEach.call(dotsWrap?dotsWrap.children:[],function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});}function go(n){i=n;if(i>maxI())i=0;if(i<0)i=maxI();track.style.transform='translateX('+(dir()*i*step())+'px)';paint();}function build(){if(!dotsWrap)return;dotsWrap.innerHTML='';for(var k=0;k<=maxI();k++){(function(k){var b=document.createElement('button');b.type='button';b.className='revcar__dot';b.setAttribute('aria-label','رأي '+(k+1));b.addEventListener('click',function(){stop();go(k);});dotsWrap.appendChild(b);})(k);}go(Math.min(i,maxI()));}function stop(){if(timer){clearInterval(timer);timer=null;}}function play(){stop();timer=setInterval(function(){go(i+1);},5500);}root.addEventListener('pointerenter',stop);root.addEventListener('pointerleave',play);root.addEventListener('touchstart',stop,{passive:true});root.addEventListener('touchend',function(){setTimeout(play,4000);},{passive:true});window.addEventListener('resize',build);build();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){play();}});});</script>
 <script>document.addEventListener('DOMContentLoaded',function(){
@@ -382,9 +382,9 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
   <div class="wrap">
     <span class="sec-t__kicker nums-t__kicker"><i></i>المركز في أرقام<i></i></span>
     <div class="nums-t__grid">
-      <div class="numt"><b>٢٠</b><span>محفظين ومحفظات</span></div>
-      <div class="numt"><b>١٥٠</b><span>طلاب وطالبات</span></div>
-      <div class="numt"><b>٦</b><span>برامج تعليمية</span></div>
+      <div class="numt"><b data-count="20">٢٠</b><span>محفظين ومحفظات</span></div>
+      <div class="numt"><b data-count="150">١٥٠</b><span>طلاب وطالبات</span></div>
+      <div class="numt"><b data-count="6">٦</b><span>برامج تعليمية</span></div>
     </div>
   </div>
 </section>
@@ -547,30 +547,54 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
   </div>
 </section>
 
-<!-- TODO: sample testimonial cards. Replace with real quotes or remove before the site goes live on his domain. -->
-<section class="section quote-t" id="testimonials" data-quotes="empty" data-quote-interval="6000">
+<!-- r37 PLACEHOLDER QUOTES - these five are temporary samples, not real testimonials.
+     The centre's own approved quotes do not exist yet, so these were written as placeholders
+     and the owner will replace them. To swap one: edit the blockquote text, the
+     .quote-t__name and the .quote-t__role below, nothing else. To pull the section again,
+     set data-quotes="empty" on the section. The same five live in en/index.html, translated.
+     1) أم عبد الرحمن - ولي أمر · مصر
+     2) أبو يوسف - ولي أمر · السعودية
+     3) خالد م. - طالب · الإمارات
+     4) سارة ع. - طالبة · الكويت
+     5) أم محمد - ولي أمر · الأردن -->
+<section class="section quote-t" id="testimonials" data-quotes="full" data-quote-interval="6000">
   <div class="wrap">
     <div class="sec-t__head">
       <span class="sec-t__kicker"><i></i>الآراء<i></i></span>
       <h2 class="quote-t__title quote-t__title--empty">آراء <span class="gold">أولياء الأمور والطلاب</span></h2>
       <h2 class="quote-t__title quote-t__title--full">الآراء <span class="quote-t__grad">والتجارب</span></h2>
     </div>
-    <!-- Carousel is ready for the approved quotes. Each quote goes in its own slide:
-         <div class="quote-t__slide"><figure class="quote-t__card">
-           <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
-           <blockquote>QUOTE</blockquote>
-           <figcaption><span class="quote-t__name">NAME</span><span class="quote-t__role">ROLE</span></figcaption>
-         </figure></div>
-         With cards in place, switch the section to data-quotes="full". -->
-    <div class="quote-t__carousel" data-quote-carousel>
+    <!-- Each quote is one .quote-t__slide; the rail scrolls itself every six seconds. -->    <div class="quote-t__carousel" data-quote-carousel>
       <div class="quote-t__viewport" data-quote-viewport role="group" aria-roledescription="carousel" aria-label="آراء أولياء الأمور والطلاب">
-        <div class="quote-t__track" data-quote-track></div>
+        <div class="quote-t__track" data-quote-track>
+        <div class="quote-t__slide"><figure class="quote-t__card">
+          <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote>ابني كان بيكره الحفظ، وبعد أول شهر بقى يفتح المصحف لوحده قبل الحصة. المحفظ بيشرح معنى الآية قبل ما يحفظها، وده اللي فرق معاه.</blockquote>
+          <figcaption><span class="quote-t__name">أم عبد الرحمن</span><span class="quote-t__role">ولي أمر · مصر</span></figcaption>
+        </figure></div>
+        <div class="quote-t__slide"><figure class="quote-t__card">
+          <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote>أول مرة أحس إن فيه متابعة حقيقية: بعد كل حصة بيوصلني تقرير مكتوب فيه الموضع والغلط والمراجعة المطلوبة، مش كلام عام.</blockquote>
+          <figcaption><span class="quote-t__name">أبو يوسف</span><span class="quote-t__role">ولي أمر · السعودية</span></figcaption>
+        </figure></div>
+        <div class="quote-t__slide"><figure class="quote-t__card">
+          <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote>كنت بحفظ وأنسى. النظام هنا قايم على مراجعة ثابتة وخطة أسبوعية واضحة، فالحفظ بقى يثبت فعلًا.</blockquote>
+          <figcaption><span class="quote-t__name">خالد م.</span><span class="quote-t__role">طالب · الإمارات</span></figcaption>
+        </figure></div>
+        <div class="quote-t__slide"><figure class="quote-t__card">
+          <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote>بدأت التجويد وأنا مبتدئة تمامًا. الشرح كان خطوة بخطوة، ومفيش حصة عدت من غير ما أسمّع وأتصحح.</blockquote>
+          <figcaption><span class="quote-t__name">سارة ع.</span><span class="quote-t__role">طالبة · الكويت</span></figcaption>
+        </figure></div>
+        <div class="quote-t__slide"><figure class="quote-t__card">
+          <span class="quote-t__mark" aria-hidden="true">&rdquo;</span>
+          <blockquote>الحصة فردية بجد مش مجموعة، وبنتي بقت تسمّع لي كل يوم حاجة جديدة. ده أحسن من أي كلام.</blockquote>
+          <figcaption><span class="quote-t__name">أم محمد</span><span class="quote-t__role">ولي أمر · الأردن</span></figcaption>
+        </figure></div>
+        </div>
       </div>
-      <button class="quote-t__toggle" type="button" data-quote-toggle aria-pressed="false" aria-label="إيقاف العرض التلقائي" title="إيقاف العرض التلقائي">
-        <span class="quote-t__toggle-ic quote-t__toggle-ic--pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></span>
-        <span class="quote-t__toggle-ic quote-t__toggle-ic--play" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg></span>
-      </button>
-    </div>
+          </div>
     <div class="quote-t__empty">
       <svg class="quote-t__star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.6 6.1 6.6.5-5 4.3 1.5 6.5L12 16.5 6.3 20l1.5-6.5-5-4.3 6.6-.5z"/></svg>
       <p>لسه مفيش آراء منشورة. أول ما توصل آراء حقيقية من أولياء الأمور والطلاب، تتنشر هنا بنصّها من غير تعديل.</p>
@@ -823,3 +847,49 @@ fetch('data/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
   }, interval);
   paint();
 })();</script>
+
+<script>
+/* r37: the "centre in numbers" figures count up once, the first time the band scrolls into view.
+   The real number ships in the markup and stays the accessible name while the display counts, so
+   nothing here is needed for SEO or for a screen reader. No IntersectionObserver, reduced motion,
+   or no JavaScript at all leaves the final numbers on screen untouched. */
+(function(){
+  var sec=document.getElementById('numbers');
+  if(!sec) return;
+  var els=[].slice.call(sec.querySelectorAll('b[data-count]'));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var DUR=1050;
+  function digits(n,latin){ return latin?String(n):String(n).replace(/\d/g,function(d){return AR[+d];}); }
+  function anim(el){
+    var target=parseInt(el.getAttribute('data-count'),10);
+    if(isNaN(target)) return;
+    var finalText=el.textContent.trim();
+    var latin=/[0-9]/.test(finalText);
+    el.setAttribute('aria-label',finalText);
+    var t0=null;
+    function frame(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/DUR);
+      var e=1-Math.pow(1-p,3);
+      el.textContent=digits(Math.round(target*e),latin);
+      if(p<1){ requestAnimationFrame(frame); }
+      else { el.textContent=finalText; el.removeAttribute('aria-label'); }
+    }
+    requestAnimationFrame(frame);
+  }
+  var fired=false;
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting && !fired){
+        fired=true; io.disconnect();
+        for(var j=0;j<els.length;j++) anim(els[j]);
+        break;
+      }
+    }
+  },{threshold:0.3});
+  io.observe(sec);
+})();
+</script>
